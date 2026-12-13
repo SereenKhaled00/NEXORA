@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ workspace_title | default("Career Workspace") }} | NEXORA
+{% endblock %}
+
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+{% block workspace_css %}{% endblock %}
+{% endblock %}
+
+
+{% macro nav_icon(name) %}
+
+<svg viewBox="0 0 24 24"
+     width="20"
+     height="20"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true">
+
+    {% if name == "upload" %}
+
+        <path d="M12 16V3M7 8l5-5 5 5"/>
+        <path d="M4 15v5a1 1 0 0 0 1 1h14
+                 a1 1 0 0 0 1-1v-5"/>
+
+    {% elif name == "profile" %}
+
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+    {% elif name == "jobs" %}
+
+        <rect x="3" y="7" width="18"
+              height="14" rx="2"/>
+        <path d="M8 7V5a2 2 0 0 1 2-2h4
+                 a2 2 0 0 1 2 2v2M3 13h18"/>
+
+    {% elif name == "skills" %}
+
+        <path d="M3 3v18h18M7 17v-4
+                 M12 17V9M17 17V5"/>
+
+    {% elif name == "learning" %}
+
+        <path d="m2 9 10-5 10 5-10 5-10-5
+                 M6 11v6c3 4 9 4 12 0v-6
+                 M22 9v7"/>
+
+    {% elif name == "careers" %}
+
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="6" r="3"/>
+        <path d="M6 15V9a3 3 0 0 1 3-3h6
+                 M10 18h8v-6"/>
+
+    {% elif name == "help" %}
+
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M9 9a3 3 0 1 1 5 2
+                 c-2 1-2 2-2 3M12 17h.01"/>
+
+    {% elif name == "reset" %}
+
+        <path d="M20 7v5h-5M4 17v-5h5"/>
+        <path d="M5 8a8 8 0 0 1 14-2l1 6
+                 M4 12l1 6a8 8 0 0 0 14-2"/>
+
+    {% else %}
+
+        <circle cx="12" cy="12" r="8"/>
+
+    {% endif %}
+
+</svg>
+
+{% endmacro %}
+
+
+{% block header %}
+
+<header class="dashboard-header">
+
+    <div class="dashboard-header-content">
+
+        <div>
+            <span class="workspace-eyebrow">
+                NEXORA PLATFORM
+            </span>
+
+            <p class="workspace-header-title">
+                Career Workspace
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.home') }}"
+           class="btn btn-outline dashboard-home-link">
+            Back to Home
+        </a>
+
+    </div>
+
+</header>
+
+{% endblock %}
+
+
+{% block sidebar %}
+
+<aside class="dashboard-sidebar"
+       aria-label="Workspace sidebar">
+
+    <div class="sidebar-brand">
+
+        <a href="{{ url_for('main.home') }}"
+           class="dashboard-brand"
+           aria-label="NEXORA Home">
+
+            NEX<span>ORA</span>
+
+        </a>
+
+        <p>Intelligent Career Guidance</p>
+
+    </div>
+
+
+    <nav class="sidebar-navigation"
+         aria-label="Workspace navigation">
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        {% for item in workspace_navigation | default([]) %}
+
+            {% if item.enabled %}
+
+                <a href="{{ item.url }}"
+                   class="sidebar-link{% if item.active %} active{% endif %}"
+                   {% if item.active %}
+                       aria-current="page"
+                   {% endif %}>
+
+                    {{ nav_icon(item.icon) }}
+
+                    <span>{{ item.label }}</span>
+
+                </a>
+
+            {% else %}
+
+                <span class="sidebar-link disabled"
+                      aria-disabled="true">
+
+                    {{ nav_icon(item.icon) }}
+
+                    <span>{{ item.label }}</span>
+
+                </span>
+
+            {% endif %}
+
+        {% endfor %}
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <p class="sidebar-label">SUPPORT</p>
+
+        <a href="{{ url_for('main.home', _anchor='about') }}"
+           class="sidebar-link">
+
+            {{ nav_icon("help") }}
+
+            <span>Help &amp; About</span>
+
+        </a>
+
+
+        {% if csrf_token and reset_url %}
+
+            <form action="{{ reset_url }}"
+                  method="post"
+                  class="sidebar-session-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+                <button type="submit"
+                        class="sidebar-reset">
+
+                    {{ nav_icon("reset") }}
+
+                    <span>Start New Session</span>
+
+                </button>
+
+            </form>
+
+        {% endif %}
+
+
+        <p class="sidebar-project-note">
+            NEXORA Academic Graduation Project
+        </p>
+
+    </div>
+
+</aside>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="workspace-content">
+
+    <div class="workspace-page-heading">
+
+        <h1>
+            {{ workspace_title | default("Career Workspace") }}
+        </h1>
+
+        {% if workspace_description %}
+
+            <p>{{ workspace_description }}</p>
+
+        {% endif %}
+
+    </div>
+
+
+    {% block workspace_content %}{% endblock %}
+
+</div>
+
+{% endblock %}
+
+
+{% block footer %}
+
+<footer class="dashboard-footer">
+
+    <p>&copy; 2026 NEXORA. Academic Project.</p>
+
+    <a href="{{ url_for('main.home', _anchor='privacy') }}">
+        Privacy &amp; Limitations
+    </a>
+
+</footer>
+
+{% endblock %}
+
+
+{% block scripts %}
+    {% block workspace_scripts %}{% endblock %}
+{% endblock %}

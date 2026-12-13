@@ -5,6 +5,7 @@ from flask import Flask, redirect, request, url_for
 from app.config import Config
 from app.shared.session_store import SessionStore
 from app.shared.session_manager import get_session_context
+from app.shared.navigation import build_workspace_navigation
 
 
 def create_app(test_config=None):
@@ -28,7 +29,7 @@ def create_app(test_config=None):
         ttl_seconds=app.config["SESSION_TTL_SECONDS"]
     )
 
-    from app.main.routes import main_bp
+    from app.main.routes import main_bp, generate_csrf_token
     from app.resume.routes import resume_bp
     from app.jobs.routes import jobs_bp
     from app.skills_learning.routes import skills_learning_bp
@@ -64,5 +65,32 @@ def create_app(test_config=None):
             )
 
         return None
+
+    @app.context_processor
+    def inject_workspace_context():
+        context = get_session_context()
+
+        navigation = build_workspace_navigation(
+            context=context,
+            active_endpoint=request.endpoint
+        )
+
+        csrf_token = None
+        reset_url = None
+
+        if context is not None:
+            csrf_token = generate_csrf_token(
+                context["session_id"]
+            )
+
+            reset_url = url_for(
+                "main.start_new_session"
+            )
+
+        return {
+            "workspace_navigation": navigation,
+            "csrf_token": csrf_token,
+            "reset_url": reset_url
+        }
 
     return app

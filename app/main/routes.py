@@ -79,3 +79,22 @@ def health():
         "application": "NEXORA",
         "status": "ok"
     }
+
+
+@main_bp.route("/dev/dashboard")
+def dashboard_preview():
+
+    if not current_app.config.get(
+        "ENABLE_DASHBOARD_PREVIEW", False
+    ):
+        abort(404)
+
+    ensure_session()
+
+    return render_template(
+        "dashboard_preview.html",
+        workspace_title="Workspace Preview",
+        workspace_description=(
+            "Explore the shared NEXORA workspace layout."
+        )
+    )
