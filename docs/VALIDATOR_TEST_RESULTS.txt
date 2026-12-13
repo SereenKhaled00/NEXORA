@@ -1,0 +1,22 @@
+test_context_preserves_original_values (test_validators.ValidatorTests.test_context_preserves_original_values) ... ok
+test_invalid_context_type (test_validators.ValidatorTests.test_invalid_context_type) ... ok
+test_invalid_expiration_order (test_validators.ValidatorTests.test_invalid_expiration_order) ... ok
+test_invalid_identifiers (test_validators.ValidatorTests.test_invalid_identifiers) ... ok
+test_invalid_input_modes (test_validators.ValidatorTests.test_invalid_input_modes) ... ok
+test_invalid_processing_states (test_validators.ValidatorTests.test_invalid_processing_states) ... ok
+test_invalid_timestamp_order (test_validators.ValidatorTests.test_invalid_timestamp_order) ... ok
+test_invalid_timestamps (test_validators.ValidatorTests.test_invalid_timestamps) ... ok
+test_missing_required_fields (test_validators.ValidatorTests.test_missing_required_fields) ... ok
+test_nullable_identifier (test_validators.ValidatorTests.test_nullable_identifier) ... ok
+test_valid_demo_session (test_validators.ValidatorTests.test_valid_demo_session) ... ok
+test_valid_external_session (test_validators.ValidatorTests.test_valid_external_session) ... ok
+test_valid_identifier (test_validators.ValidatorTests.test_valid_identifier) ... ok
+test_valid_idle_session (test_validators.ValidatorTests.test_valid_idle_session) ... ok
+test_valid_input_modes (test_validators.ValidatorTests.test_valid_input_modes) ... ok
+test_valid_processing_states (test_validators.ValidatorTests.test_valid_processing_states) ... ok
+test_valid_utc_timestamp (test_validators.ValidatorTests.test_valid_utc_timestamp) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.002s
+
+OK
