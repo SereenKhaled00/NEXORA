@@ -5,6 +5,11 @@ from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from contracts.validators import (
+    ContractValidationError,
+    validate_session_context
+)
+
 
 class SessionStore:
 
@@ -60,6 +65,8 @@ class SessionStore:
             "expires_at": expires.isoformat()
         }
 
+        validate_session_context(context)
+
         with closing(self.connect()) as db:
             db.execute("""
                 INSERT INTO sessions (
@@ -89,7 +96,21 @@ class SessionStore:
                 AND expires_at > ?
             """, (session_id, now)).fetchone()
 
-        return dict(row) if row is not None else None
+        if row is None:
+            return None
+
+        context = dict(row)
+
+        try:
+            validate_session_context(context)
+
+        except ContractValidationError:
+            return None
+
+        if datetime.fromisoformat(context["expires_at"]) <= datetime.now(UTC):
+            return None
+
+        return context
 
     def delete(self, session_id):
         with closing(self.connect()) as db:

@@ -1,0 +1,44 @@
+test_created_session_is_valid (test_session_validation.SessionValidationTests.test_created_session_is_valid) ... ok
+test_invalid_identifier_rejected (test_session_validation.SessionValidationTests.test_invalid_identifier_rejected) ... ok
+test_invalid_input_mode_rejected (test_session_validation.SessionValidationTests.test_invalid_input_mode_rejected) ... ok
+test_invalid_processing_status_rejected (test_session_validation.SessionValidationTests.test_invalid_processing_status_rejected) ... ok
+test_invalid_session_does_not_affect_valid_session (test_session_validation.SessionValidationTests.test_invalid_session_does_not_affect_valid_session) ... ok
+test_invalid_timestamp_order_rejected (test_session_validation.SessionValidationTests.test_invalid_timestamp_order_rejected) ... ok
+test_invalid_timestamp_rejected (test_session_validation.SessionValidationTests.test_invalid_timestamp_rejected) ... ok
+test_valid_session_can_be_retrieved (test_session_validation.SessionValidationTests.test_valid_session_can_be_retrieved) ... ok
+test_validation_failure_prevents_insertion (test_session_validation.SessionValidationTests.test_validation_failure_prevents_insertion) ... ok
+test_cross_session_csrf_protection (test_sessions.SessionTests.test_cross_session_csrf_protection) ... ok
+test_health_endpoint (test_sessions.SessionTests.test_health_endpoint) ... ok
+test_invalid_csrf_token (test_sessions.SessionTests.test_invalid_csrf_token) ... ok
+test_missing_csrf_token (test_sessions.SessionTests.test_missing_csrf_token) ... ok
+test_protected_routes (test_sessions.SessionTests.test_protected_routes) ... ok
+test_public_routes (test_sessions.SessionTests.test_public_routes) ... ok
+test_reset_preserves_other_session (test_sessions.SessionTests.test_reset_preserves_other_session) ... ok
+test_reset_rejects_get (test_sessions.SessionTests.test_reset_rejects_get) ... ok
+test_session_creation (test_sessions.SessionTests.test_session_creation) ... ok
+test_session_expiration (test_sessions.SessionTests.test_session_expiration) ... ok
+test_session_isolation (test_sessions.SessionTests.test_session_isolation) ... ok
+test_session_persistence (test_sessions.SessionTests.test_session_persistence) ... ok
+test_session_reset (test_sessions.SessionTests.test_session_reset) ... ok
+test_context_preserves_original_values (test_validators.ValidatorTests.test_context_preserves_original_values) ... ok
+test_invalid_context_type (test_validators.ValidatorTests.test_invalid_context_type) ... ok
+test_invalid_expiration_order (test_validators.ValidatorTests.test_invalid_expiration_order) ... ok
+test_invalid_identifiers (test_validators.ValidatorTests.test_invalid_identifiers) ... ok
+test_invalid_input_modes (test_validators.ValidatorTests.test_invalid_input_modes) ... ok
+test_invalid_processing_states (test_validators.ValidatorTests.test_invalid_processing_states) ... ok
+test_invalid_timestamp_order (test_validators.ValidatorTests.test_invalid_timestamp_order) ... ok
+test_invalid_timestamps (test_validators.ValidatorTests.test_invalid_timestamps) ... ok
+test_missing_required_fields (test_validators.ValidatorTests.test_missing_required_fields) ... ok
+test_nullable_identifier (test_validators.ValidatorTests.test_nullable_identifier) ... ok
+test_valid_demo_session (test_validators.ValidatorTests.test_valid_demo_session) ... ok
+test_valid_external_session (test_validators.ValidatorTests.test_valid_external_session) ... ok
+test_valid_identifier (test_validators.ValidatorTests.test_valid_identifier) ... ok
+test_valid_idle_session (test_validators.ValidatorTests.test_valid_idle_session) ... ok
+test_valid_input_modes (test_validators.ValidatorTests.test_valid_input_modes) ... ok
+test_valid_processing_states (test_validators.ValidatorTests.test_valid_processing_states) ... ok
+test_valid_utc_timestamp (test_validators.ValidatorTests.test_valid_utc_timestamp) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 1.169s
+
+OK
