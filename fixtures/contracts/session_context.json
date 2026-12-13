@@ -1,0 +1,10 @@
+{
+    "session_id": "synthetic-session-001",
+    "resume_id": null,
+    "input_mode": null,
+    "data_snapshot": null,
+    "processing_status": "idle",
+    "created_at": "2026-01-01T10:00:00+00:00",
+    "updated_at": "2026-01-01T10:00:00+00:00",
+    "expires_at": "2026-01-01T12:00:00+00:00"
+}
