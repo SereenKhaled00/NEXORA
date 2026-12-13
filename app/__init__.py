@@ -1,8 +1,32 @@
-from flask import Flask
+from pathlib import Path
+
+from flask import Flask, redirect, request, url_for
+
+from app.config import Config
+from app.shared.session_store import SessionStore
+from app.shared.session_manager import get_session_context
 
 
-def create_app():
+def create_app(test_config=None):
     app = Flask(__name__, instance_relative_config=True)
+
+    app.config.from_object(Config)
+
+    if test_config is not None:
+        app.config.update(test_config)
+
+    if not app.config.get("SECRET_KEY"):
+        raise RuntimeError("NEXORA_SECRET_KEY is not configured")
+
+    database_path = (
+        Path(app.instance_path)
+        / app.config["SESSION_DATABASE_NAME"]
+    )
+
+    app.extensions["session_store"] = SessionStore(
+        database_path,
+        ttl_seconds=app.config["SESSION_TTL_SECONDS"]
+    )
 
     from app.main.routes import main_bp
     from app.resume.routes import resume_bp
@@ -13,5 +37,32 @@ def create_app():
     app.register_blueprint(resume_bp)
     app.register_blueprint(jobs_bp)
     app.register_blueprint(skills_learning_bp)
+
+    @app.before_request
+    def protect_result_pages():
+        protected = (
+            request.endpoint == "resume.profile"
+            or request.blueprint in {
+                "jobs",
+                "skills_learning"
+            }
+        )
+
+        if not protected:
+            return None
+
+        context = get_session_context()
+
+        if (
+            context is None
+            or not context["resume_id"]
+            or context["input_mode"] not in {"demo", "external"}
+        ):
+            return redirect(
+                url_for("resume.upload"),
+                code=303
+            )
+
+        return None
 
     return app
