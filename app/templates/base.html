@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="NEXORA - Intelligent Career Guidance Platform">
+
+    <meta name="theme-color" content="#101F35">
+
+    <title>{% block title %}NEXORA{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/main.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    {% block header %}{% endblock %}
+
+    {% block sidebar %}{% endblock %}
+
+    <main id="main-content" tabindex="-1">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="container flash-messages"
+                     role="status"
+                     aria-live="polite">
+
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    {% block footer %}{% endblock %}
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

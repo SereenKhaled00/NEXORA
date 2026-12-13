@@ -5,7 +5,7 @@ from flask import (
     abort,
     current_app,
     redirect,
-    render_template_string,
+    render_template,
     request,
     url_for
 )
@@ -39,21 +39,11 @@ def home():
         context["session_id"]
     )
 
-    return render_template_string("""
-        <h1>Welcome to NEXORA</h1>
-        <p>Application is running successfully.</p>
-
-        <form method="POST"
-              action="{{ url_for('main.start_new_session') }}">
-            <input type="hidden"
-                   name="csrf_token"
-                   value="{{ csrf_token }}">
-
-            <button type="submit">
-                Start New Session
-            </button>
-        </form>
-    """, csrf_token=csrf_token)
+    return render_template(
+        "home.html",
+        csrf_token=csrf_token,
+        reset_url=url_for("main.start_new_session")
+    )
 
 
 @main_bp.route("/session/reset", methods=["POST"])

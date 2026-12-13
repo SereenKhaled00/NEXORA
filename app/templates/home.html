@@ -1,0 +1,566 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/landing.css') }}">
+{% endblock %}
+
+{% block title %}
+NEXORA | Your Next Career Starts Here
+{% endblock %}
+
+{% block body_class %}landing-page{% endblock %}
+
+{% block header %}
+<header class="landing-header">
+    <div class="container landing-nav">
+
+        <a href="{{ url_for('main.home') }}"
+           class="brand"
+           aria-label="NEXORA Home">
+            NEX<span>ORA</span>
+        </a>
+
+        <nav class="landing-nav-links"
+             aria-label="Main navigation">
+
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About</a>
+
+        </nav>
+
+        <a href="{{ url_for('resume.upload') }}"
+           class="btn btn-primary">
+            Get Started
+        </a>
+
+    </div>
+</header>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+
+<section class="hero">
+    <div class="container hero-layout">
+
+        <div class="hero-content">
+
+            <span class="hero-eyebrow">
+                INTELLIGENT CAREER GUIDANCE
+            </span>
+
+            <h1>
+                Your next career
+                <span>starts here.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover career opportunities aligned with
+                your professional profile, understand your
+                skill gaps, and explore learning paths
+                to support your next career step.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="{{ url_for('resume.upload') }}"
+                   class="btn btn-gold">
+                    Get Started
+                </a>
+
+                <a href="#how-it-works"
+                   class="btn hero-outline">
+                    How It Works
+                </a>
+
+            </div>
+
+            <p class="hero-note">
+                Resume-driven. Skill-aware. Career-focused.
+            </p>
+
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+
+            <svg viewBox="0 0 520 420"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+                    <linearGradient id="career-gradient"
+                                    x1="0" y1="1"
+                                    x2="1" y2="0">
+                        <stop offset="0%"
+                              stop-color="#21866B"/>
+                        <stop offset="100%"
+                              stop-color="#D4B16B"/>
+                    </linearGradient>
+
+                    <filter id="career-glow">
+                        <feGaussianBlur stdDeviation="8"/>
+                    </filter>
+                </defs>
+
+                <path
+                    d="M45 360 C130 360 125 265 220 265
+                       S285 160 365 160 S435 60 485 60"
+                    fill="none"
+                    stroke="url(#career-gradient)"
+                    stroke-width="12"
+                    opacity="0.45"
+                    filter="url(#career-glow)"/>
+
+                <path
+                    d="M45 360 C130 360 125 265 220 265
+                       S285 160 365 160 S435 60 485 60"
+                    fill="none"
+                    stroke="url(#career-gradient)"
+                    stroke-width="4"
+                    stroke-linecap="round"/>
+
+                <circle cx="45" cy="360" r="10"
+                        fill="#21866B"/>
+
+                <circle cx="220" cy="265" r="10"
+                        fill="#62C8A8"/>
+
+                <circle cx="365" cy="160" r="10"
+                        fill="#D4B16B"/>
+
+                <circle cx="485" cy="60" r="17"
+                        fill="#D4B16B"/>
+
+                <g fill="#FFFFFF"
+                   font-size="14"
+                   font-family="Inter, Arial, sans-serif">
+
+                    <text x="35" y="395">
+                        Your Profile
+                    </text>
+
+                    <text x="145" y="240">
+                        Discover Opportunities
+                    </text>
+
+                    <text x="310" y="195">
+                        Develop Skills
+                    </text>
+
+                    <text x="350" y="30"
+                          fill="#D4B16B">
+                        Your Next Career
+                    </text>
+
+                </g>
+
+            </svg>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Platform Features -->
+
+<section id="features" class="section features-section">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-eyebrow">
+                EXPLORE YOUR POTENTIAL
+            </span>
+
+            <h2>Everything you need for your next step</h2>
+
+            <p class="text-secondary">
+                Four complementary features designed to
+                support informed career decisions.
+            </p>
+
+        </div>
+
+        <div class="card-grid feature-grid">
+
+            <article class="card feature-card">
+
+                <div class="feature-icon"
+                     aria-hidden="true">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+                        <rect x="3" y="7"
+                              width="18" height="14" rx="2"/>
+                        <path d="M8 7V5a2 2 0 0 1 2-2h4
+                                 a2 2 0 0 1 2 2v2M3 13h18"/>
+                    </svg>
+                </div>
+
+                <h3 class="card-title">
+                    Job Recommendations
+                </h3>
+
+                <p class="card-description">
+                    Explore job opportunities based on
+                    your professional profile and available
+                    recommendation evidence.
+                </p>
+
+            </article>
+
+            <article class="card feature-card">
+
+                <div class="feature-icon"
+                     aria-hidden="true">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+                        <path d="M3 3v18h18
+                                 M7 17v-4
+                                 M12 17V9
+                                 M17 17V5"/>
+                    </svg>
+                </div>
+
+                <h3 class="card-title">
+                    Skill-Gap Analysis
+                </h3>
+
+                <p class="card-description">
+                    Understand matched skills, skills not
+                    evidenced in your resume, and skills
+                    requiring further verification.
+                </p>
+
+            </article>
+
+            <article class="card feature-card">
+
+                <div class="feature-icon"
+                     aria-hidden="true">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+                        <path d="m2 9 10-5 10 5-10 5-10-5
+                                 M6 11v6c3 4 9 4 12 0v-6
+                                 M22 9v7"/>
+                    </svg>
+                </div>
+
+                <h3 class="card-title">
+                    Personalized Learning
+                </h3>
+
+                <p class="card-description">
+                    Discover course recommendations
+                    connected to prioritized skill needs
+                    and available course mappings.
+                </p>
+
+            </article>
+
+            <article class="card feature-card">
+
+                <div class="feature-icon"
+                     aria-hidden="true">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+                        <circle cx="6" cy="18" r="3"/>
+                        <circle cx="18" cy="6" r="3"/>
+                        <path d="M6 15V9a3 3 0 0 1 3-3h6
+                                 M10 18h8v-6"/>
+                    </svg>
+                </div>
+
+                <h3 class="card-title">
+                    Career Exploration
+                </h3>
+
+                <p class="card-description">
+                    Explore related occupations and
+                    alternative career opportunities
+                    beyond direct job recommendations.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- How It Works -->
+
+<section id="how-it-works"
+         class="section how-it-works-section">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-eyebrow">
+                YOUR CAREER JOURNEY
+            </span>
+
+            <h2>How NEXORA works</h2>
+
+            <p class="text-secondary">
+                From your resume to informed career exploration.
+            </p>
+
+        </div>
+
+        <div class="steps-grid">
+
+            <article class="step-card">
+                <span class="step-number">01</span>
+
+                <h3>Provide Your Resume</h3>
+
+                <p>
+                    Upload a supported resume or explore
+                    the available demonstration mode.
+                </p>
+            </article>
+
+            <article class="step-card">
+                <span class="step-number">02</span>
+
+                <h3>Review Your Profile</h3>
+
+                <p>
+                    Review the professional information
+                    and skill evidence extracted from
+                    your resume.
+                </p>
+            </article>
+
+            <article class="step-card">
+                <span class="step-number">03</span>
+
+                <h3>Discover Job Matches</h3>
+
+                <p>
+                    Explore recommended jobs and
+                    their associated skill evidence.
+                </p>
+            </article>
+
+            <article class="step-card">
+                <span class="step-number">04</span>
+
+                <h3>Plan Your Next Step</h3>
+
+                <p>
+                    Review learning recommendations
+                    and related career opportunities.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- About NEXORA -->
+
+<section id="about" class="section about-section">
+
+    <div class="container about-layout">
+
+        <div class="about-content">
+
+            <span class="section-eyebrow">
+                ABOUT THE PROJECT
+            </span>
+
+            <h2>Connecting skills to opportunities.</h2>
+
+            <p>
+                NEXORA is an academic graduation project
+                designed to connect resume information,
+                job opportunities, occupational knowledge,
+                and skill-based learning recommendations.
+            </p>
+
+            <p>
+                The platform integrates resume processing,
+                job recommendation, skill normalization,
+                skill-gap analysis, and career exploration
+                into a unified career guidance experience.
+            </p>
+
+        </div>
+
+        <div class="card about-card">
+
+            <h3>Research-informed career guidance</h3>
+
+            <p class="text-secondary">
+                Designed around structured professional
+                information, standardized skill evidence,
+                and transparent recommendation outputs.
+            </p>
+
+            <div class="technology-labels">
+                <span>Data Science</span>
+                <span>Machine Learning</span>
+                <span>ESCO</span>
+                <span>ONET</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Privacy and Limitations -->
+
+<section id="privacy"
+         class="section responsible-use-section">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-eyebrow">
+                RESPONSIBLE CAREER GUIDANCE
+            </span>
+
+            <h2>Transparency and responsible use</h2>
+
+        </div>
+
+        <div class="card-grid">
+
+            <article class="card">
+
+                <h3>Privacy &amp; Session Management</h3>
+
+                <p class="text-secondary">
+                    NEXORA uses session-based interaction.
+                    Users can start a new session to reset
+                    their current session context.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <h3>System Limitations</h3>
+
+                <p class="text-secondary">
+                    Recommendations are decision-support
+                    outputs based on available evidence.
+                    They do not guarantee employment,
+                    confirm competency, or establish
+                    eligibility for a particular occupation.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Final Call to Action -->
+
+<section class="landing-cta">
+
+    <div class="container text-center">
+
+        <h2>Ready to explore your next career?</h2>
+
+        <p>
+            Start with your resume and discover
+            what your next step could be.
+        </p>
+
+        <a href="{{ url_for('resume.upload') }}"
+           class="btn btn-gold">
+            Get Started
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block footer %}
+
+<footer class="landing-footer">
+
+    <div class="container footer-layout">
+
+        <div>
+            <a href="{{ url_for('main.home') }}"
+               class="brand">
+                NEX<span>ORA</span>
+            </a>
+
+            <p>
+                Intelligent Career Guidance Platform
+            </p>
+
+            <p>
+                Academic Graduation Project
+            </p>
+        </div>
+
+        <nav class="footer-links"
+             aria-label="Footer navigation">
+
+            <a href="#features">Features</a>
+            <a href="#about">About NEXORA</a>
+            <a href="#privacy">Privacy &amp; Limitations</a>
+
+        </nav>
+
+        {% if csrf_token and reset_url %}
+
+            <form action="{{ reset_url }}" method="post">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+                <button type="submit"
+                        class="btn footer-reset">
+                    Start New Session
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+    <div class="container footer-bottom">
+        <p>&copy; 2026 NEXORA. Academic Project.</p>
+    </div>
+
+</footer>
+
+{% endblock %}
