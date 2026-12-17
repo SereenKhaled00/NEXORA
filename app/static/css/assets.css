@@ -1,0 +1,40 @@
+/* NEXORA - Local Visual Assets */
+
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/InterVariable.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+
+/* Local Lucide Icons */
+
+.nx-feature-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background-color: currentColor;
+}
+
+.nx-icon-briefcase-business {
+    mask: url("../icons/briefcase-business.svg")
+          center / contain no-repeat;
+}
+
+.nx-icon-chart-no-axes-column-increasing {
+    mask: url("../icons/chart-no-axes-column-increasing.svg")
+          center / contain no-repeat;
+}
+
+.nx-icon-graduation-cap {
+    mask: url("../icons/graduation-cap.svg")
+          center / contain no-repeat;
+}
+
+.nx-icon-route {
+    mask: url("../icons/route.svg")
+          center / contain no-repeat;
+}
