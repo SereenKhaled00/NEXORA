@@ -7,6 +7,7 @@ from app.shared.session_store import SessionStore
 from app.shared.session_manager import get_session_context
 from app.shared.navigation import build_workspace_navigation
 from app.shared.security import apply_security_headers
+from app.shared.error_handlers import register_error_handlers
 
 
 def create_app(test_config=None):
@@ -41,6 +42,8 @@ def create_app(test_config=None):
     app.register_blueprint(skills_learning_bp)
 
     app.after_request(apply_security_headers)
+
+    register_error_handlers(app)
 
     @app.before_request
     def protect_result_pages():

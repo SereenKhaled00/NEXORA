@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ error_code }} - {{ error_title }} | NEXORA
+{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/errors.css') }}"
+>
+{% endblock %}
+
+{% block body_class %}error-page{% endblock %}
+
+{% block content %}
+
+<section class="error-layout"
+         aria-labelledby="error-title">
+
+    <div class="error-card">
+
+        <a href="{{ url_for('main.home') }}"
+           class="error-brand"
+           aria-label="NEXORA Home">
+            NEXORA
+        </a>
+
+        <div class="error-code"
+             aria-hidden="true">
+            {{ error_code }}
+        </div>
+
+        <span class="error-label">
+            {{ error_code }} Error
+        </span>
+
+        <h1 id="error-title">
+            {{ error_title }}
+        </h1>
+
+        <p class="error-description">
+            {{ error_message }}
+        </p>
+
+        <div class="error-actions">
+
+            <a href="{{ url_for('main.home') }}"
+               class="error-primary-button">
+                Return to Home
+            </a>
+
+            {% if error_code != 500 %}
+            <a href="{{ url_for('resume.upload') }}"
+               class="error-secondary-button">
+                Upload Resume
+            </a>
+            {% endif %}
+
+        </div>
+
+        <div class="error-divider"></div>
+
+        <p class="error-footer">
+            NEXORA &mdash; Your next career starts here.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
