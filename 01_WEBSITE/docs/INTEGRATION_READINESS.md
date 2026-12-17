@@ -148,7 +148,7 @@ component readiness and actual dependencies.
 
 
 
-Responsible member: Maimouna.
+Responsible member: Maymona.
 
 
 
