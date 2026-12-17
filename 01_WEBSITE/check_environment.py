@@ -35,13 +35,14 @@ def check_environment():
 
     checks.append(python_ok)
 
-    expected_venv = (
-        PROJECT_ROOT / ".venv"
-    ).resolve()
+    expected_venvs = {
+        (PROJECT_ROOT / ".venv").resolve(),
+        (PROJECT_ROOT.parent / ".venv").resolve()
+    }
 
     venv_ok = (
         sys.prefix != sys.base_prefix
-        and Path(sys.prefix).resolve() == expected_venv
+        and Path(sys.prefix).resolve() in expected_venvs
     )
 
     print(
