@@ -1,0 +1,173 @@
+{# NEXORA - Shared UI Components #}
+
+
+{# Page Header #}
+
+{% macro page_header(title, description=none) %}
+    <header class="nx-page-header">
+        <h1 class="nx-page-title">
+            {{ title }}
+        </h1>
+
+        {% if description %}
+            <p class="nx-page-description">
+                {{ description }}
+            </p>
+        {% endif %}
+    </header>
+{% endmacro %}
+
+
+{# Status Badge #}
+
+{% macro status_badge(label, variant='neutral') %}
+    {% set allowed = ['success', 'warning', 'error', 'neutral'] %}
+    {% set style = variant if variant in allowed else 'neutral' %}
+
+    <span class="status status-{{ style }}">
+        {{ label }}
+    </span>
+{% endmacro %}
+
+
+{# Information Card #}
+
+{% macro information_card(title, value=none, description=none) %}
+    <article class="card nx-information-card">
+
+        <h2 class="nx-information-title">
+            {{ title }}
+        </h2>
+
+        <p class="nx-information-value">
+            {% if value is none %}
+                <span class="nx-unavailable-value">
+                    Not available
+                </span>
+            {% else %}
+                {{ value }}
+            {% endif %}
+        </p>
+
+        {% if description %}
+            <p class="nx-information-description">
+                {{ description }}
+            </p>
+        {% endif %}
+
+    </article>
+{% endmacro %}
+
+
+{# Empty State #}
+
+{% macro empty_state(title='No results found', description=none) %}
+    <section class="nx-state nx-state-empty">
+
+        <span class="nx-state-icon" aria-hidden="true">
+            &#8212;
+        </span>
+
+        <h2 class="nx-state-title">
+            {{ title }}
+        </h2>
+
+        {% if description %}
+            <p class="nx-state-description">
+                {{ description }}
+            </p>
+        {% endif %}
+
+    </section>
+{% endmacro %}
+
+
+{# Unavailable State #}
+
+{% macro unavailable_state(
+    title='Information unavailable',
+    description='The required information is currently unavailable.'
+) %}
+    <section class="nx-state nx-state-unavailable">
+
+        <span class="nx-state-icon" aria-hidden="true">
+            &#8505;
+        </span>
+
+        <h2 class="nx-state-title">
+            {{ title }}
+        </h2>
+
+        {% if description %}
+            <p class="nx-state-description">
+                {{ description }}
+            </p>
+        {% endif %}
+
+    </section>
+{% endmacro %}
+
+
+{# Loading State #}
+
+{% macro loading_state(
+    title='Processing',
+    description='Please wait while your request is being processed.'
+) %}
+    <section class="nx-state nx-state-loading"
+             role="status"
+             aria-live="polite">
+
+        <span class="nx-loading-spinner"
+              aria-hidden="true">
+        </span>
+
+        <h2 class="nx-state-title">
+            {{ title }}
+        </h2>
+
+        {% if description %}
+            <p class="nx-state-description">
+                {{ description }}
+            </p>
+        {% endif %}
+
+    </section>
+{% endmacro %}
+
+
+{# Error State #}
+
+{% macro error_state(
+    title='Unable to complete the request',
+    description='Please try again.'
+) %}
+    <section class="nx-state nx-state-error">
+
+        <span class="nx-state-icon" aria-hidden="true">
+            !
+        </span>
+
+        <h2 class="nx-state-title">
+            {{ title }}
+        </h2>
+
+        {% if description %}
+            <p class="nx-state-description">
+                {{ description }}
+            </p>
+        {% endif %}
+
+    </section>
+{% endmacro %}
+
+
+{# Data Value #}
+
+{% macro data_value(value=none) %}
+    {%- if value is none -%}
+        <span class="nx-unavailable-value">Not available</span>
+    {%- else -%}
+        {{ value }}
+    {%- endif -%}
+{% endmacro %}

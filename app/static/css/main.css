@@ -371,3 +371,26 @@ button:disabled {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Shared Skip Link Accessibility */
+
+body:not(.dashboard-page):not(.landing-page) > .skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 10000;
+    max-width: calc(100% - 16px);
+    padding: 12px 20px;
+    color: var(--color-white);
+    background: var(--color-navy);
+    border-radius: var(--radius-button);
+    font-size: var(--font-sm);
+    font-weight: 600;
+    transform: translateY(calc(-100% - 16px));
+}
+
+body:not(.dashboard-page):not(.landing-page) > .skip-link:focus {
+    transform: translateY(0);
+    outline: 3px solid var(--color-emerald);
+    outline-offset: 3px;
+}

@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% from "components/ui.html" import
+    page_header,
+    status_badge,
+    information_card,
+    empty_state,
+    unavailable_state,
+    loading_state,
+    error_state,
+    data_value
+%}
+
+
+{% block title %}
+    UI Components Preview | NEXORA
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container section">
+
+    {{ page_header(
+        "Shared UI Components",
+        "Development-only preview of the NEXORA design system."
+    ) }}
+
+    <section class="card">
+        <h2 class="card-title">Development Preview</h2>
+        <p class="card-description">
+            All values on this page are synthetic examples.
+            They do not represent actual research results
+            or user resume information.
+        </p>
+    </section>
+
+
+    <section class="section">
+
+        <h2> Status Badges </h2>
+
+        {{ status_badge("Completed", "success") }}
+        {{ status_badge("Requires verification", "warning") }}
+        {{ status_badge("Failed", "error") }}
+        {{ status_badge("Pending", "neutral") }}
+
+    </section>
+
+
+    <section class="section">
+
+        <h2> Information Cards </h2>
+
+        <div class="card-grid">
+
+            {{ information_card(
+                "Example count",
+                5,
+                "Synthetic numerical value."
+            ) }}
+
+            {{ information_card(
+                "Example zero",
+                0,
+                "A confirmed zero value."
+            ) }}
+
+            {{ information_card(
+                "Missing information",
+                none,
+                "The value is unavailable."
+            ) }}
+
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <h2> Empty State </h2>
+
+        {{ empty_state(
+            "No results found",
+            "There are no results to display."
+        ) }}
+
+    </section>
+
+
+    <section class="section">
+
+        <h2> Unavailable State </h2>
+
+        {{ unavailable_state() }}
+
+    </section>
+
+
+    <section class="section">
+
+        <h2> Loading State </h2>
+
+        {{ loading_state() }}
+
+    </section>
+
+
+    <section class="section">
+
+        <h2> Error State </h2>
+
+        {{ error_state() }}
+
+    </section>
+
+
+    <section class="section">
+
+        <h2> Data Value Rendering </h2>
+
+        <div class="card">
+
+            <p>
+                Available value:
+                {{ data_value(25) }}
+            </p>
+
+            <p>
+                Confirmed zero:
+                {{ data_value(0) }}
+            </p>
+
+            <p>
+                Missing value:
+                {{ data_value(none) }}
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

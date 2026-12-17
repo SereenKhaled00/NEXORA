@@ -13,8 +13,11 @@
 
     <title>{% block title %}NEXORA{% endblock %}</title>
 
-    <link rel="stylesheet"
+        <link rel="stylesheet"
           href="{{ url_for('static', filename='css/main.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/components.css') }}">
 
     {% block extra_css %}{% endblock %}
 </head>
