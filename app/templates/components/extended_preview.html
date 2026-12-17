@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% from "components/extended.html" import
+    warning_message,
+    mode_indicator,
+    data_table,
+    help_disclosure,
+    metric_card,
+    chart_container,
+    modal
+%}
+
+{% block title %}Shared Components Preview{% endblock %}
+
+{% block content %}
+<div class="container section">
+
+    <h1>Extended UI Components</h1>
+
+    {{ warning_message(
+        'This page contains synthetic development examples only.',
+        'Development Preview'
+    ) }}
+
+    <section class="section">
+        <h2>Input Modes</h2>
+
+        {{ mode_indicator('demo') }}
+        {{ mode_indicator('external') }}
+        {{ mode_indicator() }}
+    </section>
+
+    <section class="section">
+        <h2>Metric Cards</h2>
+
+        <div class="card-grid">
+
+            {{ metric_card(
+                'Example records', 3,
+                'Synthetic preview only'
+            ) }}
+
+            {{ metric_card(
+                'Example count', 0
+            ) }}
+
+            {{ metric_card(
+                'Unavailable evidence'
+            ) }}
+
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Data Table</h2>
+
+        {{ data_table(
+            ['Record', 'Value', 'Status'],
+            [
+                ['Example A', 3, 'Available'],
+                ['Example B', 0, 'Available'],
+                ['Example C', none, 'Unknown']
+            ],
+            'Synthetic records'
+        ) }}
+    </section>
+
+    <section class="section">
+        <h2>Accessible Help</h2>
+
+        {{ help_disclosure(
+            'What does unavailable mean?',
+            'The required information is not available.
+             Missing evidence is not equivalent to zero.'
+        ) }}
+    </section>
+
+    <section class="section">
+        <h2>Chart Container</h2>
+
+        {% call chart_container(
+            'Chart presentation area',
+            'Shared container for future integrated charts.'
+        ) %}
+            <p>No chart data connected.</p>
+        {% endcall %}
+    </section>
+
+    <section class="section">
+        <h2>Modal Dialog</h2>
+
+        {% call modal(
+            'preview-dialog',
+            'Example Details',
+            'Open Details'
+        ) %}
+            <p>
+                This is a synthetic example for testing
+                the shared dialog component.
+            </p>
+        {% endcall %}
+    </section>
+
+</div>
+{% endblock %}

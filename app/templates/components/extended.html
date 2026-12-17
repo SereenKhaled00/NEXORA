@@ -1,0 +1,143 @@
+{# NEXORA - Extended Shared UI Components #}
+
+{% macro warning_message(message, title='Notice') %}
+<div class="nx-warning" role="status">
+    <strong>{{ title }}</strong>
+    <p>{{ message }}</p>
+</div>
+{% endmacro %}
+
+
+{% macro mode_indicator(mode=none) %}
+    {% if mode == 'demo' %}
+        <span class="nx-mode nx-mode-demo">
+            Demo Mode
+        </span>
+    {% elif mode == 'external' %}
+        <span class="nx-mode nx-mode-external">
+            External Resume Mode
+        </span>
+    {% else %}
+        <span class="nx-mode nx-mode-neutral">
+            No input mode selected
+        </span>
+    {% endif %}
+{% endmacro %}
+
+
+{% macro data_table(headers, rows, caption='Results') %}
+<div class="nx-table-wrapper"
+     role="region"
+     aria-label="{{ caption }}"
+     tabindex="0">
+
+    <table class="nx-data-table">
+        <caption>{{ caption }}</caption>
+
+        <thead>
+            <tr>
+                {% for header in headers %}
+                    <th scope="col">{{ header }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in rows %}
+                <tr>
+                    {% for value in row %}
+                        <td>
+                            {% if value is none %}
+                                Not available
+                            {% else %}
+                                {{ value }}
+                            {% endif %}
+                        </td>
+                    {% endfor %}
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="{{ headers|length }}">
+                        No records available.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endmacro %}
+
+
+{% macro help_disclosure(label, explanation) %}
+<details class="nx-help">
+    <summary>{{ label }}</summary>
+    <p>{{ explanation }}</p>
+</details>
+{% endmacro %}
+
+
+{% macro metric_card(label, value=none, description=none) %}
+<article class="nx-metric-card">
+    <h3>{{ label }}</h3>
+
+    <p class="nx-metric-value">
+        {% if value is none %}
+            Not available
+        {% else %}
+            {{ value }}
+        {% endif %}
+    </p>
+
+    {% if description %}
+        <p class="nx-metric-description">
+            {{ description }}
+        </p>
+    {% endif %}
+</article>
+{% endmacro %}
+
+
+{% macro chart_container(title, description=none) %}
+<section class="nx-chart-container">
+    <h3>{{ title }}</h3>
+
+    {% if description %}
+        <p class="nx-chart-description">
+            {{ description }}
+        </p>
+    {% endif %}
+
+    <div class="nx-chart-content">
+        {{ caller() }}
+    </div>
+</section>
+{% endmacro %}
+
+
+{% macro modal(dialog_id, title, button_label='View details') %}
+<button type="button"
+        class="btn btn-outline"
+        data-nx-open-dialog="{{ dialog_id }}"
+        aria-haspopup="dialog">
+    {{ button_label }}
+</button>
+
+<dialog id="{{ dialog_id }}"
+        class="nx-dialog"
+        aria-labelledby="{{ dialog_id }}-title">
+
+    <h2 id="{{ dialog_id }}-title">
+        {{ title }}
+    </h2>
+
+    <div class="nx-dialog-content">
+        {{ caller() }}
+    </div>
+
+    <form method="dialog">
+        <button type="submit" class="btn btn-primary">
+            Close
+        </button>
+    </form>
+</dialog>
+{% endmacro %}
