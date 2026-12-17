@@ -31,4 +31,3 @@ Pending member contributions and verification.
 \- Keep research code independent from website presentation.
 
 \- Do not commit sensitive resumes or private datasets.
-
