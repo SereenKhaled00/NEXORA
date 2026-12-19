@@ -107,4 +107,3 @@ The current integrity verifier checks paths and SHA-256.
 No operational data snapshot is currently approved
 
 by this template or guide alone.
-
