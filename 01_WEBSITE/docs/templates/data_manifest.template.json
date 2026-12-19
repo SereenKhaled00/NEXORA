@@ -1,0 +1,17 @@
+{
+    "data_snapshot": null,
+    "files": [
+        {
+            "logical_id": null,
+            "path": null,
+            "sha256": null,
+            "size_bytes": null,
+            "owner": null,
+            "source": null,
+            "source_version": null,
+            "runtime_modes": [],
+            "file_role": null,
+            "access_restrictions": null
+        }
+    ]
+}
