@@ -2,269 +2,114 @@
 
 ## 1. Purpose
 
-Define the shared integration policy for external resume
+Define how the website passes candidate profiles to recommendations, skill-gap analysis and learning. Preserve the approved algorithms, evidence, configurations, scores, ranks and research outputs.
 
-processing, recommendation readiness, skill evidence, and
+## 2. Decision status
 
-inter-module data exchange.
-
-The policy preserves approved research algorithms,
-
-configurations, scoring, ranking, and research outputs.
-
-## 2. Decision Status
-
-- Selected integration approach: Option B.
-
-- Platform owner: Sereen.
-
-- Implementation status: Pending component interface verification.
-
-- Policy scope: Shared website integration.
-
-- Research algorithms must remain unchanged.
-
-Final implementation requires verification against the actual
-
-interfaces of all participating components.
+Sereen owns the shared platform policy. Option B is selected. This revision proposes platform checks based on Maymona's candidate_profile/0.2 export and Layan's jobs runtime. The team has yet to approve the operational snapshot and complete integration testing. Section 11 lists open decisions.
 
 ## 3. Option B
 
-Option B allows the user to provide a professional title
+Use the extracted title first. If absent, let the user supply a title through the resume component's validator. Keep the extracted and user-provided values separate. Preserve the effective title and its source. Never infer employment history, dates, occupation codes, experience or skills from a supplied title.
 
-for an external resume when required.
+When the effective profile changes, invalidate results for the previous revision, including the selected job and downstream evidence. Reject results returned late for a superseded revision.
 
-The supplied title may be passed to the recommendation
+## 4. Input modes
 
-engine through the approved adapter.
+- Demo uses approved profiles and associated results from one verified snapshot. Preserve recommendation ranks, scores and linked learning outputs.
+- External processes the submitted resume under its own identifier and executes the approved components. Never substitute demo results or results from another resume.
+- Bind all results server-side to the active session, mode, resume, snapshot and applicable profile revision. Reject expired or reset sessions. Keep sensitive profile data out of cookies, logs and Git.
 
-The system must preserve the origin of the professional title.
+## 5. External candidate profile
 
-A user-provided title must not be presented as information
+The following fields describe the reviewed resume export. Preserve additional upstream evidence and warnings.
 
-automatically extracted from the resume.
-
-Missing employment history, experience, dates, and skills
-
-must not be fabricated.
-
-The presence of a professional title alone does not establish
-
-recommendation readiness.
-
-## 4. Input Modes
-
-### Demo Mode
-
-- Use the approved existing resume profiles and data snapshot.
-
-- Preserve approved recommendation ranks and scores.
-
-- Preserve associated skill and learning outputs.
-
-- Do not mix incompatible data versions.
-
-### External Resume Mode
-
-- Process the newly submitted resume.
-
-- Preserve its independently generated resume identifier.
-
-- Use the actual available professional information.
-
-- Apply Option B when required.
-
-- Execute the approved recommendation components.
-
-- Never reuse precomputed results belonging to another resume.
-
-## 5. Candidate Profile Contract
-
-The proposed shared candidate profile includes:
-
-| Field | Proposed Type | Purpose |
+| Field | Representation | Meaning |
 |---|---|---|
-| resume_id | string | Candidate identifier |
-| professional_title | string or null | Professional title |
-| accepted_esco_uris | list or null | Accepted skill identifiers |
-| extraction_status | string | Resume extraction state |
-| skills_status | string | Skill extraction and mapping state |
-| data_snapshot | string or null | Applicable approved data snapshot |
+| resume_id | Nonblank string | Preserve the generated external identifier exactly |
+| input_mode | String | external |
+| professional_title | String or null | Effective title |
+| title_source | String or null | latest_job, header_title, user_provided or null when absent |
+| extracted_professional_title | String or null | Original automatic title |
+| user_provided_title | String or null | Validated Option B input |
+| title_ready | Boolean | Effective title is available |
+| profile_revision | Positive integer | Version of the current profile |
+| accepted_esco_uris | List of strings | Accepted identifiers from the resume component |
+| extracted_skills | List | Extracted mentions used to distinguish empty states |
+| skills_status | String | See section 6 |
+| extraction_status | String | Automatic extraction outcome |
+| usable_for_matching | Boolean | Upstream eligibility based on model text and accepted skills |
+| data_snapshot | Object | Resume processing metadata including engine version and source file information |
 
-Professional title provenance must also be preserved.
+Keep the upstream metadata separately as server-side resume metadata. The session's data_snapshot is a string identifier from the approved operational manifest, or null while unbound. Never substitute a filename, engine version or serialized metadata object. Block execution until the active snapshot matches the verified runtime data.
 
-The exact provenance field name, extraction status values,
+## 6. Skills and extraction
 
-required fields, and nullability rules require confirmation
+| skills_status | Accepted URIs | Extracted mentions |
+|---|---|---|
+| extracted | At least one | Preserve source evidence |
+| no_accepted_esco | Empty list | At least one |
+| none_extracted | Empty list | Empty list |
 
-against the actual resume component interface.
+Missing evidence, null lists and processing failures are distinct from confirmed empty lists. Reject contradictory states. Preserve accepted identifiers without re-normalization.
 
-No unresolved field definition shall be treated as a
+Automatic extraction is limited when the extracted title or accepted skills are absent. With both present, it is complete when summary, education level and employment history are all available, otherwise partial. A user-supplied title does not change automatic extraction status. A parser failure is a separate error.
 
-verified implementation requirement.
+## 7. Matching readiness
 
-## 6. Skills Status Policy
+Preserve the research eligibility flag separately from the website decision. For a valid external profile, derive usable_for_matching_final from the strict upstream Boolean usable_for_matching. Reject missing values, strings and numbers in place of that Boolean. Never default it to true or change it when the user adds a title.
 
-The proposed shared skills_status values are:
+The proposed platform decision can_request_jobs is true only when all checks pass.
 
-### extracted
+1. The active external session owns the exact resume and revision. Its snapshot is approved, verified and consistent across components.
+2. Processing produced a valid profile with a recognized extraction status and consistent evidence. Reject failures and malformed or contradictory fields.
+3. Upstream eligibility is true, skills_status is extracted and there is at least one valid accepted ESCO URI.
+4. title_ready is true and professional_title is nonblank. Its source and value agree with the automatic title or, only when absent, the validated user title.
 
-Skill extraction produced at least one accepted ESCO skill.
+Block execution on any failed check. Request a title only when appropriate. A limited automatic status alone does not block a valid Option B request. Readiness never guarantees results.
 
-### no_accepted_esco
+## 8. Recommendation adapter
 
-Skill mentions were extracted, but no ESCO skill mapping
+Layan's ranking adapter uses seven fields. JobCareerRuntime.external also needs primary_onet_soc. Pass these eight strings to the combined interface after section 7 succeeds.
 
-was accepted.
+| Runtime field | Conversion |
+|---|---|
+| resume_id | Preserve the original identifier |
+| professional_title | Pass the validated effective title |
+| esco_skill_uris | JSON-encode accepted_esco_uris once, preserving values and order |
+| usable_for_matching_final | Serialize the validated research Boolean as True or False |
+| occupation_source | Verified occupation provenance only |
+| has_current_job | Verified employment indicator only |
+| latest_title_norm | Verified normalized latest title only |
+| primary_onet_soc | Verified primary ONET code only |
 
-### none_extracted
+For absent occupational evidence in the reviewed Option B case, send empty strings for the last four fields at this boundary only. Preserve upstream unknowns. Never convert missing employment evidence to false or use title_source as occupation_source. Confirm the mapping for populated occupational records before enabling those cases.
 
-No skill mentions were extracted.
+## 9. Recommendation integrity
 
-These states must remain distinct.
+Keep direct results and exploratory opportunities distinct. Let the engine apply its own retrieval, ranking and fallback rules. Career exploration separately requires research eligibility, current employment, latest_job occupation provenance and a primary ONET code. Preserve the engine's eligibility state even when direct recommendations exist.
 
-A processing failure must not be silently interpreted as
+Preserve identifiers, rank, recommendation_score and associated skill evidence. Never present a score as a hiring probability or alter results for display. Distinguish an empty result from blocked execution or processing failure.
 
-none_extracted.
+## 10. Skill-gap and learning integrity
 
-The extraction status and missing information must be
+Validate the selected job against the active recommendation set. Preserve resume_id, job_id, rank, score and evidence alignment. Distinguish matched, not evidenced and requires verification. Unknown evidence is unavailable, never zero coverage. Preserve approved course mapping, prioritization and traceability to skills and jobs.
 
-preserved according to the upstream contract.
+## 11. Pending verification
 
-The final consistency rules between extraction_status,
+- Confirm Salma's input schema, selected-job semantics, entry point and return structure.
+- Confirm populated occupational fields, complete output schemas and the shared operational snapshot.
+- Verify environment compatibility, server-side session handling, route wiring and revision invalidation in the shared application.
 
-skills_status, and accepted_esco_uris require interface
+## 12. Acceptance criteria
 
-verification.
+| Case | Required behavior |
+|---|---|
+| Synthetic example before title entry, seven accepted URIs | Block the call and request the missing title |
+| Same example after validated Data Analyst title | Allow direct execution when all other checks pass, retain limited and the same seven URIs |
+| Missing career evidence | Preserve career ineligibility separately from direct results |
+| Title alone, false eligibility, invalid flags or contradictory evidence | Block execution |
+| Wrong snapshot, expired session, wrong resume or stale revision | Reject access and discard stale results |
+| Eligible query returning no matches | Preserve the empty outcome without substituting other results |
 
-## 7. Matching Readiness Policy
-
-The platform is responsible for determining
-
-usable_for_matching_final for external candidates.
-
-Readiness must not be automatically set to True.
-
-Before enabling recommendation execution, the platform must:
-
-- Validate the candidate identifier.
-
-- Validate the available professional information.
-
-- Validate the skill evidence representation.
-
-- Verify the applicable data snapshot.
-
-- Apply the actual eligibility conditions of the
-
-&#x20; approved recommendation engine.
-
-- Preserve the existing research restrictions and fallbacks.
-
-Incomplete information must be handled according to the
-
-approved engine requirements.
-
-Missing or unsuccessful processing must not be interpreted
-
-as successful readiness.
-
-If readiness cannot be established, recommendation execution
-
-must remain blocked until the relevant issue is resolved.
-
-The final executable readiness conditions require
-
-verification against the recommendation engine source code.
-
-## 8. Inter-Module Adapter
-
-A shared adapter may translate compatible field names
-
-and representations without modifying scientific evidence.
-
-The proposed mapping for the recommendation component is:
-
-- accepted_esco_uris to esco_skill_uris.
-
-This mapping must be verified against the actual engine
-
-interface before implementation.
-
-The adapter must preserve identifiers, semantic meaning,
-
-missing values, and approved evidence.
-
-It must not fabricate fields or perform undocumented
-
-skill normalization.
-
-## 9. Recommendation Integrity
-
-- Preserve approved scoring and ranking.
-
-- Preserve recommendation identifiers.
-
-- Preserve the distinction between direct recommendations
-
-&#x20; and exploratory career opportunities.
-
-- Do not interpret recommendation scores as hiring
-
-&#x20; probabilities.
-
-- Do not modify recommendations to improve visual outputs.
-
-## 10. Skill-Gap and Learning Integrity
-
-- Consume the approved recommendation and skill evidence
-
-&#x20; interfaces.
-
-- Preserve resume_id, job_id, rank, and score.
-
-- Preserve the distinction between matched, not evidenced,
-
-&#x20; and requires verification.
-
-- Unknown evidence must not be treated as zero coverage.
-
-- Preserve approved course mapping and prioritization policies.
-
-- Preserve course-to-skill and course-to-job traceability.
-
-## 11. Pending Interface Verification
-
-- External candidate profile example.
-
-- Professional title provenance field.
-
-- Final extraction status definitions.
-
-- Final skills status consistency rules.
-
-- Recommendation engine eligibility conditions.
-
-- Final recommendation input and output schemas.
-
-- Skill-gap component input schema and entry point.
-
-- Approved shared data snapshot.
-
-## 12. Acceptance Criteria
-
-The integration policy can be finalized for execution when:
-
-- Actual component interfaces have been verified.
-
-- Shared contracts and adapter mappings are consistent.
-
-- Matching readiness conditions are explicitly defined.
-
-- Demo and external modes remain isolated.
-
-- Research algorithms and configurations remain unchanged.
-
-- Contract and integration tests pass.
-
-- No unsupported results are generated.
+Final acceptance requires team approval of the remaining interfaces and snapshot, passing contract and integration tests in the target environment, isolated demo and external workflows, and end-to-end validation without changes to research behavior.
