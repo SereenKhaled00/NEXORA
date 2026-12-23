@@ -1,0 +1,81 @@
+{
+  "files": [
+    {
+      "path": "02_FINAL_DATA/frozen_parameters/frozen_params.json",
+      "sha256": "ca8d570bdd2f9391cbd8f26f4800b1450615053f470996548cc62d44c69995b7"
+    },
+    {
+      "path": "02_FINAL_DATA/frozen_parameters/skill_blocklist.csv",
+      "sha256": "13cac604ca539aebaa402b0f318905946298f3a7913e7d2660237b05d747293b"
+    },
+    {
+      "path": "02_FINAL_DATA/frozen_parameters/skill_bridge.csv",
+      "sha256": "97a37d7082d7ae47341df80695c824568d1c65fe063ad6607f6441d8e041c253"
+    },
+    {
+      "path": "02_FINAL_DATA/frozen_parameters/skill_vocabulary.csv",
+      "sha256": "ff53045b85c7a017bf5e1b5cd1dcb9d147755732424040434647eeea5a54483d"
+    },
+    {
+      "path": "02_FINAL_DATA/reference_snapshot/VERSIONS.md",
+      "sha256": "789e09b743dceb8784818dcf4c9bd07e0578c20b705540725f40d5943b09cafd"
+    },
+    {
+      "path": "02_FINAL_DATA/reference_snapshot/esco/Processed_Data/Broader_Skill_Relations_output/clean_broader_relations_skill_pillar.csv",
+      "sha256": "977a4b916d1799622b5db274e190d6250d00bd1e767668a1f347360548f16456"
+    },
+    {
+      "path": "02_FINAL_DATA/reference_snapshot/esco/Processed_Data/Skills_output/clean_skills.csv",
+      "sha256": "0d6375e04dda7c53f5596c1f8da434baebda66aa11e7ef6120b7af710b241d91"
+    },
+    {
+      "path": "02_FINAL_DATA/reference_snapshot/esco/Processed_Data/Skills_output/skill_alias_lookup.csv",
+      "sha256": "1ba627973f69d42f42400b6dc4cb1794e9f4894bbc89b602a570f049f5bf3c0a"
+    },
+    {
+      "path": "02_FINAL_DATA/reference_snapshot/onet/Integration/onet_ambiguous_job_title_lookup.csv",
+      "sha256": "c249db8ee55deeea33bc5cef6f2fe3f798c73a8806e895c92bf51ba0c62a8539"
+    },
+    {
+      "path": "02_FINAL_DATA/reference_snapshot/onet/Integration/onet_unique_job_title_lookup.csv",
+      "sha256": "7769becfcb2c1c5c706481ccba7e8504377d1f423a134229486f09cfd614fc89"
+    },
+    {
+      "path": "02_FINAL_DATA/reference_snapshot/onet/clean_job_titles_data.csv",
+      "sha256": "ee62670676f170f834753bb985f95d74979083397a1cee7bcf4e36b58900652b"
+    },
+    {
+      "path": "02_FINAL_DATA/reference_snapshot/onet/clean_job_zones_data.csv",
+      "sha256": "4ebb65e99efda04c89c2e18d9869b67acdffff91d008610484635e13a357dc93"
+    },
+    {
+      "path": "02_FINAL_DATA/reference_snapshot/onet/clean_occupation_data.csv",
+      "sha256": "6b14cec041a0e0f63f61eeb63dac0eb27b0dc7153440511bd268bcb4df52c321"
+    },
+    {
+      "path": "02_FINAL_DATA/reference_snapshot/onet/clean_software_skills_data.csv",
+      "sha256": "329df021cbae14fd30726f932668ddd197c52011b0411bad247d73154e775689"
+    },
+    {
+      "path": "02_FINAL_DATA/reference_snapshot/skill_blocklist.csv",
+      "sha256": "13cac604ca539aebaa402b0f318905946298f3a7913e7d2660237b05d747293b"
+    },
+    {
+      "path": "02_FINAL_DATA/reference_snapshot/skill_bridge.csv",
+      "sha256": "97a37d7082d7ae47341df80695c824568d1c65fe063ad6607f6441d8e041c253"
+    },
+    {
+      "path": "processed/resume_esco_skills.csv",
+      "sha256": "a692f75c9462cd3f9105bf2d7f3c025ee359722ef888f13cdc2e6cdea46a80ce"
+    },
+    {
+      "path": "processed/resume_jobs.csv",
+      "sha256": "2d1c78ae68e0b6c9e58fa6a55f639cbcadebc9b689de3b88baf598987436c7a6"
+    },
+    {
+      "path": "processed/resume_profiles.csv",
+      "sha256": "6e8e1465897d170421a9323b4194b138b3c80b048bb51b4fa202444f067028a5"
+    }
+  ],
+  "data_snapshot": "resume-v1.2-c7e673e8beda8b1a"
+}

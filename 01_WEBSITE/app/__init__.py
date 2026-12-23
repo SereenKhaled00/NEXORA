@@ -38,7 +38,8 @@ def create_app(test_config=None):
     )
 
     from app.main.routes import main_bp, generate_csrf_token
-    from app.resume.routes import resume_bp
+    from app.resume import resume_bp, init_resume
+    init_resume(app)
     from app.jobs.routes import jobs_bp
     from app.skills_learning.routes import skills_learning_bp
 
