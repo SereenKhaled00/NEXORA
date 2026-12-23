@@ -146,6 +146,7 @@ class SharedUIComponentsTests(unittest.TestCase):
             response = client.get(
                 "/static/css/components.css"
             )
+            self.addCleanup(response.close)
 
             self.assertEqual(response.status_code, 200)
             self.assertIn("text/css", response.content_type)
@@ -166,6 +167,7 @@ class SharedUIComponentsTests(unittest.TestCase):
     def test_skip_link_styles(self):
         with self.app.test_client() as client:
             response = client.get("/static/css/main.css")
+            self.addCleanup(response.close)
 
             self.assertEqual(response.status_code, 200)
 

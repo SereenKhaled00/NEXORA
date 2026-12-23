@@ -31,6 +31,12 @@ def create_app(test_config=None):
         ttl_seconds=app.config["SESSION_TTL_SECONDS"]
     )
 
+    from app.shared.workspace_store import WorkspaceStore
+    app.extensions["workspace_store"] = WorkspaceStore(
+        app.extensions["session_store"],
+        retention=app.config.get("RESUME_RETENTION_SECONDS", 3600)
+    )
+
     from app.main.routes import main_bp, generate_csrf_token
     from app.resume.routes import resume_bp
     from app.jobs.routes import jobs_bp

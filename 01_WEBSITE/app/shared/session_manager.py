@@ -37,6 +37,7 @@ def reset_session():
 
     if isinstance(session_id, str) and session_id:
         get_session_store().delete(session_id)
+        current_app.extensions["workspace_store"].forget(session_id)
 
     session.clear()
 
