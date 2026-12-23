@@ -159,7 +159,7 @@
   <div class="rs-actions rs-actions-end">
     <form method="post" action="{{ url_for('resume.reset') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="rs-btn rs-btn-outline" type="submit">Upload Another Resume</button></form>
     <a class="rs-btn rs-btn-outline" href="#skill-details" onclick="document.getElementById('skill-details').open = true">View Skill Details</a>
-    <form method="post" action="{{ url_for('resume.find_jobs') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <form method="post" action="{{ url_for('resume.find_jobs') }}"><input type="hidden" name="revision" value="{{ p.profile_revision }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <button class="rs-btn rs-btn-primary" type="submit" {% if not can_request_jobs %}aria-describedby="rs-jobs-note"{% endif %}>Find Job Matches</button>
     </form>
   </div>

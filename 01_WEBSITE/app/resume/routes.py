@@ -100,7 +100,7 @@ def profile():
         return _go('upload')
     blockers = svc.job_blockers(p)
     return render_template('resume/profile.html',p=p,NA=svc.NOT_AVAILABLE,can_request_jobs=not blockers,
-        job_notes=[svc.JOB_BLOCKERS[b] for b in blockers], jobs_connected=False,
+        job_notes=[svc.JOB_BLOCKERS[b] for b in blockers], jobs_connected=True,
         title_input=_enabled() and p['input_mode']=='external' and not p['extracted_professional_title'],
         title_max=svc.TITLE_MAX_LEN,education_display=svc.education_display(p.get('education_text')))
 
@@ -143,14 +143,30 @@ def reset():
 
 @resume_bp.post('/find-jobs')
 def find_jobs():
+    from app.jobs.routes import run_matching
+    from app.shared.recommendation_adapter import RecommendationBlocked
     try:
-        _,p=_read()
+        binding, p = _read()
     except WorkspaceError:
-        return _go('upload')
-    blockers=svc.job_blockers(p)
+        return _go("upload")
+    if "revision" not in request.form:
+        flash("Please review your current profile and select Find Job Matches again.", "warning")
+        return _go("profile")
+    if request.form.get("revision") != str(binding.profile_revision):
+        abort(409)
+    blockers = svc.job_blockers(p)
     if blockers:
         for reason in blockers:
-            flash(svc.JOB_BLOCKERS[reason],'warning')
-    else:
-        flash('Job matching is not connected in this build.','info')
-    return _go('profile')
+            flash(svc.JOB_BLOCKERS[reason], "warning")
+        return _go("profile")
+    try:
+        run_matching(binding, p, _verification())
+    except RecommendationBlocked:
+        flash("Check the title and skills in your profile before matching.", "warning")
+        return _go("profile")
+    except WorkspaceError:
+        abort(409)
+    except (OSError, ImportError, ValueError, RuntimeError) as exc:
+        current_app.logger.error("Job matching unavailable (%s)", type(exc).__name__)
+        abort(503)
+    return redirect(url_for("jobs.recommendations"), code=303)

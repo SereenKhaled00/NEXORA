@@ -1,0 +1,410 @@
+
+/* NEXORA — Job details and visual score breakdown */
+
+.nx-detail {
+    --nx-detail-navy: #101F35;
+    --nx-detail-gold: #D4B16B;
+    --nx-detail-emerald: #21866B;
+    --nx-detail-green-dark: #104B40;
+    --nx-detail-background: #F5F7FA;
+    --nx-detail-border: #E2E8F0;
+    --nx-detail-muted: #64748B;
+
+    color: var(--nx-detail-navy);
+    font-family: Inter, Arial, sans-serif;
+    padding: 22px;
+    line-height: 1.6;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.nx-detail,
+.nx-detail * {
+    box-sizing: border-box;
+}
+
+.nx-detail-eyebrow {
+    color: var(--nx-detail-emerald);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.nx-detail-header {
+    margin-bottom: 18px;
+}
+
+.nx-detail-header h2 {
+    margin: 6px 0 14px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.nx-detail-header h3 {
+    margin: 0 0 10px;
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+.nx-detail-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--nx-detail-muted);
+    font-size: 13px;
+}
+
+.nx-detail-meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.nx-detail-meta-item svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.nx-detail-identifiers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.nx-detail-identifiers span {
+    background: var(--nx-detail-background);
+    border: 1px solid var(--nx-detail-border);
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.nx-detail-identifiers .nx-detail-rank {
+    background: #F5E5BC;
+    border-color: #E5D2A0;
+    font-weight: 700;
+}
+
+.nx-detail-score {
+    background: #EDF8F2;
+    color: var(--nx-detail-green-dark);
+    border: 1px solid #CDE5D9;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.nx-detail-score-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nx-detail-score-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nx-detail-score-number {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+.nx-detail-score p {
+    font-size: 11px;
+    color: #475569;
+    margin: 8px 0 0;
+}
+
+.nx-detail-section {
+    border-bottom: 1px solid var(--nx-detail-border);
+    padding: 20px 0;
+}
+
+.nx-detail-section h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.nx-detail-section p {
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.nx-detail-muted {
+    color: var(--nx-detail-muted);
+    font-size: 12px !important;
+}
+
+.nx-detail-score-metrics {
+    display: grid;
+    gap: 15px;
+    margin: 18px 0 12px;
+}
+
+.nx-detail-score-metric {
+    min-width: 0;
+}
+
+.nx-detail-metric-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.nx-detail-metric-heading strong {
+    color: var(--nx-detail-green-dark);
+    font-weight: 700;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.nx-detail-meter {
+    display: block;
+    width: 100%;
+    height: 10px;
+    border: none;
+    accent-color: var(--nx-detail-emerald);
+}
+
+.nx-detail-meter::-webkit-meter-bar {
+    background: #E5EBE8;
+    border: none;
+    border-radius: 10px;
+}
+
+.nx-detail-meter::-webkit-meter-optimum-value {
+    background: var(--nx-detail-emerald);
+    border-radius: 10px;
+}
+
+.nx-detail-meter::-moz-meter-bar {
+    background: var(--nx-detail-emerald);
+    border-radius: 10px;
+}
+
+.nx-detail-expand {
+    background: var(--nx-detail-background);
+    border: 1px solid var(--nx-detail-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 14px;
+}
+
+.nx-detail-expand summary {
+    color: var(--nx-detail-green-dark);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nx-detail-expand summary:focus-visible {
+    outline: 3px solid var(--nx-detail-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.nx-detail-formula {
+    background: #FFFFFF;
+    border: 1px solid #DCE7E1;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+.nx-detail-formula > span {
+    display: block;
+    font-size: 11px;
+    color: var(--nx-detail-green-dark);
+    font-weight: 600;
+}
+
+.nx-detail-formula > strong {
+    display: block;
+    margin: 7px 0;
+    font-size: 15px;
+    color: var(--nx-detail-navy);
+    font-variant-numeric: tabular-nums;
+}
+
+.nx-detail-formula > small {
+    display: block;
+    color: var(--nx-detail-muted);
+    font-size: 11px;
+}
+
+.nx-detail-query {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--nx-detail-background);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.nx-detail-query span {
+    color: var(--nx-detail-muted);
+    font-size: 11px;
+}
+
+.nx-detail-query strong {
+    font-size: 13px;
+}
+
+.nx-detail-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.nx-detail-field {
+    background: var(--nx-detail-background);
+    border: 1px solid var(--nx-detail-border);
+    border-radius: 8px;
+    padding: 12px;
+    min-width: 0;
+}
+
+.nx-detail-field > span {
+    display: block;
+    color: var(--nx-detail-muted);
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.nx-detail-field > strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.nx-detail-source-text {
+    background: var(--nx-detail-background);
+    border: 1px solid var(--nx-detail-border);
+    border-radius: 8px;
+    padding: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.nx-detail-expand .nx-detail-source-text {
+    background: #FFFFFF;
+    margin-top: 12px;
+}
+
+.nx-detail-occupation {
+    display: grid;
+    gap: 8px;
+}
+
+.nx-detail-footer {
+    padding-top: 20px;
+}
+
+.nx-detail-notice {
+    background: #FBF8F1;
+    border: 1px solid #E8DCC1;
+    border-left: 4px solid var(--nx-detail-gold);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.nx-detail-notice strong {
+    font-size: 12px;
+}
+
+.nx-detail-notice p {
+    color: #475569;
+    font-size: 11px;
+    margin: 6px 0 0;
+}
+
+.nx-detail-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-top: 16px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: var(--nx-detail-green-dark);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nx-detail-action:hover {
+    background: #186452;
+    color: #FFFFFF;
+}
+
+.nx-detail-action:focus-visible {
+    outline: 3px solid var(--nx-detail-gold);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+
+    .nx-detail {
+        padding: 16px;
+    }
+
+    .nx-detail-header h3 {
+        font-size: 20px;
+    }
+
+    .nx-detail-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nx-detail-score-number {
+        font-size: 26px;
+    }
+
+}
+
+
+/* STEP 5.6.3 - Visual Refinements */
+
+
+.nx-detail {
+    padding: 18px;
+    min-width: 0;
+}
+
+.nx-detail-section {
+    padding-block: 16px;
+}
+
+.nx-detail-score-metrics {
+    gap: 10px;
+}
+
+.nx-detail-source-text {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+
+    .nx-detail {
+        padding: 14px;
+    }
+
+}
