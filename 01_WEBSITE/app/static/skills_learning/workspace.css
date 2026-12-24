@@ -1,0 +1,69 @@
+.shell { --navy:#101F35; --green:#176c56; --gold:#D4B16B; font-family:Inter,system-ui,sans-serif; }
+.shell .sidebar { position:static; width:auto; height:auto; background:#101F35; }
+.shell .main { min-width:0; margin:0; overflow-wrap:anywhere; }
+.shell .sidebar nav a { text-decoration:none; }
+.shell .sidebar nav a:hover, .shell .sidebar nav a:focus-visible { background:#21415c; }
+.shell .brand { color:white; }
+.shell .brand::before { content:""; height:1em; width:5px; background:#D4B16B; }
+.shell .panel,.shell .course-card,.shell .job-select,.shell select { min-width:0; max-width:100%; }
+.shell progress { width:100%; accent-color:#21866B; }
+.shell .trace-scroll { max-width:100%; overflow-x:auto; }
+@media (max-width:900px) {
+  .shell { display:block; }
+  .shell .sidebar { display:block; padding:14px; }
+  .shell .sidebar nav { display:flex; flex-wrap:wrap; gap:4px; margin-top:10px; }
+  .shell .sidebar nav a { padding:8px 10px; font-size:14px; }
+  .shell .main { padding:18px 12px; }
+}
+
+/* Responsive skills and course evidence */
+.shell .notice > strong:first-child + span { display:block; margin-top:3px; }
+.shell .course-rank { flex:none; white-space:nowrap; }
+.shell .overview-row strong { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.shell .bar-track progress { display:block; height:100%; border:0; }
+@media (max-width:700px) {
+  .shell .main .panel { padding:14px; }
+  .shell .tabs { display:flex; gap:4px; flex-wrap:wrap; justify-content:space-between; }
+  .shell .tabs a { padding:12px 2px; font-size:13px; }
+  .shell .overview-row { grid-template-columns:minmax(0,1fr) auto; gap:6px 12px; }
+  .shell .overview-row strong { text-align:right; }
+  .shell .overview-row .bar-track { grid-column:1/-1; grid-row:2; height:9px; }
+  .shell .overview-list { display:grid; gap:18px; }
+  .shell .skills-job-facts > div { min-width:0; flex:1 1 42%; }
+  .shell .job-select button, .shell .skills-job-facts a, .shell .learning-summary .link-button {
+    width:100%; text-align:center; justify-content:center; white-space:normal;
+  }
+  .shell .main :is(button,select,.link-button,.skills-learning-link) { min-height:44px; max-width:100%; }
+  .shell .course-action { display:grid; width:100%; margin:0; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .shell .course-action .link-button { white-space:normal; padding:9px 5px; text-align:center; }
+  .shell .course-card { padding:14px; gap:12px; }
+  .shell .course-body { min-width:0; }
+  .shell .course-title { flex-wrap:wrap; gap:5px; }
+  .shell .course-title h2 { line-height:1.35; }
+  .shell .learning-summary { gap:10px; padding:14px; }
+  .shell .learning-summary > div:nth-child(2) { min-width:0; }
+  .shell .main .filter, .shell .trace-heading, .shell .section-heading { flex-wrap:wrap; }
+  .shell .main .filter select { min-width:0; flex:1 1 130px; }
+  .shell .main .learning-filter select { flex-basis:100%; }
+  .shell .trace-heading form { min-width:0; width:100%; max-width:100%; }
+  .shell .trace-heading select { flex:1 1 100%; width:100%; }
+  .shell .main :is(.table-scroll,.trace-scroll) table,
+  .shell .main :is(.table-scroll,.trace-scroll) tbody { display:block; width:100%; min-width:0; }
+  .shell .main :is(.table-scroll,.trace-scroll) thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .shell .main :is(.table-scroll,.trace-scroll) tr {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:8px;
+    padding:14px 0; border-top:1px solid #dae3ea;
+  }
+  .shell .main :is(.table-scroll,.trace-scroll) td {
+    display:block; width:100%; min-width:0; padding:0; border:0;
+    font-size:14px; line-height:1.5; overflow-wrap:anywhere; white-space:normal;
+  }
+  .shell .main :is(.table-scroll,.trace-scroll) td:first-child { font-size:16px; color:#101f35; }
+  .shell .main :is(.table-scroll,.trace-scroll) summary { cursor:pointer; padding:6px 0; }
+  .shell .main .trace-table td:not(:first-child)::before {
+    display:block; color:#516574; font-weight:600; font-size:12px; margin:4px 0;
+  }
+  .shell .trace-table td:nth-child(2)::before { content:"Skill"; }
+  .shell .trace-table td:nth-child(3)::before { content:"Direct job"; }
+  .shell .trace-table td:nth-child(4)::before { content:"Evidence / Mapping"; }
+}

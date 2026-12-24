@@ -1,4 +1,3 @@
-
 """NEXORA jobs and career exploration Blueprint."""
 
 from collections.abc import Mapping
@@ -337,7 +336,8 @@ def _profile_url():
 
 jobs_bp = create_jobs_blueprint(
     load_context=load_jobs_context, career_presentation=_CareerView(),
-    render_page=_render, profile_url=_profile_url
+    render_page=_render, profile_url=_profile_url,
+    skill_gaps_url=lambda job_id: url_for("skills_learning.skill_gaps", job_id=job_id)
 )
 
 
