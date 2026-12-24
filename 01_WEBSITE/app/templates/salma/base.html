@@ -1,5 +1,5 @@
-{% extends "base.html" %}
-{% block extra_css %}
+{% extends "workspace.html" %}
+{% block section_css %}
   {{ super() }}
   <link rel="stylesheet" href="{{ url_for('static', filename='skills_learning/salma.css') }}">
   {% block extra_head %}{% endblock %}
@@ -7,16 +7,6 @@
 {% endblock %}
 {% block content %}
 <div class="shell">
-  <aside class="sidebar">
-    <div class="brand">NEXORA</div>
-    <nav aria-label="Workspace">
-    {% for item in workspace_navigation %}
-      {% if item.enabled %}
-      <a href="{{ item.url }}"{% if item.active or (page=='traceability' and item.endpoint=='skills_learning.learning') %} class="active" aria-current="page"{% endif %}>{{ item.label }}</a>
-      {% endif %}
-    {% endfor %}
-    </nav>
-  </aside>
   <div class="main">
     {% block results %}{% endblock %}
   </div>

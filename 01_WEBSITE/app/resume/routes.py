@@ -170,3 +170,18 @@ def find_jobs():
         current_app.logger.error("Job matching unavailable (%s)", type(exc).__name__)
         abort(503)
     return redirect(url_for("jobs.recommendations"), code=303)
+
+
+@resume_bp.context_processor
+def workspace_result_state():
+    """Unlock result links only for the active, published revision."""
+    available = False
+    try:
+        store, sid = active_workspace()
+        binding, _ = store.read(sid)
+        verified = _verification()
+        if verified and verified.get("passed") and binding.data_snapshot == verified["data_snapshot"]:
+            available = "bundle" in store.results(sid, binding)
+    except WorkspaceError:
+        pass
+    return {"workspace_has_matches": available}

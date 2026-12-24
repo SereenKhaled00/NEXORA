@@ -1,6 +1,6 @@
-{% extends "base.html" %}
+{% extends "workspace.html" %}
 {% block title %}{{ title }} · NEXORA{% endblock %}
-{% block extra_css %}
+{% block section_css %}
   {{ super() }}
   {% for path in styles %}
     <link rel="stylesheet" href="{{ url_for('static', filename=path) }}">

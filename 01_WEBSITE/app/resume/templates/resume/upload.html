@@ -1,9 +1,8 @@
-{% extends "base.html" %}
+{% extends "workspace.html" %}
 {% block title %}Upload Your Resume · NEXORA{% endblock %}
-{% block extra_css %}{{ super() }}<link rel="stylesheet" href="{{ url_for('resume.static', filename='resume/resume.css') }}">{% endblock %}
+{% block section_css %}{{ super() }}<link rel="stylesheet" href="{{ url_for('resume.static', filename='resume/resume.css') }}">{% endblock %}
 {% block content %}
 <div class="rs-page">
-  <a class="rs-btn rs-btn-outline" href="{{ url_for('main.home') }}">NEXORA Home</a>
   <header class="rs-header">
     <h1>Upload Your Resume</h1>
     <p>Add your resume to create your profile and get personalized recommendations.</p>

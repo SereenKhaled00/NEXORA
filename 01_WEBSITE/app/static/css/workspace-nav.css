@@ -1,0 +1,53 @@
+/* Shared workspace navigation. The landing page and component previews keep their layouts. */
+body.nx-workspace {
+  --rail: 224px;
+  display:grid; grid-template-columns:var(--rail) minmax(0,1fr);
+  min-height:100vh; margin:0; background:#f5f7fa; color:#1f2937;
+  font: 16px/1.55 Inter,system-ui,sans-serif;
+}
+.nx-workspace > #main-content { min-width:0; width:100%; padding:clamp(20px,2.4vw,40px); }
+.nx-workspace > .skip-link { position:fixed; z-index:1200; }
+.nx-workspace .nx-rail {
+  display:flex; flex-direction:column; align-self:start; position:sticky; top:0;
+  height:100vh; height:100dvh; overflow-y:auto; background:#101f35;
+  color:white; padding:30px 14px; gap:28px; font:500 14px/1.4 Inter,system-ui,sans-serif;
+}
+.nx-rail .nx-wordmark { display:block; align-self:flex-start; margin:0 12px;
+  font-size:23px; line-height:1.4; font-weight:800; letter-spacing:.07em; color:white; text-decoration:none; }
+.nx-wordmark span { color:#d4b16b; }
+.nx-rail .nx-sections { display:grid; gap:6px; }
+.nx-sections > :is(a,span) { display:flex; align-items:center; gap:12px; background:none;
+  padding:12px; min-height:46px; border-radius:8px; color:#f4f7fc; text-decoration:none; }
+.nx-sections svg { width:19px; height:19px; flex:none; color:#c1d2e4; }
+.nx-sections > a:hover { color:white; background:#243850; }
+.nx-sections > a[aria-current] { background:#176c56; color:white; font-weight:700; }
+.nx-sections > a[aria-current] svg { color:white; }
+.nx-sections > span[aria-disabled] { color:#a1b1c6; }
+.nx-sections > span[aria-disabled] svg { color:#8196b0; }
+.nx-rail a:focus-visible { outline:3px solid #d4b16b; outline-offset:2px; }
+.nx-rail .nx-nav-note { border-top:1px solid #35465c; margin:0 10px; padding-top:16px; color:#ccdaea; font-size:13px; }
+.nx-workspace #main-content .rs-page { padding:0; }
+.nx-workspace #main-content .shell { display:block; min-height:0; max-width:1440px; margin:auto; }
+.nx-workspace #main-content .shell > .main { padding:0; }
+.nx-workspace #main-content :is(.rs-header,.nx-jobs-page-header,.nx-careers-page-header,.page-header) h1 {
+  color:#101f35; font:750 clamp(1.5rem,2.2vw,2rem)/1.2 Inter,system-ui,sans-serif; letter-spacing:-.025em;
+}
+@media(max-width:1180px) {
+  body.nx-workspace { display:block; }
+  .nx-workspace .nx-rail { height:auto; position:static; padding:14px 18px; gap:10px; overflow:visible; }
+  .nx-rail .nx-wordmark { margin:0; font-size:20px; }
+  .nx-rail .nx-sections { grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; }
+  .nx-sections > :is(a,span) { font-size:13px; padding:7px 4px; gap:6px; justify-content:center; text-align:center; }
+  .nx-rail .nx-nav-note { border:0; padding:0; margin:0; }
+}
+@media(max-width:930px) {
+  .nx-rail .nx-sections { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .nx-workspace > #main-content { padding:20px 14px; }
+}
+@media(max-width:530px) {
+  .nx-workspace .nx-rail { padding:10px 12px 12px; gap:7px; }
+  .nx-sections > :is(a,span) { min-height:44px; font-size:13px; line-height:1.2; }
+  .nx-sections svg { display:none; }
+  .nx-rail .nx-nav-note { font-size:12px; }
+  .nx-workspace > #main-content { padding:18px 12px; }
+}

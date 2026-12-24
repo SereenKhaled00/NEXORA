@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "dashboard.html" import nav_icon %}
+{% block body_class %}nx-workspace{% endblock %}
+{% block extra_css %}
+  {{ super() }}
+  {% block section_css %}{% endblock %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/workspace-nav.css') }}">
+{% endblock %}
+{% block sidebar %}
+  {% set active = {'jobs.job_details':'jobs.recommendations',
+                   'skills_learning.traceability':'skills_learning.learning',
+                   'resume.upload_post':'resume.upload',
+                   'resume.demo_select':'resume.upload'}.get(request.endpoint, request.endpoint) %}
+  {% set ready = request.blueprint != 'resume' or workspace_has_matches|default(false) %}
+  <aside class="nx-rail">
+    <a class="nx-wordmark" href="{{ url_for('main.home') }}" aria-label="NEXORA Home">NEX<span>ORA</span></a>
+    <nav class="nx-sections" aria-label="Workspace">
+    {% for item in workspace_navigation %}
+      {% if item.enabled and (ready or item.endpoint in ('resume.upload', 'resume.profile')) %}
+        <a href="{{ item.url }}"{% if item.endpoint == active %} aria-current="page"{% endif %}>
+          {{ nav_icon(item.icon) }}<span>{{ item.label }}</span>
+        </a>
+      {% else %}
+        <span aria-disabled="true">{{ nav_icon(item.icon) }}<span>{{ item.label }}</span></span>
+      {% endif %}
+    {% endfor %}
+    </nav>
+    {% if not ready %}
+    <p class="nx-nav-note">{% if workspace_navigation|selectattr('endpoint','equalto','resume.profile')|selectattr('enabled')|list %}Select Find Job Matches on your profile to unlock results.{% else %}Upload a resume or select a demo to get started.{% endif %}</p>
+    {% endif %}
+  </aside>
+{% endblock %}
