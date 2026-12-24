@@ -645,3 +645,34 @@
     }
 
 }
+
+/* NEXORA landing: balanced team rows and readable career labels */
+.landing-page #team .card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.landing-page .hero-note {
+    max-width: 52ch;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.landing-page .hero-visual text {
+    font-weight: 600;
+}
+@media (max-width: 1056px) {
+    .landing-page #team .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .landing-page .hero-visual text {
+        font-size: 24px;
+    }
+}
+@media (max-width: 768px) {
+    .landing-page .hero-note {
+        margin-inline: auto;
+    }
+}
+@media (max-width: 540px) {
+    .landing-page #team .card-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
