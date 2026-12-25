@@ -1,0 +1,380 @@
+{
+  "checks": [
+    {
+      "check": "LAYAN.zip CRC",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "check": "LAYAN.zip unique paths",
+      "actual": 28,
+      "expected": 28,
+      "passed": true
+    },
+    {
+      "check": "job_profiles_runtime.csv rows",
+      "actual": 123842,
+      "expected": 123842,
+      "passed": true
+    },
+    {
+      "check": "direct_recommendations.csv rows",
+      "actual": 12355,
+      "expected": 12355,
+      "passed": true
+    },
+    {
+      "check": "career_opportunities.csv rows",
+      "actual": 2105,
+      "expected": 2105,
+      "passed": true
+    },
+    {
+      "check": "accepted_onet_mappings.csv rows",
+      "actual": 12288,
+      "expected": 12288,
+      "passed": true
+    },
+    {
+      "check": "resume_status.csv rows",
+      "actual": 2476,
+      "expected": 2476,
+      "passed": true
+    },
+    {
+      "check": "resume_esco_skill_profiles.csv rows",
+      "actual": 32099,
+      "expected": 32099,
+      "passed": true
+    },
+    {
+      "check": "MAYMONA_epdor6s_.zip CRC",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "check": "MAYMONA_epdor6s_.zip unique paths",
+      "actual": 20,
+      "expected": 20,
+      "passed": true
+    },
+    {
+      "check": "resume_profiles.csv rows",
+      "actual": 2481,
+      "expected": 2481,
+      "passed": true
+    },
+    {
+      "check": "resume_jobs.csv rows",
+      "actual": 11733,
+      "expected": 11733,
+      "passed": true
+    },
+    {
+      "check": "resume_esco_skills.csv rows",
+      "actual": 32099,
+      "expected": 32099,
+      "passed": true
+    },
+    {
+      "check": "SALMA_2ddb45d3.zip CRC",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "check": "SALMA_2ddb45d3.zip unique paths",
+      "actual": 109,
+      "expected": 109,
+      "passed": true
+    },
+    {
+      "check": "direct_recommendations_runtime.csv rows",
+      "actual": 12355,
+      "expected": 12355,
+      "passed": true
+    },
+    {
+      "check": "operational_top5_pair_skill_gap_summary.csv rows",
+      "actual": 12355,
+      "expected": 12355,
+      "passed": true
+    },
+    {
+      "check": "operational_top5_skill_evidence_details.csv rows",
+      "actual": 89825,
+      "expected": 89825,
+      "passed": true
+    },
+    {
+      "check": "operational_top5_missing_skill_priorities.csv rows",
+      "actual": 56805,
+      "expected": 56805,
+      "passed": true
+    },
+    {
+      "check": "operational_top5_course_recommendations.csv rows",
+      "actual": 22653,
+      "expected": 22653,
+      "passed": true
+    },
+    {
+      "check": "operational_top5_course_skill_explanations.csv rows",
+      "actual": 22670,
+      "expected": 22670,
+      "passed": true
+    },
+    {
+      "check": "operational_top5_course_to_job_traceability.csv rows",
+      "actual": 44780,
+      "expected": 44780,
+      "passed": true
+    },
+    {
+      "check": "job_esco_skill_profiles.csv rows",
+      "actual": 123849,
+      "expected": 123849,
+      "passed": true
+    },
+    {
+      "check": "resume unique",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "job unique",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "direct unique",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "career unique",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "runtime unique",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "gap unique",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "evidence unique",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "priority unique",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "course unique",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "direct resume FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "direct job FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "career resume FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "career job FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "runtime resume FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "runtime job FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "gap resume FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "gap job FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "evidence resume FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "evidence job FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "trace resume FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "trace job FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "direct career overlap",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "runtime ranked pairs symmetric difference",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "gap ranked pairs symmetric difference",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "scores within 1e-10",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "check": "evidence ranked pair FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "trace ranked pair FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "explanation course FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "trace explanation FK",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "resume skill relationship equality",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "gap status counts",
+      "actual": {
+        "observed_partial": 11990,
+        "unknown_job_skill_evidence": 365
+      },
+      "expected": {
+        "observed_partial": 11990,
+        "unknown_job_skill_evidence": 365
+      },
+      "passed": true
+    },
+    {
+      "check": "evidence status counts",
+      "actual": {
+        "not_evidenced": 72308,
+        "matched": 17476,
+        "requires_verification": 41
+      },
+      "expected": {
+        "matched": 17476,
+        "not_evidenced": 72308,
+        "requires_verification": 41
+      },
+      "passed": true
+    },
+    {
+      "check": "mapping status counts",
+      "actual": {
+        "accepted_exact": 12223,
+        "accepted_manual": 65
+      },
+      "expected": {
+        "accepted_exact": 12223,
+        "accepted_manual": 65
+      },
+      "passed": true
+    },
+    {
+      "check": "direct resumes",
+      "actual": 2472,
+      "expected": 2472,
+      "passed": true
+    },
+    {
+      "check": "career resumes",
+      "actual": 421,
+      "expected": 421,
+      "passed": true
+    },
+    {
+      "check": "course resumes",
+      "actual": 2464,
+      "expected": 2464,
+      "passed": true
+    }
+  ],
+  "passed": 59,
+  "total": 59
+}
