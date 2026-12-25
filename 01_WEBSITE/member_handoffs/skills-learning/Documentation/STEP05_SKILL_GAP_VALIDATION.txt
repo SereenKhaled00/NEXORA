@@ -1,0 +1,28 @@
+STEP 05 — Skill-gap web adapter validation
+Development environment: Python 3.13.5, pandas 2.2.3. Windows Python 3.12.4 local test pending.
+12 web unit tests passed.
+Full real-data replay used the uploaded v1.2 resume profiles and direct recommendations, Task2 job profiles, 411 exclusion audit and staged ESCO reference. Their SHA-256 hashes matched the v1.2 input manifest.
+All 12,355 pair summary rows and all 89,825 skill detail rows matched the v1.2 reference outputs exactly by sorted keys and values (not file byte comparison). All original recommendation fields and ordering preserved per resume. Reference: preliminary archive embedded in Salma AUD02 member closeout evidence.
+No changes to original ranking, research code or original research files. Unknown candidate evidence and missing job profiles explicitly supported for website use; inconsistent upstream evidence is rejected.
+Local testing command: .\.venv\Scripts\python.exe .\Tests\test_web_skill_gap.py
+
+test_duplicate_rank (__main__.TestWebGap.test_duplicate_rank) ... ok
+test_eligibility (__main__.TestWebGap.test_eligibility) ... ok
+test_known_empty_resume (__main__.TestWebGap.test_known_empty_resume) ... ok
+test_load_profiles (__main__.TestWebGap.test_load_profiles) ... ok
+test_no_jobs (__main__.TestWebGap.test_no_jobs) ... ok
+test_partition (__main__.TestWebGap.test_partition) ... ok
+test_preserve_order_and_score (__main__.TestWebGap.test_preserve_order_and_score) ... ok
+test_reject_overlap (__main__.TestWebGap.test_reject_overlap) ... ok
+test_reject_unknown_uri (__main__.TestWebGap.test_reject_unknown_uri) ... ok
+test_status_mismatch (__main__.TestWebGap.test_status_mismatch) ... ok
+test_unknown_job (__main__.TestWebGap.test_unknown_job) ... ok
+test_unknown_resume (__main__.TestWebGap.test_unknown_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.314s
+
+OK
+
+operational_top5_pair_skill_gap_summary.csv 12355 EXACT MATCH
+operational_top5_skill_evidence_details.csv 89825 EXACT MATCH

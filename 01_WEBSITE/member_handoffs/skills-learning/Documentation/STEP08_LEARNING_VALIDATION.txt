@@ -1,0 +1,5 @@
+STEP 08 — Learning page independent preview
+Uses existing STEP 06 recommend_learning and STEP 05 skill-gap adapter unchanged.
+Mock-only fixture change: add approved accounting URI to mock job 5 (Payroll Assistant), to exercise actual course cards. No research inputs or outputs changed. Mock yields 3 ranked courses and 2 skills without approved mappings. Partial evidence disclosed.
+Existing files updated: salma_web/__init__.py, preview_data.py, templates/salma/base.html. New files: learning.py, learning.html, learning.css, test_web_learning_page.py.
+Validation in build environment: Learning 9 passed, 3 skipped (Flask unavailable); Skills regression 9 passed, 3 skipped (Flask unavailable). Local Flask tests required. No dependency additions. Standalone preview layout, not integrated with shared app. Full separate traceability view remains STEP 09.
