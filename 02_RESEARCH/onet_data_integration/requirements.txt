@@ -1,0 +1,12 @@
+# Versions observed in the validated research environment (Python 3.12.7).
+pandas==2.2.2
+numpy==1.26.4
+matplotlib==3.9.2
+scikit-learn==1.5.1
+scipy==1.13.1
+psutil==5.9.0
+openpyxl==3.1.5
+nbformat==5.10.4
+nbclient==0.8.0
+ipykernel==6.28.0
+# RapidFuzz was not installed; its availability check is optional.
