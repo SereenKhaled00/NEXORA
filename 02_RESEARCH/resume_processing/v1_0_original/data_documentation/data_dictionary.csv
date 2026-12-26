@@ -1,0 +1,50 @@
+﻿column,dtype,empty_share,meaning,from_notebook
+ID,str,0.0,Resume identifier (links CSV row and PDF file name),1
+Category,str,0.0,"Profession label of the CV (descriptive only, never used for matching)",1
+source_used,str,0.0,"Which text was the main one: csv, or pdf_fallback",2
+header_title,str,0.0,First line of the CV (the CV's own job title),3
+summary_section,str,0.0,Text of the summary / profile section,3
+skills_section,str,0.0,Text of the skills / highlights section,3
+experience_section,str,0.0,Text of the experience section,3
+education_section,str,0.0,Text of the education section,3
+education_level,str,0.0,"Highest degree found: doctorate, master, bachelor, associate, diploma_or_school, unknown",8
+education_level_num,int64,0.0,Same as a number 0 to 5,8
+normalized_resume,str,0.0,Lowercase clean text with contacts masked,2
+model_resume,str,0.0,"Lowercase text without punctuation, for TF-IDF",2
+skills_extracted,object,0.0,"All skills found (explicit + spotted), normalized",4
+n_skills_extracted,int64,0.0,Number of extracted skills,4
+n_esco_skills,int64,0.0,Number of skills mapped to ESCO,6
+esco_skill_uris,object,0.0,ESCO skill URIs (same order as esco_skills),6
+esco_skills,object,0.0,Official ESCO skill names,6
+total_experience_years,float64,0.0105,Total years of experience (overlaps merged),5
+experience_level,str,0.0,"entry, junior, mid, senior, expert or unknown",8
+n_jobs_total,int64,0.0,Number of jobs found,5
+n_jobs_dated,float64,0.0105,Jobs with valid dates,5
+has_current_job,object,0.0105,At least one job marked Current,5
+latest_title,str,0.0105,Title of the most recent job,5
+latest_title_norm,str,0.0105,"Same, normalized",5
+experience_status,str,0.0,"ok, jobs_without_valid_dates or no_jobs_found",5
+primary_onet_soc,str,0.3362,O*NET occupation code chosen for the CV,7
+primary_onet_title,str,0.3362,Official title of that occupation,7
+primary_job_zone,float64,0.3543,Job Zone 1 to 5 of that occupation (preparation needed),7
+occupation_source,str,0.0,"latest_job, header_title, most_frequent_job or none",7
+distinct_onet_socs,str,0.0,All occupation codes found in the jobs of the CV,7
+share_jobs_mapped,float64,0.002,Share of the CV's jobs that got an occupation,7
+primary_onet_group,str,0.2519,Occupation family: first 2 digits of the O*NET code (11 Management ... 55 Military),7
+primary_onet_group_title,str,0.2519,Name of that occupation family,7
+group_source,str,0.0,"from_occupation, ambiguous_title_one_family or none",7
+has_summary,bool,0.0,Part filled: summary,8
+has_skills,bool,0.0,Part filled: skills,8
+has_esco_skills,bool,0.0,Part filled: ESCO skills,8
+has_experience,bool,0.0,Part filled: experience with valid dates,8
+has_occupation,bool,0.0,Part filled: O*NET occupation,8
+has_education,bool,0.0,Part filled: education level,8
+profile_completeness,float64,0.0,Share of the 6 parts that are filled (0 to 1),8
+profile_status,str,0.0,"complete, partial or weak",8
+usable_for_matching,bool,0.0,True when the CV has a text and at least one ESCO skill,8
+processing_notes,str,,Builder only: no_text / no_sections_found / no_html_jobs_not_extracted (what was missing),builder
+section_route,str,,"Builder only: html, pdf_fallback or none",builder
+contacts_masked,dict,,Builder only: number of masked email / url / phone,builder
+cleaned_text,str,,"Builder only: cleaned text (case kept, contacts masked)",builder
+candidate_title,str,,"Builder only: title of the candidate = latest job title, else header title (default rule; Recommendation V2 may choose another)",builder
+candidate_title_source,str,,"Builder only: latest_job, header_title or none",builder

@@ -1,0 +1,180 @@
+{
+  "accepted_esco_uris": [
+    "http://data.europa.eu/esco/skill/15d76317-c71a-4fa2-aadc-2ecc34e627b7",
+    "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+    "http://data.europa.eu/esco/skill/1973c966-f236-40c9-b2d4-5d71a89019be",
+    "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1",
+    "http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388",
+    "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+    "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+  ],
+  "contract_version": "candidate_profile/0.2 (option B adopted; final field names fixed by Sereen in the Shared Contract)",
+  "data_snapshot": {
+    "engine_version": "1.2.0+web.1",
+    "pages": 1,
+    "source_file_name": "SYNTHETIC_EXTERNAL_RESUME.pdf"
+  },
+  "education_level": "bachelor",
+  "education_text": "Bachelor of Science in Statistics, 2018",
+  "employment_history": [],
+  "esco_skills": [
+    {
+      "candidate_concepts": null,
+      "esco_preferred_label": "Python (computer programming)",
+      "esco_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+      "mapping_method": "exact",
+      "mapping_status": "Accepted",
+      "original_expression": "python",
+      "score": 100.0
+    },
+    {
+      "candidate_concepts": "SQL | database management systems",
+      "esco_preferred_label": "SQL",
+      "esco_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+      "mapping_method": "exact_preferred",
+      "mapping_status": "Accepted",
+      "original_expression": "sql",
+      "score": 100.0
+    },
+    {
+      "candidate_concepts": null,
+      "esco_preferred_label": "communication",
+      "esco_uri": "http://data.europa.eu/esco/skill/15d76317-c71a-4fa2-aadc-2ecc34e627b7",
+      "mapping_method": "exact",
+      "mapping_status": "Accepted",
+      "original_expression": "communication",
+      "score": 100.0
+    },
+    {
+      "candidate_concepts": null,
+      "esco_preferred_label": "data visualisation software",
+      "esco_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1",
+      "mapping_method": "exact",
+      "mapping_status": "Accepted",
+      "original_expression": "power bi",
+      "score": 100.0
+    },
+    {
+      "candidate_concepts": "project commissioning | project management",
+      "esco_preferred_label": "project management",
+      "esco_uri": "http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388",
+      "mapping_method": "exact_preferred",
+      "mapping_status": "Accepted",
+      "original_expression": "project management",
+      "score": 100.0
+    },
+    {
+      "candidate_concepts": null,
+      "esco_preferred_label": "statistics",
+      "esco_uri": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+      "mapping_method": "exact",
+      "mapping_status": "Accepted",
+      "original_expression": "data analysis",
+      "score": 100.0
+    },
+    {
+      "candidate_concepts": null,
+      "esco_preferred_label": "use spreadsheets software",
+      "esco_uri": "http://data.europa.eu/esco/skill/1973c966-f236-40c9-b2d4-5d71a89019be",
+      "mapping_method": "curated_bridge",
+      "mapping_status": "Accepted",
+      "original_expression": "microsoft excel",
+      "score": 100.0
+    }
+  ],
+  "experience_duration": null,
+  "extracted_professional_title": null,
+  "extracted_skills": [
+    "and excel",
+    "communication",
+    "data analysis",
+    "data analyst",
+    "data quality",
+    "experienced",
+    "focus",
+    "microsoft excel",
+    "power bi",
+    "project management",
+    "python",
+    "sql"
+  ],
+  "extraction_status": "limited",
+  "header_title": null,
+  "input_mode": "external",
+  "latest_title": null,
+  "primary_occupation": null,
+  "professional_title": null,
+  "profile_revision": 1,
+  "reference_date": "2026-12",
+  "resume_id": "ext_<generated>",
+  "skills_status": "extracted",
+  "summary": "Data analyst with six years of experience turning operational data into clear reports and dashboards.\nExperienced in SQL, Python and Excel, with a focus on data quality and stakeholder communication.",
+  "title_ready": false,
+  "title_source": null,
+  "unresolved_skills": [
+    {
+      "candidate_concepts": null,
+      "esco_preferred_label": null,
+      "esco_uri": null,
+      "mapping_method": "none",
+      "mapping_status": "Unmapped",
+      "original_expression": "and excel",
+      "score": null
+    },
+    {
+      "candidate_concepts": null,
+      "esco_preferred_label": null,
+      "esco_uri": null,
+      "mapping_method": "none",
+      "mapping_status": "Unmapped",
+      "original_expression": "data analyst",
+      "score": null
+    },
+    {
+      "candidate_concepts": null,
+      "esco_preferred_label": null,
+      "esco_uri": null,
+      "mapping_method": "none",
+      "mapping_status": "Unmapped",
+      "original_expression": "data quality",
+      "score": null
+    },
+    {
+      "candidate_concepts": null,
+      "esco_preferred_label": null,
+      "esco_uri": null,
+      "mapping_method": "none",
+      "mapping_status": "Unmapped",
+      "original_expression": "experienced",
+      "score": null
+    },
+    {
+      "candidate_concepts": null,
+      "esco_preferred_label": null,
+      "esco_uri": null,
+      "mapping_method": "none",
+      "mapping_status": "Unmapped",
+      "original_expression": "focus",
+      "score": null
+    }
+  ],
+  "usable_for_matching": true,
+  "user_provided_title": null,
+  "warnings": [
+    {
+      "code": "title_not_extracted",
+      "field": "Professional title",
+      "message": "The professional title could not be extracted automatically from the uploaded PDF (the validated title rule reads the structured HTML of the evaluation dataset)."
+    },
+    {
+      "code": "no_title",
+      "field": "Professional title",
+      "message": "No professional title could be identified. Job recommendations cannot be produced for this resume until a title is available."
+    },
+    {
+      "code": "no_jobs_external",
+      "field": "Work experience",
+      "message": "Employment history, dates and experience duration are not extracted from uploaded PDFs. The validated extraction depends on the structured HTML of the evaluation dataset, so these fields are shown as Not available instead of being guessed."
+    }
+  ]
+}

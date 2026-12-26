@@ -1,0 +1,63 @@
+{
+  "separator_elements_dropped": 1543,
+  "end_missing_in_html": 252,
+  "end_recovered_from_pdf_text": 2,
+  "reference_date": "2017-12",
+  "reference_date_source": "frozen_params.json",
+  "reference_year": 2017,
+  "observed_reference_year": 2017,
+  "observed_max_year": 2021,
+  "explicit_year_quantiles": {
+    "p50": 2010.0,
+    "p75": 2014.0,
+    "p90": 2015.0,
+    "p95": 2016.0,
+    "p97": 2017.0,
+    "p99": 2019.0
+  },
+  "explicit_year_values": 20835,
+  "explicit_year_values_after_reference_year": 414,
+  "jobs_starting_after_reference_date": {
+    "all": 184,
+    "current": 76,
+    "resumes": 87
+  },
+  "job_date_status": {
+    "ok": 11413,
+    "no_start_date": 293,
+    "end_before_start": 26,
+    "year_out_of_range": 1
+  },
+  "title_flags": {
+    "ok": 11455,
+    "empty_title": 165,
+    "long_title": 113
+  },
+  "masked_company_jobs": 11731,
+  "stated_vs_computed": {
+    "n": 406,
+    "within_3_years": 0.5394,
+    "within_5_years": 0.7266,
+    "correlation": 0.7318
+  },
+  "html_vs_pdf_job_count_within_1": 0.8546,
+  "resumes": 2481,
+  "jobs_total": 11733,
+  "experience_status": {
+    "ok": 2455,
+    "jobs_without_valid_dates": 21,
+    "no_jobs_found": 5
+  },
+  "total_experience_years": {
+    "count": 2455.0,
+    "mean": 13.32,
+    "std": 8.05,
+    "min": 0.1,
+    "25%": 7.2,
+    "50%": 12.0,
+    "75%": 18.0,
+    "max": 44.0
+  },
+  "jobs_per_resume_mean": 4.73,
+  "contact_leaks": 0
+}

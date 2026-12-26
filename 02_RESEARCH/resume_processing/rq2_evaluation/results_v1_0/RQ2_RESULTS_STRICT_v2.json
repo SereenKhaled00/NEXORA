@@ -1,0 +1,982 @@
+{
+  "status": "PRIMARY-ANNOTATED REFERENCE (not adjudicated) - RQ2 v2.1 strict matching",
+  "n_resumes": 120,
+  "evaluation_policy": "ESCO preferred label strict; employment dates strict text; whole triplet records; education unknown = no prediction; summary true-positive detection; excluded unjudgeable fields reported",
+  "field_metrics": {
+    "skills": {
+      "n_judgeable": 90,
+      "n_excluded": 30,
+      "excluded_by_reason": {
+        "AMBIGUOUS": 30
+      },
+      "status_counts": {
+        "PRESENT": 90,
+        "AMBIGUOUS": 30
+      },
+      "tp": 299,
+      "fp": 879,
+      "fn": 18,
+      "precision": 0.2538200339558574,
+      "recall": 0.943217665615142,
+      "f1": 0.4,
+      "category_counts": {
+        "ACCOUNTANT": {
+          "tp": 14,
+          "fp": 35,
+          "fn": 0,
+          "tn": 0
+        },
+        "ADVOCATE": {
+          "tp": 15,
+          "fp": 45,
+          "fn": 0,
+          "tn": 0
+        },
+        "AGRICULTURE": {
+          "tp": 10,
+          "fp": 22,
+          "fn": 0,
+          "tn": 0
+        },
+        "APPAREL": {
+          "tp": 7,
+          "fp": 24,
+          "fn": 0,
+          "tn": 0
+        },
+        "ARTS": {
+          "tp": 12,
+          "fp": 44,
+          "fn": 1,
+          "tn": 0
+        },
+        "AUTOMOBILE": {
+          "tp": 24,
+          "fp": 45,
+          "fn": 2,
+          "tn": 0
+        },
+        "AVIATION": {
+          "tp": 8,
+          "fp": 52,
+          "fn": 0,
+          "tn": 0
+        },
+        "BANKING": {
+          "tp": 25,
+          "fp": 44,
+          "fn": 0,
+          "tn": 0
+        },
+        "BPO": {
+          "tp": 24,
+          "fp": 40,
+          "fn": 1,
+          "tn": 0
+        },
+        "BUSINESS-DEVELOPMENT": {
+          "tp": 10,
+          "fp": 34,
+          "fn": 2,
+          "tn": 0
+        },
+        "CHEF": {
+          "tp": 11,
+          "fp": 29,
+          "fn": 0,
+          "tn": 0
+        },
+        "CONSTRUCTION": {
+          "tp": 6,
+          "fp": 31,
+          "fn": 2,
+          "tn": 0
+        },
+        "CONSULTANT": {
+          "tp": 25,
+          "fp": 27,
+          "fn": 0,
+          "tn": 0
+        },
+        "DESIGNER": {
+          "tp": 7,
+          "fp": 44,
+          "fn": 1,
+          "tn": 0
+        },
+        "DIGITAL-MEDIA": {
+          "tp": 10,
+          "fp": 63,
+          "fn": 0,
+          "tn": 0
+        },
+        "ENGINEERING": {
+          "tp": 12,
+          "fp": 36,
+          "fn": 2,
+          "tn": 0
+        },
+        "FINANCE": {
+          "tp": 13,
+          "fp": 56,
+          "fn": 1,
+          "tn": 0
+        },
+        "FITNESS": {
+          "tp": 5,
+          "fp": 21,
+          "fn": 0,
+          "tn": 0
+        },
+        "HEALTHCARE": {
+          "tp": 12,
+          "fp": 19,
+          "fn": 0,
+          "tn": 0
+        },
+        "HR": {
+          "tp": 15,
+          "fp": 60,
+          "fn": 2,
+          "tn": 0
+        },
+        "INFORMATION-TECHNOLOGY": {
+          "tp": 23,
+          "fp": 42,
+          "fn": 0,
+          "tn": 0
+        },
+        "PUBLIC-RELATIONS": {
+          "tp": 5,
+          "fp": 19,
+          "fn": 2,
+          "tn": 0
+        },
+        "SALES": {
+          "tp": 5,
+          "fp": 35,
+          "fn": 0,
+          "tn": 0
+        },
+        "TEACHER": {
+          "tp": 1,
+          "fp": 12,
+          "fn": 2,
+          "tn": 0
+        }
+      }
+    },
+    "education_level": {
+      "n_judgeable": 112,
+      "n_excluded": 8,
+      "excluded_by_reason": {
+        "UNKNOWN_EDUCATION": 8
+      },
+      "status_counts": {
+        "PRESENT": 111,
+        "ABSENT": 1,
+        "UNKNOWN_EDUCATION": 8
+      },
+      "tp": 101,
+      "fp": 6,
+      "fn": 10,
+      "precision": 0.9439252336448598,
+      "recall": 0.9099099099099099,
+      "f1": 0.926605504587156,
+      "category_counts": {
+        "ACCOUNTANT": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "tn": 0
+        },
+        "ADVOCATE": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "AGRICULTURE": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "APPAREL": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "ARTS": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "AUTOMOBILE": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "AVIATION": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "BANKING": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "tn": 0
+        },
+        "BPO": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "tn": 0
+        },
+        "BUSINESS-DEVELOPMENT": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "tn": 0
+        },
+        "CHEF": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "tn": 0
+        },
+        "CONSTRUCTION": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "CONSULTANT": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "DESIGNER": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "DIGITAL-MEDIA": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "ENGINEERING": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "FINANCE": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "FITNESS": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "HEALTHCARE": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "HR": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "INFORMATION-TECHNOLOGY": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "PUBLIC-RELATIONS": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "tn": 0
+        },
+        "SALES": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "TEACHER": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        }
+      }
+    },
+    "job_titles": {
+      "n_judgeable": 118,
+      "n_excluded": 2,
+      "excluded_by_reason": {
+        "AMBIGUOUS": 2
+      },
+      "status_counts": {
+        "PRESENT": 118,
+        "AMBIGUOUS": 2
+      },
+      "tp": 532,
+      "fp": 55,
+      "fn": 20,
+      "precision": 0.9063032367972743,
+      "recall": 0.9637681159420289,
+      "f1": 0.9341527655838455,
+      "category_counts": {
+        "ACCOUNTANT": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 3,
+          "tn": 0
+        },
+        "ADVOCATE": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "AGRICULTURE": {
+          "tp": 20,
+          "fp": 7,
+          "fn": 1,
+          "tn": 0
+        },
+        "APPAREL": {
+          "tp": 19,
+          "fp": 4,
+          "fn": 4,
+          "tn": 0
+        },
+        "ARTS": {
+          "tp": 18,
+          "fp": 3,
+          "fn": 0,
+          "tn": 0
+        },
+        "AUTOMOBILE": {
+          "tp": 26,
+          "fp": 1,
+          "fn": 0,
+          "tn": 0
+        },
+        "AVIATION": {
+          "tp": 16,
+          "fp": 5,
+          "fn": 1,
+          "tn": 0
+        },
+        "BANKING": {
+          "tp": 11,
+          "fp": 7,
+          "fn": 4,
+          "tn": 0
+        },
+        "BPO": {
+          "tp": 20,
+          "fp": 1,
+          "fn": 1,
+          "tn": 0
+        },
+        "BUSINESS-DEVELOPMENT": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "CHEF": {
+          "tp": 28,
+          "fp": 1,
+          "fn": 0,
+          "tn": 0
+        },
+        "CONSTRUCTION": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "CONSULTANT": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "DESIGNER": {
+          "tp": 28,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "DIGITAL-MEDIA": {
+          "tp": 20,
+          "fp": 7,
+          "fn": 0,
+          "tn": 0
+        },
+        "ENGINEERING": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "FINANCE": {
+          "tp": 19,
+          "fp": 1,
+          "fn": 0,
+          "tn": 0
+        },
+        "FITNESS": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "HEALTHCARE": {
+          "tp": 20,
+          "fp": 13,
+          "fn": 0,
+          "tn": 0
+        },
+        "HR": {
+          "tp": 18,
+          "fp": 4,
+          "fn": 3,
+          "tn": 0
+        },
+        "INFORMATION-TECHNOLOGY": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "PUBLIC-RELATIONS": {
+          "tp": 34,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "SALES": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "TEACHER": {
+          "tp": 22,
+          "fp": 1,
+          "fn": 1,
+          "tn": 0
+        }
+      }
+    },
+    "dates": {
+      "n_judgeable": 120,
+      "n_excluded": 0,
+      "excluded_by_reason": {},
+      "status_counts": {
+        "PRESENT": 120
+      },
+      "tp": 1043,
+      "fp": 122,
+      "fn": 70,
+      "precision": 0.8952789699570816,
+      "recall": 0.9371069182389937,
+      "f1": 0.9157155399473222,
+      "category_counts": {
+        "ACCOUNTANT": {
+          "tp": 55,
+          "fp": 9,
+          "fn": 9,
+          "tn": 0
+        },
+        "ADVOCATE": {
+          "tp": 46,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "AGRICULTURE": {
+          "tp": 42,
+          "fp": 14,
+          "fn": 0,
+          "tn": 0
+        },
+        "APPAREL": {
+          "tp": 46,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "ARTS": {
+          "tp": 37,
+          "fp": 6,
+          "fn": 0,
+          "tn": 0
+        },
+        "AUTOMOBILE": {
+          "tp": 51,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "AVIATION": {
+          "tp": 31,
+          "fp": 1,
+          "fn": 1,
+          "tn": 0
+        },
+        "BANKING": {
+          "tp": 38,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0
+        },
+        "BPO": {
+          "tp": 41,
+          "fp": 7,
+          "fn": 7,
+          "tn": 0
+        },
+        "BUSINESS-DEVELOPMENT": {
+          "tp": 30,
+          "fp": 3,
+          "fn": 3,
+          "tn": 0
+        },
+        "CHEF": {
+          "tp": 54,
+          "fp": 4,
+          "fn": 4,
+          "tn": 0
+        },
+        "CONSTRUCTION": {
+          "tp": 38,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "CONSULTANT": {
+          "tp": 46,
+          "fp": 6,
+          "fn": 8,
+          "tn": 0
+        },
+        "DESIGNER": {
+          "tp": 37,
+          "fp": 17,
+          "fn": 18,
+          "tn": 0
+        },
+        "DIGITAL-MEDIA": {
+          "tp": 39,
+          "fp": 1,
+          "fn": 0,
+          "tn": 0
+        },
+        "ENGINEERING": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 4,
+          "tn": 0
+        },
+        "FINANCE": {
+          "tp": 38,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "FITNESS": {
+          "tp": 64,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "HEALTHCARE": {
+          "tp": 40,
+          "fp": 22,
+          "fn": 0,
+          "tn": 0
+        },
+        "HR": {
+          "tp": 36,
+          "fp": 7,
+          "fn": 4,
+          "tn": 0
+        },
+        "INFORMATION-TECHNOLOGY": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "PUBLIC-RELATIONS": {
+          "tp": 61,
+          "fp": 7,
+          "fn": 7,
+          "tn": 0
+        },
+        "SALES": {
+          "tp": 54,
+          "fp": 4,
+          "fn": 4,
+          "tn": 0
+        },
+        "TEACHER": {
+          "tp": 45,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        }
+      }
+    },
+    "employment_records": {
+      "n_judgeable": 118,
+      "n_excluded": 2,
+      "excluded_by_reason": {
+        "AMBIGUOUS": 2
+      },
+      "status_counts": {
+        "PRESENT": 118,
+        "AMBIGUOUS": 2
+      },
+      "tp": 470,
+      "fp": 117,
+      "fn": 87,
+      "precision": 0.8006814310051107,
+      "recall": 0.8438061041292639,
+      "f1": 0.8216783216783217,
+      "category_counts": {
+        "ACCOUNTANT": {
+          "tp": 20,
+          "fp": 9,
+          "fn": 12,
+          "tn": 0
+        },
+        "ADVOCATE": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "AGRICULTURE": {
+          "tp": 20,
+          "fp": 7,
+          "fn": 1,
+          "tn": 0
+        },
+        "APPAREL": {
+          "tp": 19,
+          "fp": 4,
+          "fn": 4,
+          "tn": 0
+        },
+        "ARTS": {
+          "tp": 18,
+          "fp": 3,
+          "fn": 1,
+          "tn": 0
+        },
+        "AUTOMOBILE": {
+          "tp": 26,
+          "fp": 1,
+          "fn": 0,
+          "tn": 0
+        },
+        "AVIATION": {
+          "tp": 15,
+          "fp": 6,
+          "fn": 2,
+          "tn": 0
+        },
+        "BANKING": {
+          "tp": 11,
+          "fp": 7,
+          "fn": 4,
+          "tn": 0
+        },
+        "BPO": {
+          "tp": 15,
+          "fp": 6,
+          "fn": 6,
+          "tn": 0
+        },
+        "BUSINESS-DEVELOPMENT": {
+          "tp": 12,
+          "fp": 3,
+          "fn": 5,
+          "tn": 0
+        },
+        "CHEF": {
+          "tp": 24,
+          "fp": 5,
+          "fn": 5,
+          "tn": 0
+        },
+        "CONSTRUCTION": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "CONSULTANT": {
+          "tp": 20,
+          "fp": 6,
+          "fn": 7,
+          "tn": 0
+        },
+        "DESIGNER": {
+          "tp": 11,
+          "fp": 17,
+          "fn": 18,
+          "tn": 0
+        },
+        "DIGITAL-MEDIA": {
+          "tp": 19,
+          "fp": 8,
+          "fn": 1,
+          "tn": 0
+        },
+        "ENGINEERING": {
+          "tp": 19,
+          "fp": 4,
+          "fn": 4,
+          "tn": 0
+        },
+        "FINANCE": {
+          "tp": 19,
+          "fp": 1,
+          "fn": 0,
+          "tn": 0
+        },
+        "FITNESS": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "HEALTHCARE": {
+          "tp": 20,
+          "fp": 13,
+          "fn": 0,
+          "tn": 0
+        },
+        "HR": {
+          "tp": 17,
+          "fp": 5,
+          "fn": 4,
+          "tn": 0
+        },
+        "INFORMATION-TECHNOLOGY": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "PUBLIC-RELATIONS": {
+          "tp": 27,
+          "fp": 7,
+          "fn": 7,
+          "tn": 0
+        },
+        "SALES": {
+          "tp": 25,
+          "fp": 4,
+          "fn": 4,
+          "tn": 0
+        },
+        "TEACHER": {
+          "tp": 22,
+          "fp": 1,
+          "fn": 1,
+          "tn": 0
+        }
+      }
+    },
+    "summary_present": {
+      "n_judgeable": 120,
+      "n_excluded": 0,
+      "excluded_by_reason": {},
+      "status_counts": {
+        "PRESENT": 104,
+        "ABSENT": 16
+      },
+      "tp": 104,
+      "fp": 6,
+      "fn": 0,
+      "tn": 10,
+      "precision": 0.9454545454545454,
+      "recall": 1.0,
+      "f1": 0.9719626168224299,
+      "category_counts": {
+        "ACCOUNTANT": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "ADVOCATE": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "AGRICULTURE": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "APPAREL": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "tn": 1
+        },
+        "ARTS": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "AUTOMOBILE": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "tn": 0
+        },
+        "AVIATION": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "BANKING": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "BPO": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "BUSINESS-DEVELOPMENT": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "CHEF": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2
+        },
+        "CONSTRUCTION": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "CONSULTANT": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "tn": 0
+        },
+        "DESIGNER": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "DIGITAL-MEDIA": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "ENGINEERING": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "FINANCE": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "FITNESS": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "tn": 0
+        },
+        "HEALTHCARE": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "HR": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "INFORMATION-TECHNOLOGY": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 0,
+          "tn": 0
+        },
+        "PUBLIC-RELATIONS": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "SALES": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "TEACHER": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2
+        }
+      }
+    }
+  }
+}

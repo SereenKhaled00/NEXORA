@@ -1,0 +1,27 @@
+{
+  "module_version": "1.2.0",
+  "resumes_compared": 500,
+  "changed_resumes_included": 345,
+  "random_unchanged_resumes": 155,
+  "columns_compared": [
+    "total_experience_years",
+    "experience_level",
+    "n_jobs_total",
+    "n_jobs_dated",
+    "has_current_job",
+    "latest_title",
+    "latest_title_norm",
+    "experience_status",
+    "primary_onet_soc",
+    "primary_onet_title",
+    "primary_job_zone",
+    "occupation_source",
+    "primary_onet_group",
+    "n_esco_skills",
+    "education_level",
+    "profile_completeness",
+    "usable_for_matching"
+  ],
+  "mismatching_values": 0,
+  "resumes_with_mismatch": 0
+}

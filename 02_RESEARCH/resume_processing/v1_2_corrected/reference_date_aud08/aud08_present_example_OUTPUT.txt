@@ -1,0 +1,8 @@
+Research dataset (default): reference date 2017-12
+   Data Analyst: 03/2015 to Present, current=True, 34 months
+   Junior Analyst: 01/2012 to 06/2015, current=False, 42 months
+   total (overlap counted once): 72 months = 6.0 years; latest title: Data Analyst
+Website upload month: reference date 2026-12
+   Data Analyst: 03/2015 to Present, current=True, 142 months
+   Junior Analyst: 01/2012 to 06/2015, current=False, 42 months
+   total (overlap counted once): 180 months = 15.0 years; latest title: Data Analyst

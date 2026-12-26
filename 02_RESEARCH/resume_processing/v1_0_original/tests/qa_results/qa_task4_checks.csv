@@ -1,0 +1,29 @@
+﻿area,check,result,detail
+resume_esco_skills,every resume ID exists in the final profiles,PASS,2476 resumes
+resume_esco_skills,every ESCO URI exists in the official ESCO skills table,PASS,1597 URIs
+resume_esco_skills,"no duplicate (resume, ESCO skill) pair",PASS,32099 rows
+resume_esco_skills,URI and official label belong together,PASS,
+resume_esco_skills,only accepted mappings are used,PASS,
+resume_esco_skills,skill type and reuse level are filled,WARN,"6 pairs have no type in the ESCO table (3 skills: digital communication and collaboration, digital content creation, digital data processing); the ESCO source has no type for them"
+resume_esco_skills,profile counts agree: n_esco_skills and esco_skill_uris equal this table,PASS,
+resume_esco_skill_profiles,"same (resume, skill) pairs as resume_esco_skills",PASS,32099 rows
+resume_esco_skill_profiles,row id is unique,PASS,
+resume_esco_skill_profiles,every URI is valid,PASS,
+resume_esco_skill_profiles,file equals the adapter output (make_esco_skill_profiles.py) row by row,PASS,reproducible from resume_esco_skills
+resume_onet_titles,"one row per resume, IDs equal the profiles",PASS,2481 rows
+resume_onet_titles,header_onet_soc codes exist in the official O*NET occupations,PASS,728 filled
+resume_onet_titles,latest_onet_soc codes exist in the official O*NET occupations,PASS,721 filled
+resume_onet_titles,primary_onet_soc codes exist in the official O*NET occupations,PASS,1647 filled
+resume_onet_titles,primary occupation equals the one in the final profiles,PASS,
+resume_onet_titles,n_jobs equals the number of rows in resume_jobs_onet,PASS,
+resume_jobs_onet,every resume ID exists in the final profiles,PASS,2476 resumes
+resume_jobs_onet,one row per job (same rows as resume_jobs),PASS,11733 jobs
+resume_jobs_onet,"no duplicate (resume, job order)",PASS,
+resume_jobs_onet,accepted jobs have a valid SOC code,PASS,3228 accepted jobs
+resume_jobs_onet,jobs that are not accepted carry no occupation,PASS,8505 jobs
+resume_jobs_onet,each job takes the decision of its title in the mapping table,PASS,
+resume_jobs_onet,status values are the allowed ones,PASS,"['accepted', 'ambiguous', 'no_title', 'rejected_low_confidence', 'unmapped']"
+separation,"ESCO: accepted + not accepted = all decisions, no overlap",PASS,2733 + 18640 = 21373
+separation,"O*NET: accepted + not accepted = all decisions, no overlap",PASS,1562 + 5606 = 7168
+separation,no not-accepted ESCO skill text reaches the resume-ESCO table,PASS,
+separation,no not-accepted O*NET title has a SOC code,PASS,

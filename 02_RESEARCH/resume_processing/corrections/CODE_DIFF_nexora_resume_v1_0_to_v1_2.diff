@@ -1,0 +1,773 @@
+﻿diff --git a/v1_0_original/code/nexora_resume/__init__.py b/v1_2_corrected/code/nexora_resume/__init__.py
+index 252243a..db897eb 100644
+--- a/v1_0_original/code/nexora_resume/__init__.py
++++ b/v1_2_corrected/code/nexora_resume/__init__.py
+@@ -1,4 +1,4 @@
+-"""Nexora resume component: raw resume -> structured candidate profile."""
+-from .profile_builder import build_profile  # noqa: F401
+-
+-__version__ = "1.0.0"
++﻿"""Nexora resume component: raw resume -> structured candidate profile."""
++from .profile_builder import build_profile  # noqa: F401
++
++__version__ = "1.2.0"
+diff --git a/v1_0_original/code/nexora_resume/config.py b/v1_2_corrected/code/nexora_resume/config.py
+index f7f042d..709b63f 100644
+--- a/v1_0_original/code/nexora_resume/config.py
++++ b/v1_2_corrected/code/nexora_resume/config.py
+@@ -1,50 +1,64 @@
+-"""Paths and frozen parameters for the Nexora resume component.
+-
+-No hard-coded drive letter. Two locations are found automatically:
+-
+-* PACKAGE  - the folder that contains `02_FINAL_DATA` (this delivery). The builder needs only this:
+-             the ESCO / O*NET reference snapshot in `02_FINAL_DATA/reference_snapshot/` and the frozen parameters.
+-* ROOT     - the full project folder (a parent that contains `raw/` and `reference/`). It is optional:
+-             only the notebooks, the regression test and the RQ2 preparation need it.
+-
+-If `reference_snapshot/` is missing, the reference files are read from ROOT/reference.
+-"""
+-import json
+-from pathlib import Path
+-
+-
+-def _find_parent(has, start=None):
+-    here = Path(start or __file__).resolve()
+-    for p in [here, *here.parents]:
+-        if all((p / h).exists() for h in has):
+-            return p
+-    return None
+-
+-
+-PACKAGE = _find_parent(["02_FINAL_DATA"])
+-ROOT = _find_parent(["raw", "reference"])
+-if PACKAGE is None:
+-    raise FileNotFoundError("Package folder not found (a parent folder that contains 02_FINAL_DATA).")
+-
+-FROZEN = PACKAGE / "02_FINAL_DATA" / "frozen_parameters"
+-_SNAPSHOT = PACKAGE / "02_FINAL_DATA" / "reference_snapshot"
+-if _SNAPSHOT.is_dir():
+-    REF = _SNAPSHOT
+-elif ROOT is not None:
+-    REF = ROOT / "reference"
+-else:
+-    raise FileNotFoundError("No reference files: neither 02_FINAL_DATA/reference_snapshot nor <project>/reference was found.")
+-
+-ESCO_DIR = REF / "esco" / "Processed_Data"
+-ONET_DIR = REF / "onet"
+-
+-# Only for notebooks, tests and evaluation preparation (None when the full project folder is not around)
+-RAW = ROOT / "raw" if ROOT else None
+-PROCESSED = ROOT / "processed" if ROOT else None
+-QUALITY = ROOT / "quality" if ROOT else None
+-
+-
+-def load_params():
+-    """Parameters learned once from the corpus (see build_frozen_parameters.py)."""
+-    with open(FROZEN / "frozen_params.json", encoding="utf-8") as f:
+-        return json.load(f)
++"""Paths and frozen parameters for the Nexora resume component.
++
++No hard-coded drive letter. Two locations are found automatically:
++
++* PACKAGE  - the folder that contains `02_FINAL_DATA` (this delivery). The builder needs only this:
++             the ESCO / O*NET reference snapshot in `02_FINAL_DATA/reference_snapshot/` and the frozen parameters.
++* ROOT     - the full project folder (a parent that contains `raw/` and `reference/`). It is optional:
++             only the notebooks, the regression test and the RQ2 preparation need it.
++
++If `reference_snapshot/` is missing, the reference files are read from ROOT/reference.
++"""
++import json
++import os
++from pathlib import Path
++
++
++def _find_parent(has, start=None):
++    here = Path(start or __file__).resolve()
++    for p in [here, *here.parents]:
++        if all((p / h).exists() for h in has):
++            return p
++    return None
++
++
++PACKAGE = _find_parent(["02_FINAL_DATA"])
++ROOT = _find_parent(["raw", "reference"])
++if PACKAGE is None:
++    raise FileNotFoundError("Package folder not found (a parent folder that contains 02_FINAL_DATA).")
++
++FROZEN = PACKAGE / "02_FINAL_DATA" / "frozen_parameters"
++_SNAPSHOT = PACKAGE / "02_FINAL_DATA" / "reference_snapshot"
++if _SNAPSHOT.is_dir():
++    REF = _SNAPSHOT
++elif ROOT is not None:
++    REF = ROOT / "reference"
++else:
++    raise FileNotFoundError("No reference files: neither 02_FINAL_DATA/reference_snapshot nor <project>/reference was found.")
++
++ESCO_DIR = REF / "esco" / "Processed_Data"
++ONET_DIR = REF / "onet"
++
++# Only for notebooks, tests and evaluation preparation (None when the full project folder is not around)
++RAW = ROOT / "raw" if ROOT else None
++PROCESSED = ROOT / "processed" if ROOT else None
++QUALITY = ROOT / "quality" if ROOT else None
++
++
++def load_params(reference_date=None):
++    """Parameters learned once from the corpus (see build_frozen_parameters.py).
++
++    Reference date for 'Current' (v1.2, configurable): default reference_year 2017 / reference_month 12 from
++    frozen_params.json (historical dataset). Override with reference_date="YYYY-MM" or the environment variable
++    NEXORA_REFERENCE_DATE (e.g. the upload date for live resumes)."""
++    with open(FROZEN / "frozen_params.json", encoding="utf-8") as f:
++        params = json.load(f)
++    params.setdefault("reference_month", 12)
++    value = reference_date or os.environ.get("NEXORA_REFERENCE_DATE", "").strip()
++    if value:
++        y, m = (int(x) for x in str(value).split("-")[:2])
++        if not 1 <= m <= 12:
++            raise ValueError(f"reference month must be 1-12: {value}")
++        params["reference_year"], params["reference_month"] = y, m
++        params["max_year"] = max(int(params["max_year"]), y)
++    return params
+diff --git a/v1_0_original/code/nexora_resume/experience.py b/v1_2_corrected/code/nexora_resume/experience.py
+index 6c5226e..0246337 100644
+--- a/v1_0_original/code/nexora_resume/experience.py
++++ b/v1_2_corrected/code/nexora_resume/experience.py
+@@ -1,154 +1,178 @@
+-"""Step 4: jobs, dates and experience (same rules as notebook 5). Needs the HTML tags (.jobtitle, .jobdates, ...)."""
+-import re
+-import unicodedata
+-
+-import numpy as np
+-import pandas as pd
+-from bs4 import BeautifulSoup
+-
+-from .text_cleaning import EMAIL, URL, PHONE
+-
+-MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+-CURRENT = re.compile(r"current|present|now|till date|to date|ongoing", re.I)
+-
+-
+-def parse_date(text):
+-    t = unicodedata.normalize("NFKC", text or "").lower().strip()
+-    if CURRENT.search(t):
+-        return None, None, True
+-    m = re.search(r"([a-z]{3})[a-z]*\.?,?\s+((?:19|20)\d{2})", t)
+-    if m and m.group(1) in MONTHS:
+-        return int(m.group(2)), MONTHS[m.group(1)], False
+-    m = re.search(r"\b(\d{1,2})[/-]((?:19|20)\d{2})\b", t)
+-    if m and 1 <= int(m.group(1)) <= 12:
+-        return int(m.group(2)), int(m.group(1)), False
+-    m = re.search(r"\b((?:19|20)\d{2})\b", t)
+-    if m:
+-        return int(m.group(1)), None, False
+-    return None, None, False
+-
+-
+-def tag_text(tag, sep=" "):
+-    if tag is None:
+-        return ""
+-    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", tag.get_text(sep, strip=True))).strip()
+-
+-
+-def desc_text(tag):
+-    if tag is None:
+-        return ""
+-    t = unicodedata.normalize("NFKC", tag.get_text("\n", strip=True))
+-    t = EMAIL.sub("[EMAIL]", URL.sub("[URL]", PHONE.sub("[PHONE]", t)))
+-    return "\n".join(re.sub(r"\s+", " ", ln).strip() for ln in t.split("\n") if ln.strip())
+-
+-
+-def parse_jobs(html_text):
+-    soup = BeautifulSoup(html_text or "", "lxml")
+-    jobs, seen = [], set()
+-    for jt in soup.select(".jobtitle"):
+-        block = jt.find_parent("div", class_="paragraph") or jt.parent
+-        if id(block) in seen:
+-            continue
+-        seen.add(id(block))
+-        dates = [tag_text(d) for d in block.select(".jobdates")]
+-        jobs.append({
+-            "title_raw": tag_text(block.select_one(".jobtitle")),
+-            "company_raw": tag_text(block.select_one(".companyname")),
+-            "city": tag_text(block.select_one(".jobcity")),
+-            "state": tag_text(block.select_one(".jobstate")),
+-            "start_text": dates[0] if len(dates) > 0 else "",
+-            "end_text": dates[1] if len(dates) > 1 else "",
+-            "n_titles_in_block": len(block.select(".jobtitle")),
+-            "description": desc_text(block.select_one(".jobline")),
+-        })
+-    return jobs
+-
+-
+-def norm_title(t):
+-    t = unicodedata.normalize("NFKC", t or "").lower()
+-    t = re.sub(r"[^a-z0-9+#&/ ]+", " ", t)
+-    return re.sub(r"\s+", " ", t).strip()
+-
+-
+-def to_idx(year, month, is_start):
+-    if pd.isna(year):
+-        return np.nan
+-    mth = month if not pd.isna(month) else (1 if is_start else 12)
+-    return int(year) * 12 + int(mth)
+-
+-
+-def merged_months(starts, ends):
+-    iv = sorted(zip(starts, ends))
+-    total, cur_s, cur_e = 0, None, None
+-    for s_, e_ in iv:
+-        if cur_s is None:
+-            cur_s, cur_e = s_, e_
+-        elif s_ <= cur_e + 1:
+-            cur_e = max(cur_e, e_)
+-        else:
+-            total += cur_e - cur_s + 1
+-            cur_s, cur_e = s_, e_
+-    if cur_s is not None:
+-        total += cur_e - cur_s + 1
+-    return total
+-
+-
+-def build_jobs(html_text, ref_year, max_year):
+-    """Jobs of one resume as a DataFrame with dates, status flags and normalized titles."""
+-    jobs = pd.DataFrame(parse_jobs(html_text))
+-    if jobs.empty:
+-        return jobs
+-    jobs.insert(0, "job_order", range(len(jobs)))
+-    s = jobs["start_text"].apply(parse_date)
+-    e = jobs["end_text"].apply(parse_date)
+-    jobs["start_year"], jobs["start_month"] = s.str[0], s.str[1]
+-    jobs["end_year"], jobs["end_month"] = e.str[0], e.str[1]
+-    jobs["is_current"] = e.str[2] | s.str[2]
+-    ref_idx = ref_year * 12 + 12
+-    jobs["start_idx"] = [to_idx(y, m, True) for y, m in zip(jobs["start_year"], jobs["start_month"])]
+-    jobs["end_idx"] = [max(ref_idx, s_) if cur and not pd.isna(s_) else (ref_idx if cur else to_idx(y, m, False))
+-                       for y, m, cur, s_ in zip(jobs["end_year"], jobs["end_month"], jobs["is_current"], jobs["start_idx"])]
+-    only_start = jobs["end_idx"].isna() & jobs["start_idx"].notna()
+-    jobs.loc[only_start, "end_idx"] = jobs.loc[only_start, "start_idx"] + 11
+-    jobs["duration_months"] = jobs["end_idx"] - jobs["start_idx"] + 1
+-
+-    def status(r):
+-        if pd.isna(r["start_idx"]):
+-            return "no_start_date"
+-        if r["duration_months"] < 1:
+-            return "end_before_start"
+-        if r["start_year"] < 1960 or r["start_year"] > max_year + 1:
+-            return "year_out_of_range"
+-        if r["duration_months"] > 12 * 50:
+-            return "too_long"
+-        return "ok"
+-    jobs["date_status"] = jobs.apply(status, axis=1)
+-    jobs["title_norm"] = jobs["title_raw"].apply(norm_title)
+-    jobs["company_masked"] = jobs["company_raw"].str.lower().str.contains(r"^company name$|^$", regex=True)
+-    jobs["company"] = np.where(jobs["company_masked"], "", jobs["company_raw"])
+-    jobs["title_flag"] = np.select([jobs["title_norm"] == "", jobs["title_norm"].str.split().str.len() > 8],
+-                                   ["empty_title", "long_title"], default="ok")
+-    return jobs
+-
+-
+-def summarize_experience(jobs):
+-    """One-resume summary (the columns of resume_experience.parquet used by the profile)."""
+-    n_total = int(len(jobs))
+-    out = {"n_jobs_total": n_total, "n_jobs_dated": np.nan, "total_experience_months": np.nan,
+-           "total_experience_years": np.nan, "has_current_job": np.nan, "latest_title": np.nan,
+-           "latest_title_norm": np.nan, "latest_company": np.nan}
+-    if n_total == 0:
+-        out["experience_status"] = "no_jobs_found"
+-        return out
+-    valid = jobs[jobs["date_status"] == "ok"]
+-    if valid.empty:
+-        out["experience_status"] = "jobs_without_valid_dates"
+-        return out
+-    g = valid.sort_values("end_idx", ascending=False)
+-    months = int(merged_months(g["start_idx"].astype(int), g["end_idx"].astype(int)))
+-    out.update({"n_jobs_dated": len(g), "total_experience_months": months,
+-                "total_experience_years": round(months / 12, 1),
+-                "has_current_job": bool(g["is_current"].any()),
+-                "latest_title": g.iloc[0]["title_raw"], "latest_title_norm": g.iloc[0]["title_norm"],
+-                "latest_company": g.iloc[0]["company"], "experience_status": "ok"})
+-    return out
++"""Step 4: jobs, dates and experience (same rules as notebook 5, v1.2). Needs the HTML tags (.jobtitle, .jobdates, ...)."""
++import re
++import unicodedata
++
++import numpy as np
++import pandas as pd
++from bs4 import BeautifulSoup
++
++from .text_cleaning import EMAIL, URL, PHONE
++
++MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
++CURRENT = re.compile(r"current|present|now|till date|to date|ongoing", re.I)
++# v1.2: date elements that are only a range separator ("to", "-") are not dates
++SEPARATORS = {"to", "-", "\u2013", "\u2014", "until", "through"}
++END_TOKEN = (r"((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(?:19|20)\d{2}"
++             r"|\d{1,2}/(?:19|20)\d{2}|(?:19|20)\d{2}|current|present)")
++
++
++def parse_date(text):
++    t = unicodedata.normalize("NFKC", text or "").lower().strip()
++    if CURRENT.search(t):
++        return None, None, True
++    m = re.search(r"([a-z]{3})[a-z]*\.?,?\s+((?:19|20)\d{2})", t)
++    if m and m.group(1) in MONTHS:
++        return int(m.group(2)), MONTHS[m.group(1)], False
++    m = re.search(r"\b(\d{1,2})[/-]((?:19|20)\d{2})\b", t)
++    if m and 1 <= int(m.group(1)) <= 12:
++        return int(m.group(2)), int(m.group(1)), False
++    m = re.search(r"\b((?:19|20)\d{2})\b", t)
++    if m:
++        return int(m.group(1)), None, False
++    return None, None, False
++
++
++def tag_text(tag, sep=" "):
++    if tag is None:
++        return ""
++    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", tag.get_text(sep, strip=True))).strip()
++
++
++def desc_text(tag):
++    if tag is None:
++        return ""
++    t = unicodedata.normalize("NFKC", tag.get_text("\n", strip=True))
++    t = EMAIL.sub("[EMAIL]", URL.sub("[URL]", PHONE.sub("[PHONE]", t)))
++    return "\n".join(re.sub(r"\s+", " ", ln).strip() for ln in t.split("\n") if ln.strip())
++
++
++def parse_jobs(html_text):
++    soup = BeautifulSoup(html_text or "", "lxml")
++    jobs, seen = [], set()
++    for jt in soup.select(".jobtitle"):
++        block = jt.find_parent("div", class_="paragraph") or jt.parent
++        if id(block) in seen:
++            continue
++        seen.add(id(block))
++        dates = [tag_text(d) for d in block.select(".jobdates")]
++        n_sep = sum(d.strip().lower() in SEPARATORS for d in dates)
++        dates = [d for d in dates if d.strip().lower() not in SEPARATORS]
++        jobs.append({
++            "title_raw": tag_text(block.select_one(".jobtitle")),
++            "company_raw": tag_text(block.select_one(".companyname")),
++            "city": tag_text(block.select_one(".jobcity")),
++            "state": tag_text(block.select_one(".jobstate")),
++            "start_text": dates[0] if len(dates) > 0 else "",
++            "end_text": dates[1] if len(dates) > 1 else "",
++            "n_titles_in_block": len(block.select(".jobtitle")),
++            "n_separator_elements": n_sep,
++            "description": desc_text(block.select_one(".jobline")),
++        })
++    return jobs
++
++
++def norm_title(t):
++    t = unicodedata.normalize("NFKC", t or "").lower()
++    t = re.sub(r"[^a-z0-9+#&/ ]+", " ", t)
++    return re.sub(r"\s+", " ", t).strip()
++
++
++def to_idx(year, month, is_start):
++    if pd.isna(year):
++        return np.nan
++    mth = month if not pd.isna(month) else (1 if is_start else 12)
++    return int(year) * 12 + int(mth)
++
++
++def merged_months(starts, ends):
++    iv = sorted(zip(starts, ends))
++    total, cur_s, cur_e = 0, None, None
++    for s_, e_ in iv:
++        if cur_s is None:
++            cur_s, cur_e = s_, e_
++        elif s_ <= cur_e + 1:
++            cur_e = max(cur_e, e_)
++        else:
++            total += cur_e - cur_s + 1
++            cur_s, cur_e = s_, e_
++    if cur_s is not None:
++        total += cur_e - cur_s + 1
++    return total
++
++
++def recover_end(start, pdf_text, start_counts):
++    """End date from the PDF text of the same resume: only if the start is unique among the jobs
++    and exactly one 'start to/- end' range begins with it. Otherwise ''."""
++    if not start or start_counts.get(start, 0) != 1:
++        return ""
++    found = re.findall(re.escape(start) + r"\s*(?:to|-|\u2013|\u2014)\s*" + END_TOKEN, pdf_text or "", re.I)
++    return found[0] if len(found) == 1 else ""
++
++
++def build_jobs(html_text, ref_year, max_year, pdf_text="", ref_month=12):
++    """Jobs of one resume as a DataFrame with dates, status flags and normalized titles.
++    ref_year/ref_month = reference date for 'Current' (a parameter; 2017-12 for the historical dataset)."""
++    jobs = pd.DataFrame(parse_jobs(html_text))
++    if jobs.empty:
++        return jobs
++    jobs.insert(0, "job_order", range(len(jobs)))
++    jobs["end_source"] = np.where(jobs["end_text"] != "", "html", "none")
++    counts = jobs["start_text"].value_counts().to_dict()
++    need = (jobs["end_text"] == "") & (jobs["start_text"] != "")
++    if need.any():
++        jobs.loc[need, "end_text"] = [recover_end(s, pdf_text, counts) for s in jobs.loc[need, "start_text"]]
++        jobs.loc[need & (jobs["end_text"] != ""), "end_source"] = "pdf_text"
++    s = jobs["start_text"].apply(parse_date)
++    e = jobs["end_text"].apply(parse_date)
++    jobs["start_year"], jobs["start_month"] = s.str[0], s.str[1]
++    jobs["end_year"], jobs["end_month"] = e.str[0], e.str[1]
++    jobs["is_current"] = e.str[2] | s.str[2]
++    ref_idx = int(ref_year) * 12 + int(ref_month)
++    jobs["start_idx"] = [to_idx(y, m, True) for y, m in zip(jobs["start_year"], jobs["start_month"])]
++    jobs["end_idx"] = [max(ref_idx, s_) if cur and not pd.isna(s_) else (ref_idx if cur else to_idx(y, m, False))
++                       for y, m, cur, s_ in zip(jobs["end_year"], jobs["end_month"], jobs["is_current"], jobs["start_idx"])]
++    only_start = jobs["end_idx"].isna() & jobs["start_idx"].notna()
++    jobs.loc[only_start, "end_idx"] = jobs.loc[only_start, "start_idx"] + 11
++    jobs["duration_months"] = jobs["end_idx"] - jobs["start_idx"] + 1
++
++    def status(r):
++        if pd.isna(r["start_idx"]):
++            return "no_start_date"
++        if r["duration_months"] < 1:
++            return "end_before_start"
++        if r["start_year"] < 1960 or r["start_year"] > max_year + 1:
++            return "year_out_of_range"
++        if r["duration_months"] > 12 * 50:
++            return "too_long"
++        return "ok"
++    jobs["date_status"] = jobs.apply(status, axis=1)
++    jobs["title_norm"] = jobs["title_raw"].apply(norm_title)
++    jobs["company_masked"] = jobs["company_raw"].str.lower().str.contains(r"^company name$|^$", regex=True)
++    jobs["company"] = np.where(jobs["company_masked"], "", jobs["company_raw"])
++    jobs["title_flag"] = np.select([jobs["title_norm"] == "", jobs["title_norm"].str.split().str.len() > 8],
++                                   ["empty_title", "long_title"], default="ok")
++    return jobs
++
++
++def summarize_experience(jobs):
++    """One-resume summary (the columns of resume_experience.parquet used by the profile)."""
++    n_total = int(len(jobs))
++    out = {"n_jobs_total": n_total, "n_jobs_dated": np.nan, "total_experience_months": np.nan,
++           "total_experience_years": np.nan, "has_current_job": np.nan, "latest_title": np.nan,
++           "latest_title_norm": np.nan, "latest_company": np.nan}
++    if n_total == 0:
++        out["experience_status"] = "no_jobs_found"
++        return out
++    valid = jobs[jobs["date_status"] == "ok"]
++    if valid.empty:
++        out["experience_status"] = "jobs_without_valid_dates"
++        return out
++    # v1.2 tie-breaking: latest end first; on equal end the later start; then the order in the resume
++    g = valid.sort_values(["end_idx", "start_idx", "job_order"], ascending=[False, False, True], kind="mergesort")
++    months = int(merged_months(g["start_idx"].astype(int), g["end_idx"].astype(int)))
++    out.update({"n_jobs_dated": len(g), "total_experience_months": months,
++                "total_experience_years": round(months / 12, 1),
++                "has_current_job": bool(g["is_current"].any()),
++                "latest_title": g.iloc[0]["title_raw"], "latest_title_norm": g.iloc[0]["title_norm"],
++                "latest_company": g.iloc[0]["company"], "experience_status": "ok"})
++    return out
+diff --git a/v1_0_original/code/nexora_resume/profile_builder.py b/v1_2_corrected/code/nexora_resume/profile_builder.py
+index 96aeaf1..54bcf62 100644
+--- a/v1_0_original/code/nexora_resume/profile_builder.py
++++ b/v1_2_corrected/code/nexora_resume/profile_builder.py
+@@ -1,149 +1,150 @@
+-"""Step 7: Candidate Profile Builder.
+-
+-    Raw resume  ->  cleaned text  ->  extracted information  ->  structured candidate profile
+-
+-Input  : resume_id, category (optional), csv_text (plain text), html (optional), pdf_text (optional)
+-Output : a dict with the same fields as processed/resume_profiles.parquet (see the data dictionary).
+-
+-The builder is independent of the notebooks and of Recommendation V2. It uses only the raw resume,
+-the reference files in reference/, and the frozen parameters in 02_FINAL_DATA/frozen_parameters/.
+-"""
+-import re
+-
+-import numpy as np
+-import pandas as pd
+-
+-from .config import load_params
+-from .esco_mapping import get_esco_mapper
+-from .experience import build_jobs, summarize_experience
+-from .onet_mapping import get_onet_mapper
+-from .sections import split_sections, wide_sections
+-from .skills import extract_skills
+-from .text_cleaning import choose_source, process
+-
+-LEVELS = [
+-    (5, "doctorate", re.compile(r"\b(?:Ph\.?\s?D|PhD|Doctorate|Doctor of|Juris Doctor)\b", re.I)),
+-    (4, "master", re.compile(r"\bMaster'?s?\b|\bMBA\b|\bMSc\b|\bM\.S\.|\bM\.A\.|\bM\.Ed|(?<!, )\bM\.?S\b|(?<!, )\bMA\b", re.I)),
+-    (3, "bachelor", re.compile(r"\bBachelor'?s?\b|\bBSc\b|\bBBA\b|\bB\.S\.|\bB\.A\.|(?<!, )\bBS\b|(?<!, )\bBA\b|\bB\.Sc", re.I)),
+-    (2, "associate", re.compile(r"\bAssociate'?s?\b|\bA\.A\.S?\b|\bAAS\b", re.I)),
+-    (1, "diploma_or_school", re.compile(r"\bdiploma\b|\bhigh school\b|\bGED\b|\bcertificate\b|\bvocational\b", re.I)),
+-]
+-
+-
+-def education_level(txt):
+-    for num, label, rx in LEVELS:
+-        if txt and rx.search(txt):
+-            return num, label
+-    return 0, "unknown"
+-
+-
+-def experience_level(years):
+-    if pd.isna(years):
+-        return "unknown"
+-    for upper, label in [(2, "entry"), (5, "junior"), (10, "mid"), (20, "senior"), (100, "expert")]:
+-        if -0.01 < years <= upper:
+-            return label
+-    return "unknown"
+-
+-
+-def build_profile(resume_id, csv_text="", html="", pdf_text="", category=""):
+-    """Build one candidate profile. Never raises for empty or broken input: the profile says what is missing."""
+-    params = load_params()
+-    known = set(params["known_headings"])
+-    esco, onet = get_esco_mapper(), get_onet_mapper()
+-    notes = []
+-
+-    # 1) cleaned text -------------------------------------------------------------------
+-    source = choose_source(csv_text, pdf_text)
+-    if source == "none":
+-        return _empty_profile(resume_id, category, "no_text")
+-    main_text = csv_text if source == "csv" else pdf_text
+-    clean, normalized, model, n_e, n_u, n_p = process(main_text, keep_lines=False)
+-    clean_pdf = process(pdf_text, keep_lines=True)[0] if isinstance(pdf_text, str) and pdf_text.strip() else ""
+-
+-    # 2) sections -----------------------------------------------------------------------
+-    rows, header_title, route = split_sections(html, clean_pdf, set(known))
+-    wide = wide_sections(rows)
+-    if route == "none":
+-        notes.append("no_sections_found")
+-    if not (html or "").strip():
+-        notes.append("no_html_jobs_not_extracted")
+-
+-    # 3) skills -------------------------------------------------------------------------
+-    skill_rows, skills_list = extract_skills(wide)
+-
+-    # 4) experience ---------------------------------------------------------------------
+-    jobs = build_jobs(html, params["reference_year"], params["max_year"])
+-    exp = summarize_experience(jobs)
+-
+-    # 5) ESCO / O*NET -------------------------------------------------------------------
+-    esco_rows, _ = esco.map_resume(skills_list)
+-    occ = onet.resume_occupation(jobs, header_title, exp["latest_title_norm"])
+-
+-    # 6) profile ------------------------------------------------------------------------
+-    edu_num, edu_label = education_level(wide["education"])
+-    p = {
+-        "ID": str(resume_id), "Category": category, "source_used": source, "header_title": header_title,
+-        "summary_section": wide["summary"], "skills_section": wide["skills"],
+-        "experience_section": wide["experience"], "education_section": wide["education"],
+-        "education_level": edu_label, "education_level_num": edu_num,
+-        "normalized_resume": normalized, "model_resume": model,
+-        "skills_extracted": skills_list, "n_skills_extracted": len(skills_list),
+-        "n_esco_skills": len(esco_rows),
+-        "esco_skill_uris": [r["conceptUri"] for r in esco_rows],
+-        "esco_skills": [r["canonical_skill"] for r in esco_rows],
+-        "total_experience_years": exp["total_experience_years"],
+-        "experience_level": experience_level(exp["total_experience_years"]),
+-        "n_jobs_total": exp["n_jobs_total"], "n_jobs_dated": exp["n_jobs_dated"],
+-        "has_current_job": exp["has_current_job"],
+-        "latest_title": exp["latest_title"], "latest_title_norm": exp["latest_title_norm"],
+-        "experience_status": exp["experience_status"],
+-        "primary_onet_soc": occ["primary_onet_soc"], "primary_onet_title": occ["primary_onet_title"],
+-        "primary_job_zone": occ["primary_job_zone"], "occupation_source": occ["occupation_source"],
+-        "distinct_onet_socs": occ["distinct_onet_socs"], "share_jobs_mapped": occ["share_jobs_mapped"],
+-        "primary_onet_group": occ["primary_onet_group"], "primary_onet_group_title": occ["primary_onet_group_title"],
+-        "group_source": occ["group_source"],
+-    }
+-    flags = {
+-        "has_summary": len(p["summary_section"]) > 0, "has_skills": p["n_skills_extracted"] > 0,
+-        "has_esco_skills": p["n_esco_skills"] > 0, "has_experience": p["experience_status"] == "ok",
+-        "has_occupation": p["primary_onet_soc"] is not None, "has_education": edu_num > 0,
+-    }
+-    p.update(flags)
+-    completeness = round(float(np.mean(list(flags.values()))), 3)
+-    p["profile_completeness"] = completeness
+-    p["profile_status"] = "complete" if completeness >= 0.84 else ("partial" if completeness >= 0.5 else "weak")
+-    p["usable_for_matching"] = bool(len(model) > 0 and p["n_esco_skills"] > 0)
+-    # builder-only convenience fields (not in the notebook tables)
+-    p["cleaned_text"] = clean
+-    latest, header = exp["latest_title"], header_title
+-    if isinstance(latest, str) and latest.strip():
+-        p["candidate_title"], p["candidate_title_source"] = latest.strip(), "latest_job"
+-    elif header:
+-        p["candidate_title"], p["candidate_title_source"] = header, "header_title"
+-    else:
+-        p["candidate_title"], p["candidate_title_source"] = "", "none"
+-    p["processing_notes"] = ";".join(notes)
+-    p["section_route"] = route
+-    p["contacts_masked"] = {"email": n_e, "url": n_u, "phone": n_p}
+-    return p
+-
+-
+-PROFILE_COLUMNS_FROM_NOTEBOOK_8 = None  # set by tests from processed/resume_profiles.parquet
+-
+-
+-def _empty_profile(resume_id, category, reason):
+-    """A resume with no usable text still gets a profile, flagged as unusable (nothing is invented)."""
+-    return {"ID": str(resume_id), "Category": category, "source_used": "none", "header_title": "",
+-            "summary_section": "", "skills_section": "", "experience_section": "", "education_section": "",
+-            "education_level": "unknown", "education_level_num": 0, "normalized_resume": "", "model_resume": "",
+-            "skills_extracted": [], "n_skills_extracted": 0, "n_esco_skills": 0, "esco_skill_uris": [], "esco_skills": [],
+-            "total_experience_years": np.nan, "experience_level": "unknown", "n_jobs_total": 0, "n_jobs_dated": np.nan,
+-            "has_current_job": np.nan, "latest_title": np.nan, "latest_title_norm": np.nan, "experience_status": "no_jobs_found",
+-            "primary_onet_soc": None, "primary_onet_title": None, "primary_job_zone": np.nan, "occupation_source": "none",
+-            "distinct_onet_socs": "", "share_jobs_mapped": np.nan, "primary_onet_group": None, "primary_onet_group_title": None,
+-            "group_source": "none", "has_summary": False, "has_skills": False, "has_esco_skills": False, "has_experience": False,
+-            "has_occupation": False, "has_education": False, "profile_completeness": 0.0, "profile_status": "weak",
+-            "usable_for_matching": False, "processing_notes": reason, "section_route": "none",
+-            "cleaned_text": "", "candidate_title": "", "candidate_title_source": "none",
+-            "contacts_masked": {"email": 0, "url": 0, "phone": 0}}
++"""Step 7: Candidate Profile Builder.
++
++    Raw resume  ->  cleaned text  ->  extracted information  ->  structured candidate profile
++
++Input  : resume_id, category (optional), csv_text (plain text), html (optional), pdf_text (optional)
++Output : a dict with the same fields as processed/resume_profiles.parquet (see the data dictionary).
++
++The builder is independent of the notebooks and of Recommendation V2. It uses only the raw resume,
++the reference files in reference/, and the frozen parameters in 02_FINAL_DATA/frozen_parameters/.
++"""
++import re
++
++import numpy as np
++import pandas as pd
++
++from .config import load_params
++from .esco_mapping import get_esco_mapper
++from .experience import build_jobs, summarize_experience
++from .onet_mapping import get_onet_mapper
++from .sections import split_sections, wide_sections
++from .skills import extract_skills
++from .text_cleaning import choose_source, process
++
++LEVELS = [
++    (5, "doctorate", re.compile(r"\b(?:Ph\.?\s?D|PhD|Doctorate|Doctor of|Juris Doctor)\b", re.I)),
++    (4, "master", re.compile(r"\bMaster'?s?\b|\bMBA\b|\bMSc\b|\bM\.S\.|\bM\.A\.|\bM\.Ed|(?<!, )\bM\.?S\b|(?<!, )\bMA\b", re.I)),
++    (3, "bachelor", re.compile(r"\bBachelor'?s?\b|\bBSc\b|\bBBA\b|\bB\.S\.|\bB\.A\.|(?<!, )\bBS\b|(?<!, )\bBA\b|\bB\.Sc", re.I)),
++    (2, "associate", re.compile(r"\bAssociate'?s?\b|\bA\.A\.S?\b|\bAAS\b", re.I)),
++    (1, "diploma_or_school", re.compile(r"\bdiploma\b|\bhigh school\b|\bGED\b|\bcertificate\b|\bvocational\b", re.I)),
++]
++
++
++def education_level(txt):
++    for num, label, rx in LEVELS:
++        if txt and rx.search(txt):
++            return num, label
++    return 0, "unknown"
++
++
++def experience_level(years):
++    if pd.isna(years):
++        return "unknown"
++    for upper, label in [(2, "entry"), (5, "junior"), (10, "mid"), (20, "senior"), (100, "expert")]:
++        if -0.01 < years <= upper:
++            return label
++    return "unknown"
++
++
++def build_profile(resume_id, csv_text="", html="", pdf_text="", category=""):
++    """Build one candidate profile. Never raises for empty or broken input: the profile says what is missing."""
++    params = load_params()
++    known = set(params["known_headings"])
++    esco, onet = get_esco_mapper(), get_onet_mapper()
++    notes = []
++
++    # 1) cleaned text -------------------------------------------------------------------
++    source = choose_source(csv_text, pdf_text)
++    if source == "none":
++        return _empty_profile(resume_id, category, "no_text")
++    main_text = csv_text if source == "csv" else pdf_text
++    clean, normalized, model, n_e, n_u, n_p = process(main_text, keep_lines=False)
++    clean_pdf = process(pdf_text, keep_lines=True)[0] if isinstance(pdf_text, str) and pdf_text.strip() else ""
++
++    # 2) sections -----------------------------------------------------------------------
++    rows, header_title, route = split_sections(html, clean_pdf, set(known))
++    wide = wide_sections(rows)
++    if route == "none":
++        notes.append("no_sections_found")
++    if not (html or "").strip():
++        notes.append("no_html_jobs_not_extracted")
++
++    # 3) skills -------------------------------------------------------------------------
++    skill_rows, skills_list = extract_skills(wide)
++
++    # 4) experience ---------------------------------------------------------------------
++    jobs = build_jobs(html, params["reference_year"], params["max_year"], pdf_text=clean_pdf,
++                      ref_month=params.get("reference_month", 12))
++    exp = summarize_experience(jobs)
++
++    # 5) ESCO / O*NET -------------------------------------------------------------------
++    esco_rows, _ = esco.map_resume(skills_list)
++    occ = onet.resume_occupation(jobs, header_title, exp["latest_title_norm"])
++
++    # 6) profile ------------------------------------------------------------------------
++    edu_num, edu_label = education_level(wide["education"])
++    p = {
++        "ID": str(resume_id), "Category": category, "source_used": source, "header_title": header_title,
++        "summary_section": wide["summary"], "skills_section": wide["skills"],
++        "experience_section": wide["experience"], "education_section": wide["education"],
++        "education_level": edu_label, "education_level_num": edu_num,
++        "normalized_resume": normalized, "model_resume": model,
++        "skills_extracted": skills_list, "n_skills_extracted": len(skills_list),
++        "n_esco_skills": len(esco_rows),
++        "esco_skill_uris": [r["conceptUri"] for r in esco_rows],
++        "esco_skills": [r["canonical_skill"] for r in esco_rows],
++        "total_experience_years": exp["total_experience_years"],
++        "experience_level": experience_level(exp["total_experience_years"]),
++        "n_jobs_total": exp["n_jobs_total"], "n_jobs_dated": exp["n_jobs_dated"],
++        "has_current_job": exp["has_current_job"],
++        "latest_title": exp["latest_title"], "latest_title_norm": exp["latest_title_norm"],
++        "experience_status": exp["experience_status"],
++        "primary_onet_soc": occ["primary_onet_soc"], "primary_onet_title": occ["primary_onet_title"],
++        "primary_job_zone": occ["primary_job_zone"], "occupation_source": occ["occupation_source"],
++        "distinct_onet_socs": occ["distinct_onet_socs"], "share_jobs_mapped": occ["share_jobs_mapped"],
++        "primary_onet_group": occ["primary_onet_group"], "primary_onet_group_title": occ["primary_onet_group_title"],
++        "group_source": occ["group_source"],
++    }
++    flags = {
++        "has_summary": len(p["summary_section"]) > 0, "has_skills": p["n_skills_extracted"] > 0,
++        "has_esco_skills": p["n_esco_skills"] > 0, "has_experience": p["experience_status"] == "ok",
++        "has_occupation": p["primary_onet_soc"] is not None, "has_education": edu_num > 0,
++    }
++    p.update(flags)
++    completeness = round(float(np.mean(list(flags.values()))), 3)
++    p["profile_completeness"] = completeness
++    p["profile_status"] = "complete" if completeness >= 0.84 else ("partial" if completeness >= 0.5 else "weak")
++    p["usable_for_matching"] = bool(len(model) > 0 and p["n_esco_skills"] > 0)
++    # builder-only convenience fields (not in the notebook tables)
++    p["cleaned_text"] = clean
++    latest, header = exp["latest_title"], header_title
++    if isinstance(latest, str) and latest.strip():
++        p["candidate_title"], p["candidate_title_source"] = latest.strip(), "latest_job"
++    elif header:
++        p["candidate_title"], p["candidate_title_source"] = header, "header_title"
++    else:
++        p["candidate_title"], p["candidate_title_source"] = "", "none"
++    p["processing_notes"] = ";".join(notes)
++    p["section_route"] = route
++    p["contacts_masked"] = {"email": n_e, "url": n_u, "phone": n_p}
++    return p
++
++
++PROFILE_COLUMNS_FROM_NOTEBOOK_8 = None  # set by tests from processed/resume_profiles.parquet
++
++
++def _empty_profile(resume_id, category, reason):
++    """A resume with no usable text still gets a profile, flagged as unusable (nothing is invented)."""
++    return {"ID": str(resume_id), "Category": category, "source_used": "none", "header_title": "",
++            "summary_section": "", "skills_section": "", "experience_section": "", "education_section": "",
++            "education_level": "unknown", "education_level_num": 0, "normalized_resume": "", "model_resume": "",
++            "skills_extracted": [], "n_skills_extracted": 0, "n_esco_skills": 0, "esco_skill_uris": [], "esco_skills": [],
++            "total_experience_years": np.nan, "experience_level": "unknown", "n_jobs_total": 0, "n_jobs_dated": np.nan,
++            "has_current_job": np.nan, "latest_title": np.nan, "latest_title_norm": np.nan, "experience_status": "no_jobs_found",
++            "primary_onet_soc": None, "primary_onet_title": None, "primary_job_zone": np.nan, "occupation_source": "none",
++            "distinct_onet_socs": "", "share_jobs_mapped": np.nan, "primary_onet_group": None, "primary_onet_group_title": None,
++            "group_source": "none", "has_summary": False, "has_skills": False, "has_esco_skills": False, "has_experience": False,
++            "has_occupation": False, "has_education": False, "profile_completeness": 0.0, "profile_status": "weak",
++            "usable_for_matching": False, "processing_notes": reason, "section_route": "none",
++            "cleaned_text": "", "candidate_title": "", "candidate_title_source": "none",
++            "contacts_masked": {"email": 0, "url": 0, "phone": 0}}

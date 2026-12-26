@@ -1,0 +1,24 @@
+{
+  "resumes_run": 2481,
+  "with_pdf_text": 2481,
+  "seconds": 186.8,
+  "section_route_counts": {
+    "pdf_fallback": 2481
+  },
+  "header_title_extracted_pct": 0.0,
+  "latest_title_extracted_pct": 0.0,
+  "employment_records_extracted_pct": 0.0,
+  "summary_extracted_pct": 90.0,
+  "education_level_identified_pct": 92.06,
+  "skills_extracted_pct": 99.96,
+  "accepted_esco_pct": 99.68,
+  "engine_usable_for_matching_pct": 99.68,
+  "agreement_with_official_profile": {
+    "summary_presence_same_pct": 99.6,
+    "education_level_same_pct": 99.44,
+    "skills_jaccard_median": 0.9792,
+    "esco_uri_jaccard_median": 1.0,
+    "esco_uri_jaccard_mean": 0.9886
+  },
+  "note": "Dataset PDFs share one Kaggle layout; real external PDFs vary more. Website compatibility evidence, not an RQ2 result. Title and jobs are structurally impossible in PDF-only mode: the header title is read from the HTML header block and jobs from HTML job elements (sections.py, experience.py)."
+}

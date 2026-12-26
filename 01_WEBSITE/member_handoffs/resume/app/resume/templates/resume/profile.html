@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}Candidate Profile · NEXORA{% endblock %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="{{ url_for('resume.static', filename='resume/resume.css') }}">{% endblock %}
+{% macro na(v) %}{% if v %}{{ v }}{% else %}<span class="rs-na">{{ NA }}</span>{% endif %}{% endmacro %}
+{% block content %}
+<div class="rs-page">
+  <header class="rs-header rs-header-row">
+    <div>
+      <h1>Candidate Profile</h1>
+      <p>A structured view of your professional background and skills.</p>
+    </div>
+    {% if p.input_mode == 'demo' %}
+      <span class="rs-mode rs-mode-demo" title="Precomputed results of the approved data snapshot">Demo Mode · ID {{ p.resume_id }}</span>
+    {% else %}
+      <span class="rs-mode rs-mode-external" title="Processed from your uploaded PDF">External Resume</span>
+    {% endif %}
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="rs-alert rs-alert-{{ cat }}" role="status">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+
+  {# A. Profile Overview #}
+  <section class="rs-card" id="overview">
+    <h2>Profile Overview</h2>
+    <dl class="rs-grid">
+      <div><dt>Input</dt><dd>{{ 'Demo resume (approved snapshot ' ~ p.data_snapshot.label ~ ')' if p.input_mode == 'demo' else 'External resume (PDF upload)' }}</dd></div>
+      <div><dt>Professional Title</dt><dd>{{ na(p.professional_title) }}{% if p.title_source == 'user_provided' %} <span class="rs-badge rs-badge-warn">User-provided</span>{% endif %}</dd></div>
+      <div><dt>Title Source</dt><dd>{% if p.title_source == 'latest_job' %}Latest dated job title{% elif p.title_source == 'header_title' %}Resume header title (no dated latest job){% elif p.title_source == 'user_provided' %}Provided by you (not extracted){% else %}<span class="rs-na">{{ NA }}</span>{% endif %}</dd></div>
+      {% if p.input_mode == 'external' %}<div><dt>Extracted Title</dt><dd>{{ na(p.extracted_professional_title) }}</dd></div>{% endif %}
+      <div><dt>Automatic Extraction Status</dt><dd><span class="rs-status rs-status-{{ p.extraction_status }}">{{ p.extraction_status|capitalize }}</span>
+        {% if not p.usable_for_matching %}<span class="rs-muted"> · not eligible for skill-based matching</span>{% endif %}</dd></div>
+    </dl>
+    {% if title_input %}
+    <form method="post" action="{{ url_for('resume.confirm_title') }}" class="rs-title-form" id="title-form">
+      <label for="rs-title" class="rs-label">{% if p.user_provided_title %}Edit your professional title{% else %}Please enter your current or most recent professional job title.{% endif %}</label>
+      <div class="rs-demo-row">
+        <input id="rs-title" name="professional_title" type="text" maxlength="{{ title_max }}" required
+               value="{{ p.user_provided_title or '' }}" placeholder="e.g. Data Analyst" autocomplete="organization-title">
+        <button type="submit" class="rs-btn rs-btn-primary">Confirm Professional Title</button>
+      </div>
+      <small class="rs-muted">This title is provided by you and was not automatically extracted from your resume.
+        It is used only as the job-matching query; it does not add skills or experience to your profile.</small>
+    </form>
+    {% endif %}
+  </section>
+
+  <div class="rs-two">
+    {# B. Professional Summary #}
+    <section class="rs-card" id="summary">
+      <h2>Professional Summary</h2>
+      {% if p.summary %}<p class="rs-pre">{{ p.summary }}</p>
+      {% else %}<p><span class="rs-na">{{ NA }}</span> <span class="rs-muted">— the resume has no summary section; none was generated.</span></p>{% endif %}
+    </section>
+
+    {# D. Education #}
+    <section class="rs-card" id="education">
+      <h2>Education</h2>
+      <dl class="rs-grid rs-grid-1">
+        <div><dt>Highest Education Level</dt><dd>{{ na(p.education_level|replace('_', ' ')|capitalize if p.education_level else None) }}</dd></div>
+        <div><dt>Qualifications (as written in the resume)</dt><dd>{% if p.education_text %}<p class="rs-pre rs-clip">{{ education_display }}</p>{% else %}<span class="rs-na">{{ NA }}</span>{% endif %}</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  {# C. Work Experience #}
+  <section class="rs-card" id="experience">
+    <h2>Work Experience</h2>
+    <dl class="rs-grid">
+      <div><dt>Latest Job Title</dt><dd>{{ na(p.latest_title) }}</dd></div>
+      <div><dt>Experience Duration</dt><dd>{% if p.experience_duration %}{{ '%.1f'|format(p.experience_duration.total_years) }} years{% if p.experience_duration.experience_level %} ({{ p.experience_duration.experience_level }}){% endif %}{% else %}<span class="rs-na">{{ NA }}</span>{% endif %}</dd></div>
+      <div><dt>Jobs (dated / total)</dt><dd>{% if p.experience_duration %}{{ p.experience_duration.n_jobs_dated }} / {{ p.experience_duration.n_jobs_total }}{% else %}<span class="rs-na">{{ NA }}</span>{% endif %}</dd></div>
+    </dl>
+    {% if p.employment_history %}
+    <div class="rs-table-wrap"><table class="rs-table">
+      <thead><tr><th>#</th><th>Job Title</th><th>Start Date</th><th>End Date</th><th>Duration</th><th>Note</th></tr></thead>
+      <tbody>
+      {% for j in p.employment_history %}
+        <tr class="{{ 'rs-row-warn' if j.date_status != 'ok' else '' }}">
+          <td>{{ j.order }}</td>
+          <td>{{ na(j.title) }}</td>
+          <td>{{ na(j.start_date) }}</td>
+          <td>{{ na(j.end_date) }}</td>
+          <td>{% if j.duration_months is not none %}{{ j.duration_months|int }} mo{% else %}<span class="rs-na">{{ NA }}</span>{% endif %}</td>
+          <td class="rs-muted">
+            {% if j.date_status == 'end_before_start' %}End before start: excluded
+            {% elif j.date_status != 'ok' %}Dates not readable: excluded
+            {% elif j.end_date_source == 'pdf_text' %}End date recovered from PDF text
+            {% elif not j.end_date and not j.is_current %}No end date: 12-month default
+            {% elif j.is_current %}Current{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% else %}
+      <p><span class="rs-na">{{ NA }}</span>{% if p.input_mode == 'external' %} <span class="rs-muted">— employment history is not extracted from uploaded PDFs (see Extraction Warnings).</span>{% endif %}</p>
+    {% endif %}
+  </section>
+
+  {# E. Extracted Skills #}
+  <section class="rs-card" id="extracted-skills">
+    <h2>Extracted Skills <span class="rs-count">{{ p.extracted_skills|length }}</span></h2>
+    <p class="rs-muted">Skills as found in the resume, before ESCO normalization.</p>
+    {% if p.extracted_skills %}<div class="rs-chips">{% for s in p.extracted_skills %}<span class="rs-chip">{{ s }}</span>{% endfor %}</div>
+    {% else %}<p><span class="rs-na">{{ NA }}</span></p>{% endif %}
+  </section>
+
+  {# F. Normalized Skills (ESCO) #}
+  <section class="rs-card" id="esco-skills">
+    <h2>Normalized Skills (ESCO) <span class="rs-count">{{ p.esco_skills|length }}</span></h2>
+    <p class="rs-muted">Accepted links to ESCO concepts (ESCO preferred labels). Only accepted skills are passed to job matching.</p>
+    {% if p.esco_skills %}<div class="rs-chips">{% for s in p.esco_skills %}<span class="rs-chip rs-chip-ok" title="{{ s.esco_uri }}">{{ s.esco_preferred_label }}</span>{% endfor %}</div>
+    {% else %}<p><span class="rs-na">{{ NA }}</span>
+      <span class="rs-muted" id="skills-status-reason">— {% if p.skills_status == 'no_accepted_esco' %}skills were found in the resume, but none could be linked to an accepted ESCO concept.{% else %}no skills were found in the resume.{% endif %}</span></p>{% endif %}
+
+    <details id="skill-details" class="rs-details">
+      <summary class="rs-btn rs-btn-outline rs-btn-sm">View Skill Details</summary>
+      <div class="rs-table-wrap"><table class="rs-table">
+        <thead><tr><th>Resume expression</th><th>Status</th><th>ESCO preferred label</th><th>Method</th><th>Score</th><th>ESCO URI / candidates</th></tr></thead>
+        <tbody>
+        {% for s in p.esco_skills %}
+          <tr><td>{{ na(s.original_expression) }}</td><td><span class="rs-badge rs-badge-ok">Accepted</span></td><td>{{ s.esco_preferred_label }}</td>
+              <td>{{ s.mapping_method }}</td><td>{{ '%.0f'|format(s.score) if s.score is not none else NA }}</td><td class="rs-uri">{{ s.esco_uri }}</td></tr>
+        {% endfor %}
+        {% for s in p.unresolved_skills %}
+          <tr><td>{{ s.original_expression }}</td><td><span class="rs-badge {{ 'rs-badge-warn' if s.mapping_status == 'Ambiguous' or s.mapping_status.startswith('Unresolved') else 'rs-badge-muted' }}">{{ s.mapping_status }}</span></td>
+              <td>{{ na(s.esco_preferred_label) }}</td><td>{{ na(s.mapping_method) }}</td><td>{{ '%.0f'|format(s.score) if s.score is not none else NA }}</td><td class="rs-uri">{{ na(s.candidate_concepts) }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+      <p class="rs-muted">Statuses come from the operational resume–ESCO mapping (Section 3.7.2). Ambiguous and unresolved
+        expressions are not turned into accepted skills.</p>
+    </details>
+  </section>
+
+  {# G. Extraction Warnings #}
+  <section class="rs-card" id="warnings">
+    <h2>Extraction Warnings <span class="rs-count">{{ p.warnings|length }}</span></h2>
+    {% if p.warnings %}<ul class="rs-warnings">{% for w in p.warnings %}
+      <li><svg class="rs-icon rs-icon-warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <div><strong>{{ w.field }}</strong><span>{{ w.message }}</span></div></li>{% endfor %}</ul>
+    {% else %}<p class="rs-muted">No extraction warnings.</p>{% endif %}
+  </section>
+
+  <div class="rs-actions rs-actions-end">
+    <form method="post" action="{{ url_for('resume.reset') }}"><button class="rs-btn rs-btn-outline" type="submit">Upload Another Resume</button></form>
+    <a class="rs-btn rs-btn-outline" href="#skill-details" onclick="document.getElementById('skill-details').open = true">View Skill Details</a>
+    <form method="post" action="{{ url_for('resume.find_jobs') }}">
+      <button class="rs-btn rs-btn-primary" type="submit" {% if not can_request_jobs %}aria-describedby="rs-jobs-note"{% endif %}>Find Job Matches</button>
+    </form>
+  </div>
+  {% if not can_request_jobs %}<div id="rs-jobs-note" class="rs-muted rs-right">{% for n in job_notes %}<p>{{ n }}</p>{% endfor %}</div>{% endif %}
+</div>
+{% endblock %}

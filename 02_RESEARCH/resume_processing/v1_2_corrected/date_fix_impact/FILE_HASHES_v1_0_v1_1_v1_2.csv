@@ -1,0 +1,10 @@
+file,v1_0,v1_1,v1_2,v1_2_equals_v1_0,v1_2_equals_v1_1
+resume_profiles.csv,d6d70782b8f79758,6eb9f596b83744fa,6e8e1465897d1704,False,False
+resume_esco_skill_profiles.csv,e1f1177fe2788f25,e1f1177fe2788f25,e1f1177fe2788f25,True,True
+resume_esco_skills.csv,a692f75c9462cd3f,a692f75c9462cd3f,a692f75c9462cd3f,True,True
+resume_experience.csv,8613395c6e7201ea,76eacf9108fa6e99,356f96391601c8e8,False,False
+resume_jobs.csv,076d89a8dcbd0bde,00e54841bef639fe,2d1c78ae68e0b6c9,False,False
+resume_onet_titles.csv,dfdb50e17f68d261,7c441e17478556cd,f92ac929a337f859,False,False
+resume_jobs_onet.csv,7ab4804244ad9ca9,83c77c0507bd1977,eea12bf6919c7538,False,False
+resume_skills_lists.csv,89fc605aa9e09fbe,89fc605aa9e09fbe,89fc605aa9e09fbe,True,True
+resume_sections.csv,e8812a5f18d89a00,e8812a5f18d89a00,e8812a5f18d89a00,True,True

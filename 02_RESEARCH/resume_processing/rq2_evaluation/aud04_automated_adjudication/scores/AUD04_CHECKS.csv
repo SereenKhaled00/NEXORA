@@ -1,0 +1,12 @@
+﻿check,status,detail
+53 disputed fields in 28 resumes,PASS,53 / 28
+only disputed fields changed,PASS,27 of the 53 now differ from the primary labels
+84 single-labelled resumes unchanged,PASS,
+no item added that neither file lists,PASS,
+items listed by both files always kept,PASS,
+independent recount = scores file (36 double-labelled; AUTOMATED ADJUDICATION),PASS,
+independent recount = scores file (all 120; 36 automated-adjudicated + 84 single-labelled),PASS,
+independent recount = scores file (all 120; primary labels (reported)),PASS,
+earlier published F1 reproduced (Table 4.13 and the 120 results),PASS,
+scorer refuses to run after the rules are edited,PASS,
+info: skills agreement,INFO,both list skills: 14; identical: 8; Dice 0.895; one abstained: 21

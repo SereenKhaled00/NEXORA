@@ -1,0 +1,17 @@
+﻿# Resume Processing (Maymona) - additional libraries on top of the team research environment
+# Team base (fixed by Sereen): Python 3.12.4, numpy==1.26.4, pandas==2.2.2, scipy==1.13.1, scikit-learn==1.4.2
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+scikit-learn==1.4.2
+beautifulsoup4==4.15.0
+lxml==6.1.3
+rapidfuzz==3.14.6
+pymupdf==1.28.2
+pyarrow==17.0.0        # pyarrow>=18 needs numpy 2; 17.0.0 is the newest tested with numpy 1.26.4
+matplotlib==3.9.4      # notebook 1 plots only; matplotlib 3.10+ pulls numpy 2
+tqdm==4.67.3
+openpyxl==3.1.5
+nbconvert==7.17.2      # only to re-run the notebooks
+ipykernel              # only to re-run the notebooks
+Flask==3.1.3           # website (proposed by Sereen)

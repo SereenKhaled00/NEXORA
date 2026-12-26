@@ -1,0 +1,65 @@
+{
+  "team_lookup": {
+    "unique_titles": 39439,
+    "ambiguous_titles": 7126
+  },
+  "onet_names": {
+    "total": 60453,
+    "unique": 40700,
+    "ambiguous_keys": 7741
+  },
+  "suspicious_one_word_matches": 15,
+  "team_vs_own_exact_agreement": {
+    "titles_checked": 585,
+    "same_occupation": 583,
+    "share": 0.9966
+  },
+  "team_lookup_disagreements": 39,
+  "accepted_without_shared_word": 363,
+  "distinct_titles": 7168,
+  "status_distinct": {
+    "unmapped": 4709,
+    "accepted": 1562,
+    "ambiguous": 461,
+    "rejected_low_confidence": 436
+  },
+  "status_share_of_uses": {
+    "accepted": 0.2818,
+    "ambiguous": 0.1173,
+    "rejected_low_confidence": 0.1009,
+    "unmapped": 0.5
+  },
+  "method_accepted": {
+    "exact": 723,
+    "first_part": 604,
+    "fuzzy": 110,
+    "level_stripped": 95,
+    "exact_official": 26,
+    "exact_team_lookup": 4
+  },
+  "cvs_with_occupation_family": 0.7481,
+  "family_source": {
+    "from_occupation": 1647,
+    "none": 625,
+    "ambiguous_title_one_family": 209
+  },
+  "validation": {
+    "invalid_soc_codes": 0,
+    "accepted_without_title_or_score": 0,
+    "duplicate_titles_in_mapping": 0,
+    "cv_primary_soc_invalid": 0,
+    "all_ids_present": true,
+    "jobs_rows_unchanged": true
+  },
+  "jobs_mapped_share": 0.2751,
+  "cvs_with_primary_occupation": 0.6638,
+  "primary_source": {
+    "most_frequent_job": 860,
+    "none": 834,
+    "latest_job": 729,
+    "header_title": 58
+  },
+  "resumes": 2481,
+  "jobs": 11733,
+  "distinct_onet_occupations_used": 310
+}
