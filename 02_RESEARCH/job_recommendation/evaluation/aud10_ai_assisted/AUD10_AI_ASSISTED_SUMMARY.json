@@ -1,0 +1,68 @@
+{
+  "status": "AI_ASSISTED_ASSESSMENT_COMPLETE_REPORTED_SUPERVISOR_ACCEPTANCE",
+  "population": 878724,
+  "scope": "original 878724 relations before skill-gap-specific exclusion of 84 generic links",
+  "sampling_seed": 20261211,
+  "sample_size": 100,
+  "distinct_jobs": 100,
+  "unique_sample_concepts": 73,
+  "concept_reference_sha256": "0d6375e04dda7c53f5596c1f8da434baebda66aa11e7ef6120b7af710b241d91",
+  "sample_evidence_sha256": "b1f76121cd582dbd405ba5b51c3bb17b225eda5ce734c8059ddd50063eab12e3",
+  "review_sha256": "2505ee525506e114a634f537b958c4f9856cab6e45ffbaf5a3ad01eae12a63a2",
+  "counts": {
+    "UNSUPPORTED": 22,
+    "SUPPORTED": 69,
+    "UNCERTAIN": 9
+  },
+  "error_categories": {
+    "WRONG_SENSE": 14,
+    "AMBIGUOUS_MEANING_OR_GRANULARITY": 8,
+    "IRRELEVANT_OR_NON_REQUIREMENT": 8,
+    "INSUFFICIENT_CONTEXT": 1
+  },
+  "conservative_contextual_support_ai": {
+    "numerator": 69,
+    "denominator": 100,
+    "estimate": 0.69,
+    "nominal_wilson_95_ci": [
+      0.5937394428051057,
+      0.7722030278762395
+    ]
+  },
+  "determinate_only_semantic_precision_ai": {
+    "numerator": 69,
+    "denominator": 91,
+    "estimate": 0.7582417582417582,
+    "nominal_wilson_95_ci": [
+      0.6609819026529657,
+      0.8345819634497005
+    ]
+  },
+  "uncertain_fraction_ai": {
+    "numerator": 9,
+    "denominator": 100,
+    "estimate": 0.09,
+    "nominal_wilson_95_ci": [
+      0.04807254000256516,
+      0.1622621285271631
+    ]
+  },
+  "unsupported_fraction_ai": {
+    "numerator": 22,
+    "denominator": 100,
+    "estimate": 0.22,
+    "nominal_wilson_95_ci": [
+      0.150012823846054,
+      0.31070353514985793
+    ]
+  },
+  "interrater_agreement": null,
+  "human_review_completed": false,
+  "confidence_interval_note": "Nominal Wilson intervals reflect sampling uncertainty conditional on these AI labels, not accuracy of the AI reviewer, independent human semantic precision, or reviewer uncertainty.",
+  "approval_record": {
+    "reported_by": "Layan",
+    "reported_decision": "Supervisor accepted AI-assisted evaluation for AUD-10.",
+    "independent_confirmation": "Written approval was not supplied; retain supervisor confirmation with the team."
+  },
+  "cross_component_scope_verification": "Deferred for this handoff; no new verification claimed."
+}

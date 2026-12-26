@@ -1,0 +1,5 @@
+# Preserve verified delivery bytes and SHA-256 fingerprints.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Original QA evidence retains source detail-field trailing spaces.
+documentation/independent_reproduction/final_qa.csv whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+validation/final_cross_module/final_qa.csv whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

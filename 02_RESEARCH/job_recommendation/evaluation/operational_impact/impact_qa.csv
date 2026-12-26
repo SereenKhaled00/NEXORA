@@ -1,0 +1,18 @@
+check,status
+historical comparison 37/37,PASS
+all eligible resumes compared,PASS
+all integrated profiles compared,PASS
+historical direct/evidence pair and rank alignment,PASS
+historical unique pairs,PASS
+historical status count reconciliation,PASS
+corrected direct/evidence pair and rank alignment,PASS
+corrected unique pairs,PASS
+corrected status count reconciliation,PASS
+before pair accounting,PASS
+after pair accounting,PASS
+before per-resume accounting,PASS
+after per-resume accounting,PASS
+no changed outputs outside ranking dependency scope,PASS
+unchanged resume skill sets,PASS
+unchanged eligibility flags,PASS
+membership flag accounting,PASS

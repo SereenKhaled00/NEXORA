@@ -1,0 +1,290 @@
+
+{% from "jobs/_recommendation_card.html"
+   import recommendation_card %}
+
+{% from "jobs/details.html"
+   import render_job_details %}
+
+
+{% macro render_recommendations(
+    result,
+    details_urls=none,
+    skill_gaps_urls=none,
+    profile_url=none,
+    careers_url=none,
+    selected_job_id=none
+) %}
+
+{% set recommendations = result.direct_recommendations %}
+{% set recommendation_count = recommendations|length %}
+{% set detail_links = details_urls or {} %}
+{% set gap_links = skill_gaps_urls or {} %}
+{% set selected_job = none %}
+
+{% if recommendations %}
+
+    {% if selected_job_id is none %}
+
+        {% set selected_job = recommendations[0] %}
+
+    {% else %}
+
+        {% set selected_job = recommendations
+            |selectattr('job_id', 'equalto', selected_job_id)
+            |first
+            |default(none) %}
+
+    {% endif %}
+
+{% endif %}
+
+<section class="nx-jobs-page"
+         aria-labelledby="nx-jobs-page-title">
+
+    <header class="nx-jobs-page-header">
+
+        <div>
+
+            <span class="nx-jobs-eyebrow">
+                CAREER INTELLIGENCE
+            </span>
+
+            <h1 id="nx-jobs-page-title">
+                Your Job Recommendations
+            </h1>
+
+            <p class="nx-jobs-page-description">
+                Explore job opportunities ranked according
+                to your professional profile and available
+                skill evidence.
+            </p>
+
+        </div>
+
+        {% if profile_url %}
+
+        <a href="{{ profile_url }}"
+           class="nx-jobs-nav-button">
+            Back to Profile
+        </a>
+
+        {% endif %}
+
+    </header>
+
+    <div class="nx-jobs-summary">
+
+        <div class="nx-jobs-summary-card">
+
+            <span>Recommendations</span>
+
+            <strong>{{ recommendation_count }}</strong>
+
+            <small>
+                Opportunities returned by the system
+            </small>
+
+        </div>
+
+        <div class="nx-jobs-summary-card">
+
+            <span>Ranking Method</span>
+
+            <strong class="nx-jobs-summary-text">
+                Hybrid Matching
+            </strong>
+
+            <small>
+                Title similarity and ESCO skill alignment
+            </small>
+
+        </div>
+
+        <div class="nx-jobs-summary-card">
+
+            <span>Analysis Mode</span>
+
+            <strong class="nx-jobs-summary-text">
+
+                {% if result.mode == 'demo' %}
+
+                    Demo Mode
+
+                {% elif result.mode == 'external' %}
+
+                    External Resume Mode
+
+                {% else %}
+
+                    Not available
+
+                {% endif %}
+
+            </strong>
+
+            <small>Recommendation source</small>
+
+        </div>
+
+    </div>
+
+    <div class="nx-jobs-notice">
+
+        <strong>Understanding your results</strong>
+
+        <p>
+            Recommendation scores represent ranking
+            relevance, not hiring probabilities.
+            Current vacancy availability has not
+            been verified.
+        </p>
+
+    </div>
+
+    {% if recommendation_count > 0 %}
+
+    <div class="nx-jobs-layout">
+
+        <section class="nx-jobs-results"
+                 aria-labelledby="nx-jobs-results-title">
+
+            <div class="nx-jobs-section-header">
+
+                <h2 id="nx-jobs-results-title">
+                    Your Recommendations
+                </h2>
+
+                <span>
+                    {{ recommendation_count }}
+                    {{ 'result' if recommendation_count == 1
+                       else 'results' }}
+                </span>
+
+            </div>
+
+            {% if recommendation_count < 5 %}
+
+            <div class="nx-jobs-limited-notice">
+                Fewer than five recommendations were
+                returned under the current retrieval
+                and ranking policies.
+            </div>
+
+            {% endif %}
+
+            <div class="nx-jobs-list">
+
+                {% for row in recommendations %}
+
+                    {{ recommendation_card(
+                        row,
+                        details_url=detail_links.get(row.job_id),
+                        selected=(
+                            selected_job is not none
+                            and row.job_id == selected_job.job_id
+                        )
+                    ) }}
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <aside class="nx-jobs-detail-panel"
+               aria-label="Selected job details">
+
+            {% if caller is defined %}
+
+                {{ caller() }}
+
+            {% elif selected_job is not none %}
+
+                {{ render_job_details(
+                    selected_job,
+                    gap_links.get(selected_job.job_id)
+                ) }}
+
+            {% else %}
+
+            <div class="nx-jobs-empty-details">
+
+                <span class="nx-jobs-eyebrow">
+                    OPPORTUNITY INSIGHTS
+                </span>
+
+                <h2>Job Details</h2>
+
+                <p>
+                    The selected recommendation is not
+                    available in the current results.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </aside>
+
+    </div>
+
+    {% else %}
+
+    <div class="nx-jobs-empty-state">
+
+        <div class="nx-jobs-empty-icon">
+            &#8212;
+        </div>
+
+        <h2>No direct recommendations available</h2>
+
+        <p>
+            {{ result.resume_status|nx_job_empty_reason }}
+        </p>
+
+        <p>
+            This result does not establish that the
+            candidate is unsuitable for employment.
+        </p>
+
+        {% if profile_url %}
+
+        <a href="{{ profile_url }}"
+           class="nx-jobs-nav-button">
+            Back to Profile
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    {% if careers_url %}
+
+    <section class="nx-jobs-career-banner">
+
+        <div>
+
+            <h2>Explore Career Opportunities</h2>
+
+            <p>
+                Discover related occupational pathways
+                provided for career exploration.
+                Candidate eligibility has not been verified.
+            </p>
+
+        </div>
+
+        <a href="{{ careers_url }}"
+           class="nx-jobs-career-button">
+            Explore Careers
+        </a>
+
+    </section>
+
+    {% endif %}
+
+</section>
+
+{% endmacro %}

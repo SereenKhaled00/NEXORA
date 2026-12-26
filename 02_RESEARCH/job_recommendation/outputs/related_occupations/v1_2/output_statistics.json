@@ -1,0 +1,50 @@
+{
+  "release_status": "PENDING_TEAM_APPROVAL",
+  "resume_processing_version": "v1.2",
+  "source_index_sha256": "98a81dc1f7ff856b38690aa5a8c42023498b88889cb8113b7c455067640f8402",
+  "onet_reference_sha256": "163d25ed07bd7d10bb9f0a4fee04c540139cf9ba80e53231fe3fa724e8d927a1",
+  "direct_recommendations_sha256": "4a6c59b352d78f571330be10cda84d2f785f3bd2f4fa4d40ecca4539d3dc3388",
+  "runtime_manifest_sha256": "c50defeaf16676dc0e2ab7ed961df45274866c4e08341246854ba0442b2cd2f2",
+  "policy": {
+    "top_k": 5,
+    "max_per_related_occupation": 2,
+    "max_per_normalized_title": 2,
+    "allowed_tiers": [
+      "Primary-Short",
+      "Primary-Long"
+    ],
+    "require_current_job": true,
+    "required_occupation_source": "latest_job",
+    "exclude_direct_pairs": true,
+    "require_usable_for_matching": true,
+    "eligibility_verified": false
+  },
+  "source_qa": 10,
+  "baseline_comparison_qa": 16,
+  "baseline_structural_qa": 13,
+  "corrected_structural_qa": 13,
+  "historical_pairs": 1775,
+  "corrected_pairs": 2105,
+  "historical_resumes_receiving": 355,
+  "corrected_resumes_receiving": 421,
+  "corrected_policy_eligible_profiles": 433,
+  "distinct_corrected_jobs": 393,
+  "corrected_tier_counts": {
+    "Primary-Short": 2088,
+    "Primary-Long": 17
+  },
+  "corrected_count_distribution": {
+    "0": 12,
+    "5": 421
+  },
+  "impact_class_counts": {
+    "Identical": 2412,
+    "Newly Receiving": 67,
+    "Membership Changed": 1,
+    "No Longer Receiving": 1
+  },
+  "shared_pairs": 1765,
+  "removed_pairs": 10,
+  "added_pairs": 340,
+  "limitation": "Resume-level generator reconstructed from historical evidence; original upstream occupation-level index generation code not recovered. Archived index reused and independently reconciled to accepted mappings and ONET. No candidate suitability inferred."
+}

@@ -1,0 +1,227 @@
+[
+  {
+    "path": "evaluation/aud10_automated/diagnostic_flags.csv.gz",
+    "sha256": "6c332ef683ecc092bba1dd3d2123e452bb6a0f3bda91585819496fd5561ba7d5",
+    "normalized_csv_sha256": "f1eed27f11347ba10fee6dae34130734fb806059ca938b71c2bde922588f7db3"
+  },
+  {
+    "path": "evaluation/aud10_automated/diagnostic_summary.csv",
+    "sha256": "05227b34821100302278427e3d9409663af450e3ec473568b99c1436bd45c5b4",
+    "normalized_csv_sha256": "a744fe18e362f59d81c96660a56f1aabdbbc261d2265872612550a83cfe9bd51"
+  },
+  {
+    "path": "evaluation/aud10_automated/qa.csv",
+    "sha256": "62c5788acf14f851539380c2ac420fdabbd2c5cceba1c6002eb91210cf0fd172",
+    "normalized_csv_sha256": "6e8433997b74da45b77cde7eec95644976ec96e83dd5284d570d7c310eaf4ce5"
+  },
+  {
+    "path": "evaluation/aud10_automated/relationship_textual_evidence.csv.gz",
+    "sha256": "64aa014d04e63a918331a44feac1cb3c0392de3d4d7d92169bc34242d844b5b5",
+    "normalized_csv_sha256": "d6fd11b6881e4056ac37d1889212d64499b126ea12d9c1133301e7aa7cd4420d"
+  },
+  {
+    "path": "evaluation/comparative/v1_2/full_population_rankings.csv",
+    "sha256": "f8b0af81484ce7931f661189b0fb1d22437d51325cd7bb678cb0f117adc94d4f",
+    "normalized_csv_sha256": "0bf662829d3c0ea073c3848bb18b0c50eefd2c86e845c25397b4bf8b234f3f6c"
+  },
+  {
+    "path": "evaluation/comparative/v1_2/metrics_summary.csv",
+    "sha256": "afe4a55a274e65d33f9eef4fa830bde5d87246baf298ca7014428682e8940cc4",
+    "normalized_csv_sha256": "1b1b7eb8265926878cfc17e9b2bf0de6dc35d9d7e2dc616d5c7107ddc3c681dd"
+  },
+  {
+    "path": "evaluation/comparative/v1_2/paired_bootstrap_ci.csv",
+    "sha256": "eb5249ea058c1ac27c4537de8738e914519e77edb9e87967a70c86a152cc0cd2",
+    "normalized_csv_sha256": "daed8dcc97a3ec3b1a4624e7717a47a7d3efead9624a2e1ae9c175ec21aaa018"
+  },
+  {
+    "path": "evaluation/comparative/v1_2/paired_differences.csv",
+    "sha256": "d8ad173a03f3853640fdaf4f71108693ed697b1ce64ddda25967c3c1e6abc46f",
+    "normalized_csv_sha256": "b226e5e40391dc2e660d5ada2258eee15f14d34cadd339221db90dd3d10f83d8"
+  },
+  {
+    "path": "evaluation/comparative/v1_2/per_resume_metrics.csv",
+    "sha256": "4b5889369cfb9cd8cdbf7a29601b9b6a6ed9e0b6a8405c4fb76602b0ddd6b852",
+    "normalized_csv_sha256": "9a22c40114f558173f331b635f1a564968bd3bd01b4ec09b2120a1ca24ec64b1"
+  },
+  {
+    "path": "evaluation/comparative/v1_2/population_summary.csv",
+    "sha256": "9c5887e3cd10a1fe971109b8a13fb4072d062f3c7b4e48b511d9d32ab4ec2413",
+    "normalized_csv_sha256": "84a9bcb966209076439c0baea447b248bfc1b96d036c74be38b618ee58c16b85"
+  },
+  {
+    "path": "evaluation/comparative/v1_2/proxy_labels.csv",
+    "sha256": "3f918d9b08ff87d882c667e3756d4ee1c4a3e038552ffb109ceef68bbd88ba3e",
+    "normalized_csv_sha256": "f16762572b299bca85e9b81a59147b104cc704d7f9f32fef894603a716590e5a"
+  },
+  {
+    "path": "evaluation/comparative/v1_2/qa.csv",
+    "sha256": "84e95e0664750b2364cf21941c690677ab69b97e5a2b19f9fba0ec42f354a941",
+    "normalized_csv_sha256": "1adfeea408847cda00d4b8081e414e9dbd546794f5e5d4afd7d9829f270233bc"
+  },
+  {
+    "path": "evaluation/comparative/v1_2/retrieval_status.csv",
+    "sha256": "fd60f65d5b1502c6162f0e3c38cd8479a2a0c8446b4415048017c1fdbba4101f",
+    "normalized_csv_sha256": "e0460b7ae89f7106175e4f1bb918ef8e75d6403b8215ade37b55c2aa9f5b5288"
+  },
+  {
+    "path": "evaluation/comparative/v1_2/sample_rankings.csv",
+    "sha256": "8fe32d7ae2c1beba73333b644a253ec01a0c8efdf5649950969a5b3b52d1b19d",
+    "normalized_csv_sha256": "ebbd3112d50ed6c39b5eb4000305b9798c8337fe414643eb400ad2b4f3eb2c87"
+  },
+  {
+    "path": "evaluation/operational_impact/direct_pair_before_after.csv",
+    "sha256": "0c84d5f4ccddcd076439c6862bdfa313ec6788af5b6f73e6a09259d71f221989",
+    "normalized_csv_sha256": "06557ed93979ef6339a50a7c02ee74823e5379491be4d5bb59bd2c8a13cb118e"
+  },
+  {
+    "path": "evaluation/operational_impact/downstream_review_list.csv",
+    "sha256": "db31696626f84d6fe1d8a8cac3612eee6888285a4bcda95cb378a18a1e3cd6f3",
+    "normalized_csv_sha256": "4a5aa65fe12f78e266eb1a5299d2fbdb0ce7b3a1a2031054bf54ebf98f9e5872"
+  },
+  {
+    "path": "evaluation/operational_impact/impact_qa.csv",
+    "sha256": "cf2cac1f9a5d43429f61d4a019f9e4593c4df66b7e3dd8d3ae95027176decd37",
+    "normalized_csv_sha256": "7120ed76765d24a44fe4aabdd9500160cae42de2a65831c631c319ea06b5dbed"
+  },
+  {
+    "path": "evaluation/operational_impact/membership_changed_resumes.csv",
+    "sha256": "f5cb81e2e4126fc2e906c9548bd61de52e78654a4658787e956f13027497a256",
+    "normalized_csv_sha256": "073836cbd334adb291e416045d3d3fddd40e95affc5fa0886623e777d8d76328"
+  },
+  {
+    "path": "evaluation/operational_impact/ranking_dependency_changes.csv",
+    "sha256": "4ba98b0790d42fbf4b6711a7e0e2ac089885529b5072d4d00bbb30fe05f05a10",
+    "normalized_csv_sha256": "7033813485b85e2c0e3beb138352c1f36b38d477fb19589882aa38173bed0db4"
+  },
+  {
+    "path": "evaluation/operational_impact/resume_level_impact.csv",
+    "sha256": "4fc4807b199ca7fa8a1a539d275c6d64210b2e11cb1fce085414363a7ed39c48",
+    "normalized_csv_sha256": "f5a790f454d09b28e5e996d8de02400e34861d68b459cdb377a1de81caccd42e"
+  },
+  {
+    "path": "evaluation/operational_impact/resume_status_before_after.csv",
+    "sha256": "a88e68bb682b60bd12234dbe85b4fd7a9337dedd537bb999907e572d9ae4d277",
+    "normalized_csv_sha256": "195f0802891d6b570d318d02f5d1e9dfaf99883fc3737e75115fa73ad05e7333"
+  },
+  {
+    "path": "evaluation/operational_impact/skill_evidence_before_after.csv",
+    "sha256": "a34be5769b29e9ce275143edf9704b047feefc85f4037f6fd8a8c0245a45a3a1",
+    "normalized_csv_sha256": "f5aed65303965b57e97427913f962bbea1ba63219f66375c15ff1670450900b3"
+  },
+  {
+    "path": "evaluation/weight_sensitivity/v1_2/grid_rankings.csv",
+    "sha256": "27580cbfa36cd34b294c91af97d87c73ae7a39533e585f21c8fadf5576738713",
+    "normalized_csv_sha256": "d227f2e0954e3682d8e229bbabee93b0cc4813ff10fad189b806dad2a12d91b8"
+  },
+  {
+    "path": "evaluation/weight_sensitivity/v1_2/per_resume_metrics.csv",
+    "sha256": "0b03ebd5a16e6c22885d5b838cd11c1aabb73674d406a0a35293f33c48ceda2d",
+    "normalized_csv_sha256": "6ec2e6aac82af537073718face69f760e12b34bc4144a295a22b9de0fbada796"
+  },
+  {
+    "path": "evaluation/weight_sensitivity/v1_2/proxy_labels.csv",
+    "sha256": "98de362ec9982a680aa0281ccc0a35df5654527529c01c5beb80fceab79a57bb",
+    "normalized_csv_sha256": "4ac0ea2fc921263a59620240e5eece71429ceab08b70d6b7631a2bb62aba95a7"
+  },
+  {
+    "path": "evaluation/weight_sensitivity/v1_2/qa.csv",
+    "sha256": "f233e7e0bc4547ef8f06d31a7fad1b875165b6ccad31e822f758bb6e33e1d5c8",
+    "normalized_csv_sha256": "4aa017839c88991a7e5544adfb43b51f59ff5e10a4dc119793bec9d9f03eb29f"
+  },
+  {
+    "path": "evaluation/weight_sensitivity/v1_2/report_sensitivity_table.csv",
+    "sha256": "cbcfe89d182d61ef29922dc5fdddaed4ea8a14e6472092a398a78e530790d3c8",
+    "normalized_csv_sha256": "156ee2461fd5684e4cd5f511b185c6a15be74b0731c4ccdf9795468a5d6ccafd"
+  },
+  {
+    "path": "evaluation/weight_sensitivity/v1_2/retrieval_status.csv",
+    "sha256": "7265e8d8ded4e2418d8d07c2a7c0d321150a15ca4c823723f64088a3b6d9fe19",
+    "normalized_csv_sha256": "c256772bf5177a69239b399028983786a8f181ff9df2482d70ef3d3d07830d46"
+  },
+  {
+    "path": "evaluation/weight_sensitivity/v1_2/sensitivity_summary.csv",
+    "sha256": "5a32107154113833c66890c0fe20606caff3989d7902957d4ea94b5c1e5c261d",
+    "normalized_csv_sha256": "b08b324bf330c61c855c04e044c4eba94592617b6e36b192f28b8f5e8ce286f4"
+  },
+  {
+    "path": "outputs/direct_recommendations/v1_2/direct_recommendations.csv",
+    "sha256": "4a6c59b352d78f571330be10cda84d2f785f3bd2f4fa4d40ecca4539d3dc3388",
+    "normalized_csv_sha256": "14e3bdee0861d80b1ab39a953895fba9e04c36dc952eaf32c5b08e7d0afcced7"
+  },
+  {
+    "path": "outputs/direct_recommendations/v1_2/resume_status.csv",
+    "sha256": "ac87f24c386b4369323a99b4207060a4d10d4c9b9316c52e51e9e84ef32a7f11",
+    "normalized_csv_sha256": "7014dccc57f13394c1550e521b21c8357ef489c028e34d5c71df394debbfba6e"
+  },
+  {
+    "path": "outputs/direct_recommendations/v1_2/skill_evidence.csv",
+    "sha256": "b9ce14670f028a91980e6eabeee9dfbb880f4c3b279079bf70f7937f3cbd1b06",
+    "normalized_csv_sha256": "741aeda8a5f9335a240eabcc20e639120fc9873fad3db5925b9cb5329a4c16ba"
+  },
+  {
+    "path": "outputs/related_occupations/v1_2/career_impact_per_resume.csv",
+    "sha256": "4fd29d7984d4746f0d5a9854c60c92108619670f4726d3c4d4a8de32bb940936",
+    "normalized_csv_sha256": "eed255f41fbd750136cfb4e8cd0fb65da4e20d193c9120868d81466ca7c4ccf0"
+  },
+  {
+    "path": "outputs/related_occupations/v1_2/career_opportunities.csv",
+    "sha256": "63f0326399ae937f7f683944fe2a3bf53ec9200a1d19fe05b8c157222fdea38d",
+    "normalized_csv_sha256": "4fd3e16dac3c14b0af6f6c6db16663bf2183b0f1fc849662c4a2834eacf84c00"
+  },
+  {
+    "path": "outputs/related_occupations/v1_2/career_status.csv",
+    "sha256": "1c80915c52166a1a664c751e0f50de0d52b08f7164e732ef6d547863a1070162",
+    "normalized_csv_sha256": "a6b2ac6f719be9d72960e93831e35d30f2e45f2b14b50c0232ff9498ca2eaf1b"
+  },
+  {
+    "path": "outputs/related_occupations/v1_2/structural_qa.csv",
+    "sha256": "1cfc1a89b887910ee9e5f919a322858bc93bf1fcbf0a2f92dc630242f9a1a263",
+    "normalized_csv_sha256": "b7b0aa884da38b1aeeed7d2f71660cf55fb0536c489de5499cb70bd9f6ed037d"
+  },
+  {
+    "path": "validation/career_baseline/baseline_comparison_qa.csv",
+    "sha256": "736dc6fce57a4eafa7bbfd0dba20cb4ee8a709bfc34462e61b20b08dbba1e6b5",
+    "normalized_csv_sha256": "4409f88540cb2f155f8bcb974c3b3cb155cf377a63f73be8203ddf41d07c9349"
+  },
+  {
+    "path": "validation/career_baseline/career_opportunities.csv",
+    "sha256": "c0fc04f83676be2badaadf5a6e1801ba39dc911d5a5a276283d024c77dc15a3d",
+    "normalized_csv_sha256": "bfad91023d12178fa35af5ca21c89f8843898292aabdb34bcd0e5bbdf6c6492e"
+  },
+  {
+    "path": "validation/career_baseline/career_status.csv",
+    "sha256": "235ee30d969d9b6817ce4fe39d88fa4c7c51e9020f309a72fa7d26f378ebbefb",
+    "normalized_csv_sha256": "6b7778ccdab5f750e614793cd72e89ad802b8ca51fcd36d16a1fcc95cccd5dd2"
+  },
+  {
+    "path": "validation/career_baseline/structural_qa.csv",
+    "sha256": "1cfc1a89b887910ee9e5f919a322858bc93bf1fcbf0a2f92dc630242f9a1a263",
+    "normalized_csv_sha256": "b7b0aa884da38b1aeeed7d2f71660cf55fb0536c489de5499cb70bd9f6ed037d"
+  },
+  {
+    "path": "validation/engine_baseline/baseline_comparison_qa.csv",
+    "sha256": "277d09bed20eaadcddcabf82098ed0a2f15f52150ed65775f98d83e98f836f37",
+    "normalized_csv_sha256": "2eaf503a9d6fe817c854ad4e2dd15af9ef7e264cb430d1c38b529cc59090d5e5"
+  },
+  {
+    "path": "validation/engine_baseline/baseline_structural_qa.csv",
+    "sha256": "daa322997769a2b014504b49f7e819b738b4f6c088f7bf374b79fa898b4ec3c1",
+    "normalized_csv_sha256": "e19e6a3e2e195820c967525cc292b6e542b9281f5c2d6ede9c92697d243727b8"
+  },
+  {
+    "path": "validation/engine_baseline/direct_recommendations.csv",
+    "sha256": "ed468cac4e8fb749aa5ba0d7adab5ff087b0b6ab08d6526defe2d5274ebbf538",
+    "normalized_csv_sha256": "41d9e9bbc79c7c471c951c2d972164d2618f44a519d76f62e4a029f224400c1c"
+  },
+  {
+    "path": "validation/engine_baseline/resume_status.csv",
+    "sha256": "173c48aebb79b44a6a40984b6358950171ff2581e16cd61e20224774ebae040c",
+    "normalized_csv_sha256": "9339493bcf560098228e143cdf8ac914bd6d0f1e15a2f9d7b16c494b64ce9db6"
+  },
+  {
+    "path": "validation/engine_baseline/skill_evidence.csv",
+    "sha256": "5240adc3681bf766ecda806db21f2e63a896f9b69a65c03eef9091a34e2c14f9",
+    "normalized_csv_sha256": "a06178116522920760ad168c5a844840c36f0b60c917300d91a71599613c1828"
+  }
+]

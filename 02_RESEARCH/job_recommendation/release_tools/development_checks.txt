@@ -1,0 +1,11 @@
+Script compilation: PASS
+Notebook compilation: PASS
+CSV newline and gzip comparison: PASS
+Changed value detected: PASS
+Valid manifest file: PASS
+Corrupt digest rejected: PASS
+Path escape rejected: PASS
+Unsafe staging destination rejected: PASS
+Original project overwrite rejected: PASS
+Missing historical inputs recorded, not treated as verified: PASS
+Full local staging and downstream rerun: NOT RUN

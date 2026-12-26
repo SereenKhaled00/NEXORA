@@ -1,0 +1,20 @@
+{
+  "source_archive_sha256": "18f837042540aaeee6a437711f87253c3a67b21c1ad69a9a8c13e11c010d84d7",
+  "reference_sha256": {
+    "clean_skills.csv": "0d6375e04dda7c53f5596c1f8da434baebda66aa11e7ef6120b7af710b241d91",
+    "skill_alias_lookup.csv": "1ba627973f69d42f42400b6dc4cb1794e9f4894bbc89b602a570f049f5bf3c0a",
+    "job_esco_skill_excluded_relationships_audit.csv": "d3e983eae4447fd6da624342db5d7f7dbc625da70a5f04b67dced1008331c165"
+  },
+  "qa_passed": 12,
+  "qa_total": 12,
+  "population": 878724,
+  "distinct_concepts": 3353,
+  "flagged_relationships": 53,
+  "manual_semantic_review": "NOT_CONDUCTED",
+  "semantic_precision": null,
+  "original_extraction_code": "NOT_RECOVERED",
+  "audit_status": "PARTIAL_PENDING_SUPERVISOR_ACCEPTANCE",
+  "ranking_inputs_changed": false,
+  "text_rule": "NFKC + casefold + nonword-to-space + collapsed whitespace; whole normalized token sequence in title, description or required_skills; any recorded alias qualifies",
+  "limitation": "Textual/reference consistency only; not independent semantic relevance, original extraction reproduction, precision or recall."
+}

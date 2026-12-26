@@ -1,0 +1,19 @@
+check,status
+18 configured settings,PASS
+same 40 eligible resumes,PASS
+unique setting resume job pairs,PASS
+max five and consecutive ranks,PASS
+title threshold,PASS
+title diversity cap,PASS
+candidate cap,PASS
+score range,PASS
+score formula,PASS
+1440 paired per-resume metric rows,PASS
+36 summary rows,PASS
+proxy label coverage,PASS
+proxy grade range,PASS
+metric ranges,PASS
+original configuration matches Module 01 keys,PASS
+original configuration matches Module 01 scores,PASS
+title-only invariant across smoothing constants,PASS
+shared Module 04 proxy grades agree,PASS

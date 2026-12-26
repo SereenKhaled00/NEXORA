@@ -1,0 +1,11 @@
+historical_filename,status,evidence
+clean_skills.csv,REFERENCE_CANDIDATE,Salma RQ3 archive; 13939 reference concepts
+skill_alias_lookup.csv,REFERENCE_CANDIDATE,Salma RQ3 archive; original exact identity not verified
+nexora_related_occupation_job_opportunities_edit.csv,WRONG_HISTORICAL_VARIANT,78867-row conservative archive; historical expected 83698
+final_job_dataset_edit.csv,NOT_FOUND,No exact named input in inspected archives
+linkedin_esco_job_skill_relations_edit.csv,NOT_FOUND,Confirmed output exists; 909180-row intermediate not recovered
+linkedin_onet_integration_final.csv,NOT_FOUND,"Mapping register exists, not same named historical integration"
+clean_occupation_data.csv,NOT_FOUND,No exact named historical input
+clean_related_occupations_data.csv,NOT_FOUND,Related master exists; exact original identity unverified
+job_profiles_with_esco_onet_conservative.csv,NOT_FOUND,Other job profile snapshots are not substituted
+career_support_integration_qa.json,NOT_FOUND,Original notebook contains saved outputs

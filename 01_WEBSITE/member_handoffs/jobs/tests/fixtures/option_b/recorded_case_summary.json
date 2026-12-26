@@ -1,0 +1,124 @@
+[
+  {
+    "case": "data_analyst",
+    "direct_count": 5,
+    "career_count": 0,
+    "query_source": "professional_title",
+    "query_used": "Data Analyst",
+    "status": "five_recommendations",
+    "career_state": "not_eligible_under_career_policy",
+    "evidence_statuses": [
+      "available"
+    ]
+  },
+  {
+    "case": "eligibility_false",
+    "direct_count": 0,
+    "career_count": 0,
+    "query_source": null,
+    "query_used": null,
+    "status": null,
+    "career_state": "not_eligible_under_career_policy",
+    "evidence_statuses": []
+  },
+  {
+    "case": "no_skills",
+    "direct_count": 5,
+    "career_count": 0,
+    "query_source": "professional_title",
+    "query_used": "Data Analyst",
+    "status": "five_recommendations",
+    "career_state": "not_eligible_under_career_policy",
+    "evidence_statuses": [
+      "unknown"
+    ]
+  },
+  {
+    "case": "changed_title",
+    "direct_count": 5,
+    "career_count": 0,
+    "query_source": "professional_title",
+    "query_used": "Accountant",
+    "status": "five_recommendations",
+    "career_state": "not_eligible_under_career_policy",
+    "evidence_statuses": [
+      "available"
+    ]
+  },
+  {
+    "case": "empty_title",
+    "direct_count": 0,
+    "career_count": 0,
+    "query_source": "insufficient_title_evidence",
+    "query_used": null,
+    "status": "insufficient_evidence",
+    "career_state": "not_eligible_under_career_policy",
+    "evidence_statuses": []
+  },
+  {
+    "case": "out_of_vocab",
+    "direct_count": 0,
+    "career_count": 0,
+    "query_source": "insufficient_title_evidence",
+    "query_used": null,
+    "status": "insufficient_evidence",
+    "career_state": "not_eligible_under_career_policy",
+    "evidence_statuses": []
+  },
+  {
+    "case": "arabic_title",
+    "direct_count": 0,
+    "career_count": 0,
+    "query_source": "insufficient_title_evidence",
+    "query_used": null,
+    "status": "insufficient_evidence",
+    "career_state": "not_eligible_under_career_policy",
+    "evidence_statuses": []
+  },
+  {
+    "case": "alias",
+    "direct_count": 5,
+    "career_count": 0,
+    "query_source": "controlled_alias",
+    "query_used": "real estate agent",
+    "status": "five_recommendations",
+    "career_state": "not_eligible_under_career_policy",
+    "evidence_statuses": [
+      "available"
+    ]
+  },
+  {
+    "case": "false_flag_and_code",
+    "direct_count": 5,
+    "career_count": 0,
+    "query_source": "professional_title",
+    "query_used": "Data Analyst",
+    "status": "five_recommendations",
+    "career_state": "not_eligible_under_career_policy",
+    "evidence_statuses": [
+      "available"
+    ]
+  },
+  {
+    "case": "below_threshold",
+    "direct_count": 0,
+    "career_count": 0,
+    "query_source": "insufficient_title_evidence",
+    "query_used": null,
+    "status": "insufficient_evidence",
+    "career_state": "not_eligible_under_career_policy",
+    "evidence_statuses": []
+  },
+  {
+    "case": "without_title_source",
+    "direct_count": 5,
+    "career_count": 0,
+    "query_source": "professional_title",
+    "query_used": "Data Analyst",
+    "status": "five_recommendations",
+    "career_state": "not_eligible_under_career_policy",
+    "evidence_statuses": [
+      "available"
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+check,status
+schema,PASS
+row count,PASS
+unique keys,PASS
+resume/rank alignment,PASS
+exact field: resume_id,PASS
+exact field: rank,PASS
+exact field: job_id,PASS
+exact field: job_title,PASS
+exact field: primary_onet_soc,PASS
+exact field: related_onet_soc_code,PASS
+exact field: relatedness_tier,PASS
+exact field: relatedness_index,PASS
+exact field: job_opportunity_rank,PASS
+exact field: recommendation_type,PASS
+exact field: source_occupation_evidence,PASS
+exact field: eligibility_verified,PASS

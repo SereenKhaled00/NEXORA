@@ -1,0 +1,19 @@
+{
+  "status": "DOWNSTREAM_REPRODUCTION_PASS",
+  "completed": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "AUD10",
+    "06"
+  ],
+  "csv_matches": 45,
+  "csv_total": 45,
+  "byte_identical": 45,
+  "stage00": "ARCHIVED_INPUTS_AND_QA_ONLY",
+  "original_upstream": "NOT_RERUN",
+  "release_status": "PENDING_TEAM_APPROVAL",
+  "aud10": "PARTIAL_PENDING_SUPERVISOR_ACCEPTANCE"
+}

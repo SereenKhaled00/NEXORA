@@ -1,0 +1,45 @@
+check,status,detail
+Manifest: validation/runtime_input_manifest.csv,PASS,14 entries; 
+Manifest: outputs/direct_recommendations/v1_2/run_manifest.csv,PASS,23 entries; 
+Manifest: outputs/related_occupations/v1_2/run_manifest.csv,PASS,13 entries; 
+Manifest: evaluation/operational_impact/impact_manifest.csv,PASS,13 entries; 
+Manifest: evaluation/comparative/v1_2/run_manifest.csv,PASS,11 entries; 
+Manifest: evaluation/weight_sensitivity/v1_2/run_manifest.csv,PASS,8 entries; 
+Manifest: evaluation/aud10_automated/run_manifest.csv,PASS,5 entries; 
+Saved QA: validation/job_id_integrity_qa.csv,PASS,7/7; expected 7
+Saved QA: validation/job_title_qa.csv,PASS,7/7; expected 7
+Saved QA: validation/job_universe_and_onet_qa.csv,PASS,26/26; expected 26
+Saved QA: validation/esco_resume_integration_qa.csv,PASS,26/26; expected 26
+Saved QA: validation/runtime_handoff_qa.csv,PASS,12/12; expected 12
+Saved QA: validation/engine_baseline/baseline_comparison_qa.csv,PASS,37/37; expected 37
+Saved QA: validation/engine_baseline/baseline_structural_qa.csv,PASS,13/13; expected 13
+Saved QA: validation/corrected_engine_structural_qa.csv,PASS,13/13; expected 13
+Saved QA: validation/career_source_qa.csv,PASS,10/10; expected 10
+Saved QA: validation/career_baseline/baseline_comparison_qa.csv,PASS,16/16; expected 16
+Saved QA: validation/career_baseline/structural_qa.csv,PASS,13/13; expected 13
+Saved QA: outputs/related_occupations/v1_2/structural_qa.csv,PASS,13/13; expected 13
+Saved QA: evaluation/operational_impact/impact_qa.csv,PASS,17/17; expected 17
+Saved QA: evaluation/comparative/v1_2/qa.csv,PASS,18/18; expected 18
+Saved QA: evaluation/weight_sensitivity/v1_2/qa.csv,PASS,18/18; expected 18
+Saved QA: evaluation/aud10_automated/qa.csv,PASS,12/12; expected 12
+Same runtime snapshot,PASS,
+Same corrected recommendation snapshot,PASS,
+Same evaluation sample,PASS,
+Same resume processing version,PASS,
+Same approval status,PASS,
+Original ranking configuration retained,PASS,
+Direct/evidence row and rank agreement,PASS,
+Eligible status coverage,PASS,
+Direct counts reconcile,PASS,
+Direct coverage reconciles,PASS,
+Career counts reconcile,PASS,
+Career tiers reconcile,PASS,
+No direct-career overlap,PASS,
+Career eligibility remains unverified,PASS,
+All job and resume IDs known,PASS,
+Direct pair change accounting,PASS,
+Career pair change accounting,PASS,
+Comparative outputs complete,PASS,
+Sensitivity grid complete,PASS,
+Original sensitivity precision and coverage agree with Module 04,PASS,
+AUD-10 accounting,PASS,

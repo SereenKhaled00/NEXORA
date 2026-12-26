@@ -1,0 +1,15 @@
+{
+  "population": 878724,
+  "sampling_unit": "unique job_id / conceptUri pair",
+  "sample_size": 100,
+  "distinct_jobs": 100,
+  "sampling": "uniform without replacement from archive CSV row order",
+  "seed": 20261211,
+  "source_archive_sha256": "18f837042540aaeee6a437711f87253c3a67b21c1ad69a9a8c13e11c010d84d7",
+  "source_relationship_member": "05_Operational_V2_Release_Candidate/02_Inputs/linkedin_esco_job_skill_relations_CONFIRMED.csv",
+  "source_job_member": "05_Operational_V2_Release_Candidate/02_Inputs/job_profiles_with_esco_onet.csv",
+  "sample_evidence_sha256": "b1f76121cd582dbd405ba5b51c3bb17b225eda5ce734c8059ddd50063eab12e3",
+  "blank_review_template_sha256": "d31f633cd74fc6736a4df7e03f5dfd43cf39ddd7378f480df08691c5c67bd8ec",
+  "status": "PENDING_MANUAL_REVIEW",
+  "scope": "original 878724 relations before skill-gap-specific exclusion of 84 generic links"
+}

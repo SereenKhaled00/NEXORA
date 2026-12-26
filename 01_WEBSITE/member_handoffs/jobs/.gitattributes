@@ -1,0 +1,8 @@
+# Preserve verified delivery bytes and SHA-256 fingerprints.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Verified source copies retain original terminal blank lines.
+app/jobs/career_service.py whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+static/jobs/careers.css whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+static/jobs/details.css whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+static/jobs/jobs.css whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+static/jobs/recommendations.css whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

@@ -1,0 +1,218 @@
+
+/* NEXORA — Compact job recommendation cards */
+
+.nx-job-card {
+    --nx-navy: #101F35;
+    --nx-gold: #D4B16B;
+    --nx-emerald: #21866B;
+    --nx-border: #D5DDE7;
+    --nx-muted: #64748B;
+
+    background: #FFFFFF;
+    border: 1px solid var(--nx-border);
+    border-radius: 12px;
+    padding: 16px;
+    color: var(--nx-navy);
+    font-family: Inter, Arial, sans-serif;
+    box-shadow: 0 2px 8px rgba(16, 31, 53, 0.04);
+    transition: border-color 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.nx-job-card,
+.nx-job-card * {
+    box-sizing: border-box;
+}
+
+.nx-job-card:hover {
+    border-color: var(--nx-gold);
+}
+
+.nx-job-card.nx-job-card-selected {
+    background: #EDF8F2;
+    border-color: var(--nx-emerald);
+}
+
+.nx-job-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.nx-job-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 32px;
+    height: 32px;
+    padding: 5px 8px;
+    background: #F5E5BC;
+    color: var(--nx-navy);
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.nx-job-card-identity {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.nx-job-title {
+    margin: 0 0 5px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--nx-navy);
+}
+
+.nx-job-company {
+    margin: 0 0 4px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.nx-job-location {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    color: var(--nx-muted);
+    font-size: 12px;
+}
+
+.nx-job-location svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.nx-job-score {
+    flex-shrink: 0;
+    max-width: 125px;
+    padding: 8px 10px;
+    text-align: center;
+    background: #CDEDE1;
+    color: #125B48;
+    border-radius: 8px;
+}
+
+.nx-job-score-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.nx-job-score-value {
+    display: block;
+    margin-top: 3px;
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.nx-job-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #E2E8F0;
+}
+
+.nx-job-id {
+    font-size: 11px;
+    color: var(--nx-muted);
+    overflow-wrap: anywhere;
+}
+
+.nx-job-card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nx-job-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nx-job-button-primary {
+    color: var(--nx-navy);
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+.nx-job-button-primary:hover {
+    color: #125B48;
+    background: #DCEFE7;
+}
+
+.nx-job-button-primary[aria-current="true"] {
+    color: #125B48;
+    background: #DCEFE7;
+}
+
+.nx-job-button-secondary {
+    color: var(--nx-navy);
+    background: #FFFFFF;
+    border: 1px solid var(--nx-gold);
+}
+
+.nx-job-button-secondary:hover {
+    background: #FBF7EF;
+}
+
+.nx-job-button:focus-visible {
+    outline: 3px solid var(--nx-gold);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+
+    .nx-job-card {
+        padding: 14px;
+    }
+
+    .nx-job-card-header {
+        flex-wrap: wrap;
+    }
+
+    .nx-job-card-identity {
+        flex-basis: calc(100% - 44px);
+    }
+
+    .nx-job-score {
+        margin-left: 44px;
+        max-width: none;
+        text-align: left;
+    }
+
+    .nx-job-card-footer {
+        align-items: flex-start;
+    }
+
+}
+
+
+/* STEP 5.6.3 - Visual Refinements */
+
+
+.nx-job-card {
+    padding: 12px;
+    min-height: 0;
+    gap: 10px;
+}
+

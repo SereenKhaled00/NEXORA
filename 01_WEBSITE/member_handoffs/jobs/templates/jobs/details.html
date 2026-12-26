@@ -1,0 +1,496 @@
+
+{% macro detail_value(label, value) %}
+<div class="nx-detail-field">
+    <span>{{ label }}</span>
+    <strong>
+        {{ value if value is not none and value != ''
+           else 'Not available' }}
+    </strong>
+</div>
+{% endmacro %}
+
+
+{% macro numeric_value(value) -%}
+    {%- if value is not none -%}
+        {{ "%.4f"|format(value) }}
+    {%- else -%}
+        Not available
+    {%- endif -%}
+{%- endmacro %}
+
+
+{% macro score_metric(label, value) %}
+
+<div class="nx-detail-score-metric">
+
+    <div class="nx-detail-metric-heading">
+
+        <span>{{ label }}</span>
+
+        <strong>
+            {{ numeric_value(value) }}
+        </strong>
+
+    </div>
+
+    {% if value is not none %}
+
+    <meter class="nx-detail-meter"
+           min="0"
+           max="1"
+           value="{{ value }}"
+           aria-label="{{ label }}">
+        {{ numeric_value(value) }}
+    </meter>
+
+    {% endif %}
+
+</div>
+
+{% endmacro %}
+
+
+{% macro render_job_details(row, skill_gaps_url=none) %}
+
+{% set job = row.job_details %}
+{% set score = row.score_breakdown %}
+{% set explanation = row.recommendation_explanation %}
+
+<article class="nx-detail"
+         aria-labelledby="nx-detail-title">
+
+    <header class="nx-detail-header">
+
+        <span class="nx-detail-eyebrow">
+            OPPORTUNITY INSIGHTS
+        </span>
+
+        <h2>Job Details</h2>
+
+        <h3 id="nx-detail-title">
+            {{ job.job_title or 'Not available' }}
+        </h3>
+
+        <div class="nx-detail-meta">
+
+            <div class="nx-detail-meta-item">
+
+                <svg width="16" height="16"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="3" y="7" width="18"
+                          height="14" rx="2"/>
+
+                    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+
+                    <path d="M3 13h18"/>
+
+                </svg>
+
+                <span>
+                    {{ job.company_name or 'Not available' }}
+                </span>
+
+            </div>
+
+            <div class="nx-detail-meta-item">
+
+                <svg width="16" height="16"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+
+                    <circle cx="12" cy="10" r="3"/>
+
+                </svg>
+
+                <span>
+                    {{ job.location or 'Not available' }}
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="nx-detail-identifiers">
+
+            <span class="nx-detail-rank">
+                Rank #{{ row.rank }}
+            </span>
+
+            <span>
+                Job ID: {{ row.job_id }}
+            </span>
+
+        </div>
+
+    </header>
+
+    <section class="nx-detail-score">
+
+        <div class="nx-detail-score-top">
+
+            <span class="nx-detail-score-label">
+                Final Recommendation Score
+            </span>
+
+            <strong class="nx-detail-score-number">
+                {{ numeric_value(score.final_score) }}
+            </strong>
+
+        </div>
+
+        <p>{{ explanation.score_disclaimer }}</p>
+
+    </section>
+
+    <section class="nx-detail-section">
+
+        <h3>Score Breakdown</h3>
+
+        <p class="nx-detail-muted">
+            The score combines weighted title similarity
+            and smoothed ESCO skill alignment.
+        </p>
+
+        <div class="nx-detail-score-metrics">
+
+            {{ score_metric(
+                'Title Similarity (T)',
+                score.title_similarity
+            ) }}
+
+            {{ score_metric(
+                'Smoothed ESCO Alignment (E)',
+                score.esco_alignment
+            ) }}
+
+            {{ score_metric(
+                'Title Contribution',
+                score.title_contribution
+            ) }}
+
+            {{ score_metric(
+                'Skill Contribution',
+                score.skill_contribution
+            ) }}
+
+        </div>
+
+        <p class="nx-detail-muted">
+            All bars use the same 0–1 scale.
+            Values come directly from the backend.
+        </p>
+
+        <details class="nx-detail-expand"
+                 open>
+
+            <summary>
+                Ranking Formula and Configuration
+            </summary>
+
+            <div class="nx-detail-formula">
+
+                <span>Configured Ranking Formula</span>
+
+                <strong>
+                    S =
+                    {{ "%g"|format(score.title_weight) }}
+                    &times; T +
+                    {{ "%g"|format(score.esco_weight) }}
+                    &times; E
+                </strong>
+
+                <small>
+                    T = Title similarity.
+                    E = Smoothed ESCO skill alignment.
+                </small>
+
+            </div>
+
+            <div class="nx-detail-formula">
+
+                <span>ESCO Skill Alignment Formula</span>
+
+                <strong>
+                    E = m / (j +
+                    {{ "%g"|format(
+                        score.skill_smoothing_constant
+                    ) }})
+                </strong>
+
+                <small>
+                    m = Matched skill count.
+                    j = Job skill count.
+                    This formula applies when comparable
+                    skill evidence is available.
+                </small>
+
+                {% if explanation.skill_coverage is none %}
+
+                <p class="nx-detail-muted">
+                    Comparable skill evidence is
+                    unavailable. Skill coverage is
+                    not reported. The ranking
+                    contribution remains the
+                    original backend value.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+            <div class="nx-detail-formula">
+
+                <span>Verified Final Score</span>
+
+                <strong>
+                    {{ numeric_value(
+                        score.title_contribution
+                    ) }}
+                    +
+                    {{ numeric_value(
+                        score.skill_contribution
+                    ) }}
+                    &asymp;
+                    {{ numeric_value(
+                        score.final_score
+                    ) }}
+                </strong>
+
+                <small>
+                    Values are rounded to four decimal
+                    places for display only.
+                </small>
+
+            </div>
+
+        </details>
+
+    </section>
+
+    <section class="nx-detail-section">
+
+        <h3>Why This Job Was Recommended</h3>
+
+        <p>{{ explanation.summary }}</p>
+
+        {% if explanation.query_used %}
+
+        <div class="nx-detail-query">
+
+            <span>Retrieval query</span>
+
+            <strong>
+                {{ explanation.query_used }}
+            </strong>
+
+        </div>
+
+        {% endif %}
+
+        <p>
+            {{ explanation.skill_evidence_explanation }}
+        </p>
+
+        <div class="nx-detail-metrics">
+
+            {{ detail_value(
+                'Skill Coverage',
+                numeric_value(explanation.skill_coverage)
+            ) }}
+
+            {{ detail_value(
+                'Matched Skill Count',
+                explanation.matched_skill_count
+                if explanation.skill_coverage is not none
+                else none
+            ) }}
+
+            {{ detail_value(
+                'Job Skill Count',
+                explanation.job_skill_count
+                if explanation.skill_coverage is not none
+                else none
+            ) }}
+
+        </div>
+
+        <p class="nx-detail-muted">
+            Skill coverage is separate from the
+            final recommendation score.
+        </p>
+
+    </section>
+
+    <section class="nx-detail-section">
+
+        <h3>Job Description</h3>
+
+        {% if job.job_description %}
+
+        <details class="nx-detail-expand">
+
+            <summary>
+                Read full job description
+            </summary>
+
+            <div class="nx-detail-source-text">{{ job.job_description }}</div>
+
+        </details>
+
+        {% else %}
+
+        <p class="nx-detail-muted">
+            Not available
+        </p>
+
+        {% endif %}
+
+    </section>
+
+    <section class="nx-detail-section">
+
+        <h3>Original Dataset Metadata (required_skills)</h3>
+
+        {% set source_skills =
+            job.required_skills|nx_job_source_values %}
+
+        {% if source_skills %}
+
+        <div class="nx-detail-source-text">
+            {{ source_skills|join(', ') }}
+        </div>
+
+        {% else %}
+
+        <p class="nx-detail-muted">
+            Not available
+        </p>
+
+        {% endif %}
+
+        <p class="nx-detail-muted">
+            These values come from the original dataset
+            field named required_skills. They may include
+            broad job categories and should not be
+            interpreted as verified skill requirements
+            or accepted ESCO skill evidence.
+        </p>
+
+    </section>
+
+    <section class="nx-detail-section">
+
+        <h3>Industry</h3>
+
+        {% set source_industries =
+            job.industries|nx_job_source_values %}
+
+        {% if source_industries %}
+
+        <p>{{ source_industries|join(', ') }}</p>
+
+        {% else %}
+
+        <p class="nx-detail-muted">
+            Not available
+        </p>
+
+        {% endif %}
+
+    </section>
+
+    <section class="nx-detail-section">
+
+        <h3>Accepted Occupational Mapping</h3>
+
+        {% set occupation =
+            job.accepted_occupational_mapping %}
+
+        {% if occupation %}
+
+        <div class="nx-detail-occupation">
+
+            {{ detail_value(
+                'ONET Code',
+                occupation.onet_code
+            ) }}
+
+            {{ detail_value(
+                'Occupational Title',
+                occupation.occupation_title
+            ) }}
+
+        </div>
+
+        {% else %}
+
+        <p class="nx-detail-muted">
+
+            No accepted occupational mapping is available.
+            An accepted mapping is not required for
+            direct job recommendations.
+
+        </p>
+
+        {% endif %}
+
+        <p class="nx-detail-muted">
+            {{ explanation.occupational_mapping_notice }}
+        </p>
+
+    </section>
+
+    <footer class="nx-detail-footer">
+
+        <div class="nx-detail-notice">
+
+            <strong>Posting Availability</strong>
+
+            <p>{{ job.posting_notice }}</p>
+
+        </div>
+
+        {% if skill_gaps_url %}
+
+        <a href="{{ skill_gaps_url }}"
+           class="nx-detail-action">
+
+            View Skill Gaps
+
+            <svg width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+
+            </svg>
+
+        </a>
+
+        {% endif %}
+
+    </footer>
+
+</article>
+
+{% endmacro %}

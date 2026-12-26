@@ -1,0 +1,29 @@
+column,field_group,total_records,null_count,blank_count,missing_count,missing_percentage,available_count,completeness_percentage,placeholder_count
+job_id,Identity,123842,0,0,0,0.0,123842,100.0,0
+title_normalized,Title Retrieval,123842,0,0,0,0.0,123842,100.0,0
+esco_skill_uris,ESCO Skill Evidence,123842,0,0,0,0.0,123842,100.0,0
+job_zone,ONET Occupational Mapping,123842,0,123842,123842,100.0,0,0.0,0
+formatted_experience_level,Experience Information,123842,0,123842,123842,100.0,0,0.0,0
+esco_mapping_status,ESCO Skill Evidence,123842,0,0,0,0.0,123842,100.0,0
+onet_mapping_status,ONET Occupational Mapping,123842,0,0,0,0.0,123842,100.0,0
+experience_status,Experience Information,123842,0,0,0,0.0,123842,100.0,0
+title,Title Retrieval,123842,0,0,0,0.0,123842,100.0,0
+description,Job Metadata,123842,0,0,0,0.0,123842,100.0,0
+company_id,Job Metadata,123842,0,1716,1716,1.3856,122126,98.6144,0
+company_name,Job Metadata,123842,0,1718,1718,1.3873,122124,98.6127,0
+location,Job Metadata,123842,0,0,0,0.0,123842,100.0,0
+required_skills,Job Metadata,123842,0,0,0,0.0,123842,100.0,0
+industries,Job Metadata,123842,0,0,0,0.0,123842,100.0,0
+has_description,Job Metadata,123842,0,0,0,0.0,123842,100.0,0
+esco_skill_count,ESCO Skill Evidence,123842,0,0,0,0.0,123842,100.0,0
+accepted_onet_code,ONET Occupational Mapping,123842,0,111554,111554,90.0777,12288,9.9223,0
+accepted_occupation_title,ONET Occupational Mapping,123842,0,111554,111554,90.0777,12288,9.9223,0
+accepted_match_status,ONET Occupational Mapping,123842,0,111554,111554,90.0777,12288,9.9223,0
+accepted_match_score,ONET Occupational Mapping,123842,0,123842,123842,100.0,0,0.0,0
+accepted_match_margin,ONET Occupational Mapping,123842,0,123842,123842,100.0,0,0.0,0
+onet_soc_code,ONET Occupational Mapping,123842,0,111554,111554,90.0777,12288,9.9223,0
+gp2_mapping_status,ONET Occupational Mapping,123842,0,0,0,0.0,123842,100.0,0
+gp2_final_onet_soc_code,ONET Occupational Mapping,123842,0,111554,111554,90.0777,12288,9.9223,0
+gp2_final_occupation_title,ONET Occupational Mapping,123842,0,111554,111554,90.0777,12288,9.9223,0
+gp2_acceptance_basis,ONET Occupational Mapping,123842,0,111554,111554,90.0777,12288,9.9223,0
+gp2_mapping_release,ONET Occupational Mapping,123842,0,0,0,0.0,123842,100.0,0

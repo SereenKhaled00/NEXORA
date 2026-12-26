@@ -1,0 +1,3 @@
+source,filename,format,exists,size_bytes,sha256,integrity,rows,columns,archive_members
+occupational_mapping,NEXORA_GP2_Final_Confirmed_Mapping_20261119.csv,.csv,True,22856707,e16c964b4eb39dcf7626ef8319713148b182f7a91a03fff25fd874263c5115c7,PASS,123842.0,14.0,
+operational_reference,NEXORA_Operational_V2_OPTION_B_FINAL_CORRECTED_HANDOFF.zip,.zip,True,264047604,18f837042540aaeee6a437711f87253c3a67b21c1ad69a9a8c13e11c010d84d7,PASS,,,29.0

@@ -1,0 +1,128 @@
+
+{% macro recommendation_card(
+    row,
+    details_url=none,
+    skill_gaps_url=none,
+    selected=false
+) %}
+
+{% set job = row.job_details %}
+
+<article class="nx-job-card{% if selected %} nx-job-card-selected{% endif %}">
+
+    <div class="nx-job-card-header">
+
+        <span class="nx-job-rank">
+            #{{ row.rank }}
+        </span>
+
+        <div class="nx-job-card-identity">
+
+            <h3 class="nx-job-title">
+                {{ job.title or 'Not available' }}
+            </h3>
+
+            <p class="nx-job-company">
+                {{ job.company_name or 'Not available' }}
+            </p>
+
+            <div class="nx-job-location">
+
+                <svg width="14" height="14"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="3"/>
+
+                </svg>
+
+                <span>
+                    {{ job.location or 'Not available' }}
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="nx-job-score">
+
+            <span class="nx-job-score-label">
+                Recommendation Score
+            </span>
+
+            <strong class="nx-job-score-value">
+
+                {% if row.recommendation_score is not none %}
+
+                    {{ "%.4f"|format(row.recommendation_score) }}
+
+                {% else %}
+
+                    Not available
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="nx-job-card-footer">
+
+        <span class="nx-job-id">
+            Job ID: {{ row.job_id }}
+        </span>
+
+        <div class="nx-job-card-actions">
+
+            {% if skill_gaps_url %}
+
+            <a href="{{ skill_gaps_url }}"
+               class="nx-job-button nx-job-button-secondary">
+
+                View Skill Gaps
+
+            </a>
+
+            {% endif %}
+
+            {% if details_url %}
+
+            <a href="{{ details_url }}"
+               class="nx-job-button nx-job-button-primary"
+               {% if selected %}aria-current="true"{% endif %}
+               aria-label="View details for {{ job.title or row.job_id }}">
+
+                View Details
+
+                <svg width="16" height="16"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="m9 18 6-6-6-6"/>
+
+                </svg>
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</article>
+
+{% endmacro %}

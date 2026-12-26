@@ -1,0 +1,8 @@
+check_id,description,actual,expected,status
+JOB_ID_01,Expected job records,123842,123842,PASS
+JOB_ID_02,Unique job identifiers,123842,123842,PASS
+JOB_ID_03,Missing job identifiers,0,0,PASS
+JOB_ID_04,Empty job identifiers,0,0,PASS
+JOB_ID_05,Duplicate job identifiers,0,0,PASS
+JOB_ID_06,Invalid identifier format,0,0,PASS
+JOB_ID_07,Identifiers with whitespace,0,0,PASS

@@ -1,0 +1,61 @@
+{
+    "project": "NEXORA",
+    "component": "Job Recommendation and Occupational Intelligence",
+    "release_status": "PENDING_TEAM_APPROVAL",
+    "resume_processing_version": "v1.2",
+    "reference_date": "2017-12",
+    "data_policy": {
+        "canonical_job_universe": true,
+        "require_onet_for_direct_recommendation": false,
+        "resume_esco_policy": "Option B",
+        "exclude_unverified_historical_links": true,
+        "historical_unverified_links": 411,
+        "career_eligibility_verified": false
+    },
+    "ranking": {
+        "model": "Recommendation V2",
+        "title_weight": 0.7,
+        "esco_weight": 0.3,
+        "min_title_similarity": 0.15,
+        "max_candidates": 800,
+        "max_same_normalized_title": 2,
+        "top_k": 5,
+        "skill_smoothing_constant": 3,
+        "title_aliases": {
+            "superintendant": "superintendent",
+            "realtor": "real estate agent"
+        },
+        "tfidf": {
+            "ngram_range": [
+                1,
+                2
+            ],
+            "min_df": 2,
+            "max_features": 60000,
+            "sublinear_tf": true,
+            "dtype": "float32"
+        }
+    },
+    "sensitivity_experiment": {
+        "alpha_values": [
+            0.0,
+            0.3,
+            0.5,
+            0.7,
+            0.9,
+            1.0
+        ],
+        "smoothing_constants": [
+            1,
+            3,
+            5
+        ],
+        "evaluation_sample_size": 40,
+        "configuration_count": 18
+    },
+    "reproducibility": {
+        "random_seed": 20261211,
+        "numerical_tolerance": 1e-06,
+        "preserve_original_sources": true
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "source_archive": "NEXORA_Operational_V2_OPTION_B_FINAL_CORRECTED_HANDOFF.zip",
+    "source_member": "05_Operational_V2_Release_Candidate/02_Inputs/job_profiles_with_esco_onet.csv",
+    "source_sha256": "0a0f3082d232c0633f333da1c4c82608cd0187b374fb2857e6c4348fd04dd2fc",
+    "historical_job_count": 123849,
+    "operational_job_count": 123842,
+    "excluded_legacy_jobs": 7,
+    "accepted_onet_mappings": 12288,
+    "onet_mapping_coverage": 9.9223,
+    "hold_cases": 8,
+    "onet_required_for_direct_recommendation": false,
+    "source_records_modified": 0,
+    "qa_passed": 26,
+    "qa_total": 26
+}

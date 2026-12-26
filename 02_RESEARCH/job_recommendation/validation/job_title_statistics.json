@@ -1,0 +1,8 @@
+{
+    "total_jobs": 123842,
+    "unique_raw_titles": 72516,
+    "unique_normalized_titles": 71531,
+    "exact_title_mismatches": 413,
+    "resolved_by_normalization": 413,
+    "remaining_title_mismatches": 0
+}

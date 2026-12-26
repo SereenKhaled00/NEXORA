@@ -1,0 +1,8 @@
+check_id,description,actual,expected,status
+TITLE_01,Job IDs missing from mapping,0,0,PASS
+TITLE_02,Mapping IDs missing from jobs,0,0,PASS
+TITLE_03,Compared job records,123842,123842,PASS
+TITLE_04,Empty normalized titles,0,0,PASS
+TITLE_05,Recomputed normalization mismatches,0,0,PASS
+TITLE_06,Remaining cross-source title mismatches,0,0,PASS
+TITLE_07,Differences resolved by normalization,413,413,PASS
