@@ -1,0 +1,23 @@
+{
+    "resume_processing_version": "v1.2",
+    "release_status": "PENDING_TEAM_APPROVAL",
+    "job_profiles": 123842,
+    "job_skill_relationships": 878724,
+    "resume_profiles": 2481,
+    "eligible_resumes": 2476,
+    "resume_skill_relationships": 32099,
+    "excluded_historical_relationships": 411,
+    "changed_fields": {
+        "latest_title": 53,
+        "professional_title": 52,
+        "primary_onet_soc": 3,
+        "occupation_source": 24,
+        "has_current_job": 210,
+        "latest_title_norm": 53,
+        "total_experience_years": 318,
+        "experience_level": 282
+    },
+    "qa_passed": 26,
+    "qa_total": 26,
+    "source_records_modified": 0
+}

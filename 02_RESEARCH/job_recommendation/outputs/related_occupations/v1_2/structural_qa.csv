@@ -1,0 +1,14 @@
+check,status
+unique exploratory pairs,PASS
+no direct overlap,PASS
+all resume IDs eligible under career policy,PASS
+primary SOC matches resume,PASS
+source opportunity traceability,PASS
+primary tiers only,PASS
+max five opportunities,PASS
+consecutive ranks,PASS
+max two per related SOC,PASS
+max two per normalized title,PASS
+exploratory classification only,PASS
+eligibility remains unverified,PASS
+status coverage and counts,PASS

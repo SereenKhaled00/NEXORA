@@ -1,0 +1,8 @@
+mapping_status,job_count,percentage
+unmatched_unconfirmed,106903,86.3221
+accepted_exact,12223,9.8698
+proposed_unreviewed,4554,3.6773
+rejected_manual,80,0.0646
+accepted_manual,65,0.0525
+pending_uncertain,9,0.0073
+hold_content_review,8,0.0065

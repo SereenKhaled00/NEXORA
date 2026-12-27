@@ -1,0 +1,11 @@
+﻿start 12/15/2026 20:04:10
+1_EDA_Resume_Dataset.ipynb exit 0  77s
+2_Text_Preprocessing.ipynb exit 0  24s
+3_Resume_Parsing.ipynb exit 0  28s
+4_Skill_Extraction.ipynb exit 0  15s
+5_Experience_Extraction.ipynb exit 0  36s
+6_Esco_Skill_Mapping.ipynb exit 0  25s
+7_ONET_Job_Title_Mapping.ipynb exit 0  19s
+8_Resume_Profile_Integration.ipynb exit 0  19s
+9_Final_Resume_Data_Validation.ipynb exit 0  46s
+end 12/15/2026 20:09:01

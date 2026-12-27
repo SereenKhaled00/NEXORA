@@ -1,0 +1,7 @@
+audit_id,status,evidence,remaining
+AUD-02,TECHNICAL_CANDIDATE,v1.2 recommendation and career reruns; corrected comparison and impact,Team approval; Salma gap/course rerun; report reconciliation
+AUD-03,PARTIAL,Original ESCO and career notebooks recovered; modular code; saved artifact QA 44/44; runnable downstream setup,Clean independent run; exact historical inputs and upstream rerun; Sereen ONET code; team tests and web setup
+AUD-05,EXPERIMENT_COMPLETE_REPORT_PENDING,Exact proxy rubric; 40 resumes; 100000 paired bootstrap replicates; 36 nominal CIs,"Sections 3.11, Tables 4.5/4.7; proxy limitations and multiplicity"
+AUD-06,CODE_COMPLETE_REPORT_PENDING,ESCO-Only Reranking (within Title-Retrieved Pool),Update report terminology
+AUD-07,EXPERIMENT_COMPLETE_REPORT_PENDING,18 configurations; same 40 resumes; original alpha=.7 k=3 retained,Report tradeoffs; original configuration not empirically optimal
+AUD-10,PARTIAL_PENDING_SUPERVISOR_ACCEPTANCE,"Recovered original extraction/refinement code; 878724 automated textual/reference checks, 12/12 QA; 53 flagged",No independent manual semantic review; semantic precision not measured; supervisor approval; exact historical reproduction; report

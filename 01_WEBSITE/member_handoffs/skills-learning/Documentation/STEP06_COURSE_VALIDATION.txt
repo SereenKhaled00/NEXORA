@@ -1,0 +1,15 @@
+NEXORA Salma STEP 06 - Course Recommendations Backend
+Container environment: Python 3.13.5, pandas 2.2.3
+12/12 web unit tests passed (separate from original 87 tests and Steps 04/05).
+Regression inputs: stored v1.2 pair summaries and skill evidence details in Prior_Execution_Evidence/Salma_AUD02_v1_2_Operational_Results_PRELIMINARY.zip nested in Salma_AUD02_v1_2_Member_Closeout_Evidence(1).zip.
+Mapping and full verified catalog SHA-256 matched input_source_manifest.csv.
+Exact value comparison (all columns, sorted by keys, dtype differences ignored):
+priorities: 56,805
+courses: 22,653
+skill_explanations: 22,670
+skill_coverage: 56,805
+course_to_job_traceability: 44,780
+Uncovered skill rows generated: 35,956.
+Original recommendation component invoked unchanged; v1.2 priority grouping reproduced. No job ranking mutation or original file writes.
+This batch regression starts from stored gap outputs, not a full end-to-end live replay. Local Windows Python 3.12.4 test confirmation pending. Final integration and independent semantic validity not established by these tests.
+API: salma_services.courses.recommend_learning(gap_result) accepts one analyze_top5 output, returns JSON-compatible dictionaries/lists including evidence_status.

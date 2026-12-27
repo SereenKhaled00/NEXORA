@@ -1,0 +1,16 @@
+metric,report_count,pdf_page,observed,pass
+Resume profiles,2481,49,2481,True
+Employment records,11733,56,11733,True
+Resume ESCO relationships,32099,49,32099,True
+Jobs,123842,48,123842,True
+Accepted mappings,12288,48,12288,True
+Direct recommendations,12355,58,12355,True
+Career opportunities,2105,58,2105,True
+Skill evidence,89825,63,89825,True
+Actionable priorities,56805,67,56805,True
+Courses,22653,68,22653,True
+Explanations,22670,68,22670,True
+Traceability,44780,68,44780,True
+Evaluable pairs,11990,63,11990,True
+Matched,17476,63,17476,True
+Not evidenced,72308,63,72308,True

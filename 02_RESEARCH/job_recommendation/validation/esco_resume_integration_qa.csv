@@ -1,0 +1,27 @@
+check_id,description,actual,expected,status
+ESCO_01,Job-skill relationships,878724,878724,PASS
+ESCO_02,Duplicate job-skill relationships,0,0,PASS
+ESCO_03,Unknown job IDs,0,0,PASS
+ESCO_04,Jobs with skill evidence,119626,119626,PASS
+ESCO_05,Jobs without skill evidence,4216,4216,PASS
+ESCO_06,Job skill-set mismatches,0,0,PASS
+ESCO_07,Job skill-count mismatches,0,0,PASS
+ESCO_08,Native resume-skill relationships,32099,32099,PASS
+ESCO_09,Duplicate resume-skill relationships,0,0,PASS
+ESCO_10,Unknown resume IDs,0,0,PASS
+ESCO_11,Resume skill-set mismatches,0,0,PASS
+ESCO_12,Resume skill-count mismatches,0,0,PASS
+ESCO_13,Historical skill-set differences,0,0,PASS
+ESCO_14,Historical excluded relationships,411,411,PASS
+ESCO_15,Excluded relationships in native data,0,0,PASS
+ESCO_16,Resumes with native ESCO evidence,2476,2476,PASS
+ESCO_17,Distinct native ESCO concepts,1597,1597,PASS
+RESUME_01,Corrected resume profiles,2481,2481,PASS
+RESUME_02,Unique resume IDs,2481,2481,PASS
+RESUME_03,Eligible resumes,2476,2476,PASS
+RESUME_04,Eligible ID set unchanged,True,True,PASS
+RESUME_05,Historical title rule mismatches,0,0,PASS
+RESUME_06,Historical comparison coverage,2481,2481,PASS
+RESUME_07,Changed latest titles,53,53,PASS
+RESUME_08,Changed professional titles,52,52,PASS
+RESUME_09,Changed primary ONET codes,3,3,PASS

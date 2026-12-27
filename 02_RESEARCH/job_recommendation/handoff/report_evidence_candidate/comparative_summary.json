@@ -1,0 +1,19 @@
+{
+  "release_status": "PENDING_TEAM_APPROVAL",
+  "resume_processing_version": "v1.2",
+  "job_universe": 123842,
+  "eligible_resumes": 2476,
+  "comparison_sample": 40,
+  "standalone_sample": 40,
+  "comparison_unique_pairs": 506,
+  "comparison_unjudged": 3,
+  "standalone_unique_pairs": 197,
+  "standalone_unjudged": 8,
+  "qa_passed": 18,
+  "bootstrap_replicates": 100000,
+  "bootstrap_seed": 20261211,
+  "sample_sha256": "e9451c79f88404931531a08de3d75b38f199930dd13ed7675083a3f72507d8b9",
+  "direct_sha256": "4a6c59b352d78f571330be10cda84d2f785f3bd2f4fa4d40ecca4539d3dc3388",
+  "runtime_manifest_sha256": "c50defeaf16676dc0e2ab7ed961df45274866c4e08341246854ba0442b2cd2f2",
+  "limitation": "Proxy evidence agreement, not independent human relevance. Same historical resume IDs, corrected operational job universe; historical frozen metrics not directly comparable as isolated parser effects. Nominal paired bootstrap intervals, not multiplicity-adjusted."
+}

@@ -1,0 +1,38 @@
+table,field,status,detail
+direct_recommendations,schema,PASS,
+direct_recommendations,row_count,PASS,100 / 100
+direct_recommendations,unique_keys,PASS,
+direct_recommendations,key_and_rank_alignment,PASS,
+direct_recommendations,resume_title,PASS,mismatches=0
+direct_recommendations,job_title,PASS,mismatches=0
+direct_recommendations,recommendation_score,PASS,mismatches=0
+direct_recommendations,title_similarity,PASS,mismatches=0
+direct_recommendations,skill_coverage,PASS,mismatches=0
+direct_recommendations,smoothed_skill_signal,PASS,mismatches=0
+direct_recommendations,matched_skill_count,PASS,mismatches=0
+direct_recommendations,resume_skill_count,PASS,mismatches=0
+direct_recommendations,job_skill_count,PASS,mismatches=0
+direct_recommendations,matched_skill_uris,PASS,mismatches=0
+direct_recommendations,skill_evidence_status,PASS,mismatches=0
+direct_recommendations,query_used,PASS,mismatches=0
+direct_recommendations,query_source,PASS,mismatches=0
+skill_evidence,schema,PASS,
+skill_evidence,row_count,PASS,100 / 100
+skill_evidence,unique_keys,PASS,
+skill_evidence,key_and_rank_alignment,PASS,
+skill_evidence,matched_skill_count,PASS,mismatches=0
+skill_evidence,not_evidenced_skill_count,PASS,mismatches=0
+skill_evidence,skill_coverage,PASS,mismatches=0
+skill_evidence,matched_skill_uris,PASS,mismatches=0
+skill_evidence,not_evidenced_skill_uris,PASS,mismatches=0
+skill_evidence,matched_skill_names,PASS,mismatches=0
+skill_evidence,not_evidenced_skill_names,PASS,mismatches=0
+skill_evidence,comparison_available,PASS,mismatches=0
+resume_status,schema,PASS,
+resume_status,row_count,PASS,24 / 24
+resume_status,unique_keys,PASS,
+resume_status,key_and_rank_alignment,PASS,
+resume_status,query_source,PASS,mismatches=0
+resume_status,query_used,PASS,mismatches=0
+resume_status,recommendation_count,PASS,mismatches=0
+resume_status,status,PASS,mismatches=0

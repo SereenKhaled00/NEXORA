@@ -1,0 +1,402 @@
+
+{% macro render_careers(
+    result,
+    jobs_url=none,
+    profile_url=none
+) %}
+
+{% set primary = result.primary_occupation %}
+{% set related = result.related_occupations %}
+{% set opportunities = result.career_opportunities %}
+
+<section class="nx-careers-page"
+         aria-labelledby="nx-careers-title">
+
+    <header class="nx-careers-header">
+
+        <div>
+
+            <span class="nx-careers-eyebrow">
+                CAREER INTELLIGENCE
+            </span>
+
+            <h1 id="nx-careers-title">
+                Career Exploration
+            </h1>
+
+            <p>
+                Discover related occupational opportunities
+                based on accepted ONET occupational evidence.
+            </p>
+
+        </div>
+
+        {% if jobs_url %}
+
+        <a href="{{ jobs_url }}"
+           class="nx-careers-button">
+
+            Back to Job Recommendations
+
+        </a>
+
+        {% endif %}
+
+    </header>
+
+    <div class="nx-careers-summary">
+
+        <div>
+            <span>Exploratory Opportunities</span>
+            <strong>{{ result.opportunity_count }}</strong>
+        </div>
+
+        <div>
+            <span>Represented Related Occupations</span>
+            <strong>{{ related|length }}</strong>
+        </div>
+
+        <div>
+
+            <span>Analysis Mode</span>
+
+            <strong class="nx-careers-mode">
+
+                {% if result.mode == 'demo' %}
+                    Demo Mode
+                {% elif result.mode == 'external' %}
+                    External Resume Mode
+                {% else %}
+                    Not available
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="nx-careers-notice">
+
+        <strong>Exploratory Results</strong>
+
+        <p>
+            These opportunities are provided for career
+            exploration. Candidate eligibility has not
+            been verified.
+        </p>
+
+    </div>
+
+    <section class="nx-careers-map"
+             aria-labelledby="nx-careers-map-title">
+
+        <h2 id="nx-careers-map-title">
+            Occupational Relationships
+        </h2>
+
+        <div class="nx-careers-primary">
+
+            <svg width="30" height="30"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <rect x="3" y="7"
+                      width="18" height="14" rx="2"/>
+
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+
+                <path d="M3 13h18"/>
+
+            </svg>
+
+            <span>PRIMARY OCCUPATION</span>
+
+            <h3>
+                {{ primary.occupation_title
+                   or 'Not available' }}
+            </h3>
+
+            <p>
+                ONET Code:
+                {{ primary.onet_code or 'Not available' }}
+            </p>
+
+        </div>
+
+        {% if related %}
+
+        <div class="nx-careers-connector"
+             aria-hidden="true"></div>
+
+        <h3 class="nx-careers-related-heading">
+            Related Occupations
+        </h3>
+
+        <p class="nx-careers-map-caption">
+            Occupations represented in the exploratory
+            opportunities returned for this profile.
+        </p>
+
+        <div class="nx-careers-related-grid">
+
+            {% for occupation in related %}
+
+            <article class="nx-careers-related-card">
+
+                <svg width="24" height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="3" y="3"
+                          width="7" height="7" rx="1"/>
+
+                    <rect x="14" y="14"
+                          width="7" height="7" rx="1"/>
+
+                    <path d="M6.5 10v7.5H14"/>
+
+                </svg>
+
+                <h4>
+                    {{ occupation.occupation_title
+                       or 'Not available' }}
+                </h4>
+
+                <p>
+                    ONET Code: {{ occupation.onet_code }}
+                </p>
+
+                <span class="nx-careers-tier">
+                    {{ occupation.relationship_type }}
+                </span>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p class="nx-careers-map-caption">
+            No related occupations are represented in
+            the current exploratory results.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+    <section class="nx-careers-results"
+             aria-labelledby="nx-careers-results-title">
+
+        <div class="nx-careers-section-header">
+
+            <h2 id="nx-careers-results-title">
+                Exploratory Job Opportunities
+            </h2>
+
+            <span>
+                {{ result.opportunity_count }}
+                {{ 'result' if result.opportunity_count == 1
+                   else 'results' }}
+            </span>
+
+        </div>
+
+        {% if result.career_state == 'opportunities_available' %}
+
+        <div class="nx-careers-list">
+
+            {% for row in opportunities %}
+
+            {% set job = row.job_details %}
+
+            <article class="nx-career-card">
+
+                <header class="nx-career-card-header">
+
+                    <span class="nx-career-rank">
+                        #{{ row.rank }}
+                    </span>
+
+                    <div class="nx-career-card-identity">
+
+                        <span class="nx-career-rank-label">
+                            CAREER RANK
+                        </span>
+
+                        <h3>
+                            {{ row.job_title
+                               or 'Not available' }}
+                        </h3>
+
+                        <p>
+                            {{ job.company_name
+                               or 'Not available' }}
+                        </p>
+
+                        <p>
+                            {{ job.location
+                               or 'Not available' }}
+                        </p>
+
+                    </div>
+
+                    <span class="nx-careers-tier">
+                        {{ row.relatedness_tier }}
+                    </span>
+
+                </header>
+
+                <div class="nx-career-evidence">
+
+                    <div>
+
+                        <span>Related Occupation</span>
+
+                        <strong>
+                            {{ row.related_occupation_title
+                               or 'Not available' }}
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Related ONET Code</span>
+
+                        <strong>
+                            {{ row.related_onet_soc_code }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="nx-career-reason">
+
+                    <strong>
+                        Why this opportunity appears
+                    </strong>
+
+                    <p>
+                        The job is associated with an
+                        accepted occupational mapping to
+                        a related occupation connected
+                        to the candidate's primary
+                        occupation through the verified
+                        ONET reference.
+                    </p>
+
+                </div>
+
+                <footer class="nx-career-card-footer">
+
+                    <span>
+                        Job ID: {{ row.job_id }}
+                    </span>
+
+                    <span>
+                        Eligibility not verified
+                    </span>
+
+                </footer>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        {% elif result.career_state == 'no_opportunities_found' %}
+
+        <div class="nx-careers-empty">
+
+            <h3>No exploratory opportunities found</h3>
+
+            <p>
+                No job opportunities were returned for
+                this profile under the current
+                career exploration policy.
+            </p>
+
+            <p>
+                This does not establish that the
+                candidate has no career alternatives.
+            </p>
+
+        </div>
+
+        {% elif result.career_state ==
+                'not_eligible_under_career_policy' %}
+
+        <div class="nx-careers-empty">
+
+            <h3>
+                Career exploration unavailable
+            </h3>
+
+            {% if not primary.onet_code %}
+
+            <p>
+                Accepted primary occupational evidence
+                is not available for display.
+            </p>
+
+            {% endif %}
+
+            <p>
+                This profile does not meet the current
+                system policy for career exploration.
+            </p>
+
+            <p>
+                This is a system-policy outcome,
+                not an assessment of employment
+                eligibility.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <div class="nx-careers-notice">
+
+        <strong>Posting Availability</strong>
+
+        <p>
+            Job postings originate from a historical
+            dataset. Current vacancy availability
+            has not been verified.
+        </p>
+
+    </div>
+
+    {% if profile_url %}
+
+    <a href="{{ profile_url }}"
+       class="nx-careers-button">
+
+        Back to Profile
+
+    </a>
+
+    {% endif %}
+
+</section>
+
+{% endmacro %}

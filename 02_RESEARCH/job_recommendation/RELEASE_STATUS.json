@@ -1,0 +1,20 @@
+{
+  "status": "ASSEMBLED_CANDIDATE_NOT_FINAL",
+  "saved_cross_module_qa": 44,
+  "verified_saved_comparison_targets": 45,
+  "independent_model_run": "NOT_RUN",
+  "upstream_reproduction": "NOT_RUN",
+  "team_approval": "PENDING",
+  "aud10": "PARTIAL_PENDING_SUPERVISOR_ACCEPTANCE",
+  "historical_input_candidate_names": 2,
+  "historical_missing_names": [
+    "final_job_dataset_edit.csv",
+    "linkedin_esco_job_skill_relations_edit.csv",
+    "linkedin_onet_integration_final.csv",
+    "clean_occupation_data.csv",
+    "clean_related_occupations_data.csv",
+    "job_profiles_with_esco_onet_conservative.csv",
+    "nexora_related_occupation_job_opportunities_edit.csv",
+    "career_support_integration_qa.json"
+  ]
+}

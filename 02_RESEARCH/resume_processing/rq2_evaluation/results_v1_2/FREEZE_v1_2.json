@@ -1,0 +1,12 @@
+{
+    "freeze_date":  "2026-12-11",
+    "purpose":  "AUD-02 re-evaluation of RQ2 on corrected parser v1.2 (same 120 resumes, same Primary-Annotated Reference, same scoring code)",
+    "frozen_prediction_snapshot_filename":  "SYSTEM_PREDICTIONS_v1_2_DO_NOT_SHARE.csv",
+    "frozen_prediction_snapshot_sha256":  "c49ac83b119ad0a7c5ec519b2d1046dce511857bd06161edfd1a7589e507cc37",
+    "prediction_snapshot_origin":  "rq2_project_predictions.py projection of DATE_FIX_v1_2/processed (resume_profiles.csv, resume_jobs.csv, resume_esco_skills.csv); the same projection on the v1.0 snapshot reproduces the original frozen file byte-for-byte (sha256 4655ad92...)",
+    "v1_0_frozen_prediction_sha256":  "4655ad92a41cfa4b846a3d2618171a385a591aa5323f0997c801214d6af489da",
+    "v1_2_resume_jobs_sha256":  "2d1c78ae68e0b6c9e58fa6a55f639cbcadebc9b689de3b88baf598987436c7a6",
+    "v1_2_resume_profiles_sha256":  "6e8e1465897d170421a9323b4194b138b3c80b048bb51b4fa202444f067028a5",
+    "v1_2_resume_esco_skills_sha256":  "a692f75c9462cd3f9105bf2d7f3c025ee359722ef888f13cdc2e6cdea46a80ce",
+    "note":  "Original v1.0 freeze manifest and frozen predictions are unchanged and kept as the historical baseline."
+}

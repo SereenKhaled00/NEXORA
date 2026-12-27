@@ -1,0 +1,38 @@
+﻿case,expectation,result,detail
+complete_resume,"has summary, skills, experience, education",PASS,
+complete_resume,education level = bachelor,PASS,
+complete_resume,current job detected,PASS,
+complete_resume,email and phone masked in every text column,PASS,
+complete_resume,masked counts recorded,PASS,
+empty_text_and_pdf,"does not crash, flagged no_text",PASS,
+empty_text_and_pdf,not usable for matching,PASS,
+empty_text_and_pdf,no invented skills or occupation,PASS,
+whitespace_only,treated as empty,PASS,
+csv_empty_pdf_present,PDF used as fallback,PASS,
+csv_empty_pdf_present,sections read from PDF headings,PASS,
+csv_empty_pdf_present,no jobs invented without HTML,PASS,
+text_only_no_html,"builds a profile, flags missing html",PASS,
+text_only_no_html,"no sections found is reported, not hidden",PASS,
+text_only_no_html,still has model text,PASS,
+html_without_headings,no section invented,PASS,
+html_without_headings,flag no_sections_found,PASS,
+unclear_headings,"unknown headings go to 'other', not into core sections",PASS,
+unclear_headings,"KNOWN LIMITATION: 'What I Know' is not in the heading rules, so it stays in 'other' and is not read as skills",PASS,
+job_without_dates,"job found, status jobs_without_valid_dates",PASS,
+job_without_dates,experience years left empty (not guessed),PASS,
+end_before_start,"invalid dates rejected, not used",PASS,
+contacts_only,"contacts masked, nothing usable left",PASS,
+contacts_only,not usable for matching (no ESCO skill),PASS,
+technical_terms,technical terms survive in model text,PASS,
+very_long_text,long text handled,PASS,
+non_english_text,does not crash; no skills invented,PASS,
+real_HEALTHCARE,"ID kept, contacts masked, all stages produced output",PASS,ID=23617240
+real_AGRICULTURE,"ID kept, contacts masked, all stages produced output",PASS,ID=54246169
+real_BPO,"ID kept, contacts masked, all stages produced output",PASS,ID=79261033
+real_CONSULTANT,"ID kept, contacts masked, all stages produced output",PASS,ID=27096471
+real_DIGITAL-MEDIA,"ID kept, contacts masked, all stages produced output",PASS,ID=13837784
+real_CHEF,"ID kept, contacts masked, all stages produced output",PASS,ID=15180322
+real_FINANCE,"ID kept, contacts masked, all stages produced output",PASS,ID=11877150
+real_ACCOUNTANT,"ID kept, contacts masked, all stages produced output",PASS,ID=15906625
+real_ARTS,"ID kept, contacts masked, all stages produced output",PASS,ID=31273413
+real_AVIATION,"ID kept, contacts masked, all stages produced output",PASS,ID=69458502

@@ -1,0 +1,16 @@
+# NEXORA — AUD-09 automated semantic diagnostic (provisional)
+This supplement retains the existing 200-phrase frozen sample and exact-alias outputs unchanged. It does not complete the requested human verification. The team may propose it to the supervisor as an exploratory alternative; no approval is assumed.
+
+## Inputs and execution
+Use the original `Salma_AUD09_Raw_Phrase_Computational_Evidence.zip` (archive SHA-256 recorded in results/configuration.json). The script reads the reference, frozen sample, original results and candidate details directly from that archive and checks its complete manifest. No source is overwritten.
+Run:
+```
+python run_aud09_automated_diagnostic.py Salma_AUD09_Raw_Phrase_Computational_Evidence.zip new_results
+```
+The recorded environment is in results/configuration.json. No pretrained embeddings were available. Description/definition/scope-note-only word TF-IDF and a 100-dimensional truncated SVD (LSA) are fitted unsupervised on the 13,939 reference concepts, without using alias labels or sample outcomes to train/tune. Cosine scores compare the query with every reference concept; ties use ascending URI. Queries without vocabulary features abstain. The distinct lexical baseline compares character 3–5-grams of raw phrases with preferred labels, not the historical alias table. No threshold was calibrated; thresholds 0.2, 0.4, 0.6 and 0.8 are exploratory only.
+## Findings
+175/200 LSA scores available, 25 abstentions. Among 24 Accepted occurrences, 21 scored; the original URI is in top 1 for 1/24 (1/21 scored) and top 5 for 6/24 (6/21 scored). The lexical baseline returned the exact original URI at top 1 for 11/24. Of 5 Ambiguous occurrences, 4 scored; one had an original candidate among the top five. All original statuses are unchanged. Scores are not probabilities. High cosine can occur for misleading matches: `2008` -> `regulations on substances` (0.9643) and `Quality Assurance` -> `control grape quality` (0.9750). Thus neither a high score nor agreement demonstrates semantic correctness. Surface pattern counts for all 171 Unmapped phrases are deterministic, mutually exclusive diagnostics, not established causes. See results/threshold_sensitivity.csv and results/ambiguity_diagnostics.csv.
+## Interpretation
+Reference consistency confirms 34/34 recorded candidates and their reference text, not semantic validity. The original raw accepted coverage remains 24/200=12%, any candidate coverage 29/200=14.5%; the historical 92.72% refers to a different, preprocessed population. No human ground truth, no calibrated semantic precision, no automatic additions, exclusions or changes to any accepted mappings. This is a weak exploratory baseline and does not establish an equivalent replacement for human review. A pretrained semantic model or supervisor-approved independent evaluation would be needed if stronger evidence is required.
+## Verification
+37 automated checks pass (including prior archive manifest entries). All ten generated result/configuration files match byte-for-byte across two executions in the same environment. The archive includes only supplemental outputs and scripts; retain the prior computational evidence package separately. 

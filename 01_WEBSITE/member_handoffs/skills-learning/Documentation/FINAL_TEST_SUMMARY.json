@@ -1,0 +1,153 @@
+{
+  "passed": true,
+  "environment_pass": true,
+  "source_integrity_pass": true,
+  "source_manifest_sha256": "a30477aaa1ffa1f87f1a78e0bd4fd5047786d5804963afadd552945f4f4bf088",
+  "python_version": [
+    3,
+    12,
+    4
+  ],
+  "test_count": 243,
+  "suite_count": 17,
+  "suites": [
+    {
+      "name": "Original job skills",
+      "path": "Source_Code/FINAL_MEMBER_PACKAGE/03_TESTS/Task2_Job_Enrichment/Job_Skills/test_job_skills_component.py",
+      "expected": 8,
+      "count": 8,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Original skill gap",
+      "path": "Source_Code/FINAL_MEMBER_PACKAGE/03_TESTS/Task3_Resume_Job_Skill_Gap/test_generic_skill_gap.py",
+      "expected": 29,
+      "count": 29,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Original RQ4",
+      "path": "Source_Code/FINAL_MEMBER_PACKAGE/03_TESTS/Task4_RQ4_Evaluation/test_rq4_evaluation.py",
+      "expected": 30,
+      "count": 30,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Original courses",
+      "path": "Source_Code/FINAL_MEMBER_PACKAGE/03_TESTS/Task5_Course_Recommendations/Task5_Official_Closeout/test_course_recommendation_component.py",
+      "expected": 20,
+      "count": 20,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Normalization",
+      "path": "Tests/test_web_normalization.py",
+      "expected": 8,
+      "count": 8,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Skill gap",
+      "path": "Tests/test_web_skill_gap.py",
+      "expected": 12,
+      "count": 12,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Courses",
+      "path": "Tests/test_web_courses.py",
+      "expected": 12,
+      "count": 12,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Skills page",
+      "path": "Tests/test_web_skills_page.py",
+      "expected": 12,
+      "count": 12,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Learning page",
+      "path": "Tests/test_web_learning_page.py",
+      "expected": 12,
+      "count": 12,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Traceability",
+      "path": "Tests/test_web_traceability.py",
+      "expected": 14,
+      "count": 14,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Runtime modes",
+      "path": "Tests/test_web_runtime_modes.py",
+      "expected": 18,
+      "count": 18,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Normalization metadata",
+      "path": "Tests/test_web_normalization_metadata.py",
+      "expected": 6,
+      "count": 6,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Skills audit",
+      "path": "Tests/test_web_skills_audit.py",
+      "expected": 10,
+      "count": 10,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Learning audit",
+      "path": "Tests/test_web_learning_audit.py",
+      "expected": 12,
+      "count": 12,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Traceability audit",
+      "path": "Tests/test_web_traceability_audit.py",
+      "expected": 14,
+      "count": 14,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Operational provider",
+      "path": "Tests/test_operational_provider.py",
+      "expected": 12,
+      "count": 12,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "Operational pages",
+      "path": "Tests/test_operational_pages.py",
+      "expected": 14,
+      "count": 14,
+      "passed": true,
+      "returncode": 0
+    }
+  ],
+  "log_sha256": "8fa452c1febec72687f0cf49add2220cdcd20d1dcfa7314c284d1d7fc461baa6",
+  "generated_utc": "2026-12-20T16:13:15.780091+00:00"
+}

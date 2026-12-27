@@ -1,0 +1,7 @@
+﻿control,field,n_items,supported,detail
+skills listed by BOTH files,skills,47,47,"{""SUPPORTED"": 47}"
+"skills taken from OTHER resumes (seed 42, 10 per resume)",skills,360,11,"{""NO_EVIDENCE"": 344, ""SUPPORTED"": 11, ""AMBIGUOUS_ALIAS"": 2, ""DUTY_ONLY"": 3}"
+items of fields on which BOTH files agree,job_titles,118,109,"resumes with an unsupported item: 10289113, 11555549, 13557622, 21663616, 26071861, 27558837"
+items of fields on which BOTH files agree,dates,283,274,"resumes with an unsupported item: 11555549, 13557622, 20427934, 21663616, 26071861"
+items of fields on which BOTH files agree,employment_records,121,109,"resumes with an unsupported item: 10289113, 11555549, 13557622, 20427934, 21663616, 26071861, 27558837"
+fields on which BOTH files agree,summary_present,32,32,different: 

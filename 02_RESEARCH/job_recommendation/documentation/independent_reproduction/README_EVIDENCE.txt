@@ -1,0 +1,4 @@
+Independent downstream reproduction evidence, 12 December 2026.
+Original uploaded archive SHA-256: 4a4e0c6acf17b5a852d4d110dd29f6563c2ebb52551774b200bd54ef30be9755
+All original non-directory entries preserved byte-for-byte, with duplicate v1_2 entries separated by their archive order into evaluation/comparative/v1_2 and evaluation/weight_sensitivity/v1_2. Other directories restored to their canonical paths.
+45/45 byte-identical results recorded by the runner; 17 raw comparison files included and independently hash-checked here, the remaining 28 are documented in the run log and remain in the local workspace. No new pipeline run performed here. Stage 00 and original upstream generation were not rerun. Historical preflight: 2 candidate inputs, 8 not found. Team approval and AUD-10 semantic review remain pending.

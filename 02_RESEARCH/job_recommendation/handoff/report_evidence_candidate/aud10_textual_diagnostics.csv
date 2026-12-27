@@ -1,0 +1,12 @@
+metric,count,denominator,percentage
+alias_list_valid,878724,878724,100.0
+all_aliases_in_reference,878724,878724,100.0
+any_alias_in_reference,878724,878724,100.0
+has_preferred_alias,309623,878724,35.23552332700597
+has_alternative_alias,303402,878724,34.52756496920535
+has_ambiguous_reference_alias,1293,878724,0.14714517869092003
+found_in_title,15735,878724,1.7906646455542357
+found_in_description,878671,878724,99.99396852709155
+found_in_required_skills,9304,878724,1.0588079988710903
+found_in_any_field,878671,878724,99.99396852709155
+label_matches_reference,878724,878724,100.0

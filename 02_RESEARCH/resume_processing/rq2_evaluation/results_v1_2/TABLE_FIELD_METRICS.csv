@@ -1,0 +1,7 @@
+﻿field,judgeable_resumes,excluded_resumes,excluded_by_reason,tp,fp,fn,precision,recall,f1
+skills,90,30,"{""AMBIGUOUS"": 30}",299,879,18,0.254,0.943,0.4
+education_level,112,8,"{""UNKNOWN_EDUCATION"": 8}",101,6,10,0.944,0.91,0.927
+job_titles,118,2,"{""AMBIGUOUS"": 2}",532,55,20,0.906,0.964,0.934
+dates,120,0,{},1103,62,10,0.947,0.991,0.968
+employment_records,118,2,"{""AMBIGUOUS"": 2}",530,57,27,0.903,0.952,0.927
+summary_present,120,0,{},104,6,0,0.945,1.0,0.972

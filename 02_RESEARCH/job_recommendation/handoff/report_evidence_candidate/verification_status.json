@@ -1,0 +1,8 @@
+{
+  "status": "SAVED_ARTIFACT_QA_PASS",
+  "release_status": "PENDING_TEAM_APPROVAL",
+  "checks_passed": 44,
+  "clean_environment_reproduction": "NOT_RUN_BY_THIS_MODULE",
+  "official_delivery": "NOT_FINAL",
+  "aud10_status": "PARTIAL_PENDING_SUPERVISOR_ACCEPTANCE"
+}

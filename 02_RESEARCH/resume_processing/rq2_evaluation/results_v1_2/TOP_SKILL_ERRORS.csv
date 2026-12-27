@@ -1,0 +1,40 @@
+﻿type,skill,count
+extra (system only),use spreadsheets software,43
+extra (system only),use word processing software,37
+extra (system only),manage budgets,35
+extra (system only),communication,25
+extra (system only),use microsoft office,23
+extra (system only),comply with regulations,20
+extra (system only),manage payroll,18
+extra (system only),solve problems,18
+extra (system only),use presentation software,18
+extra (system only),work in teams,16
+extra (system only),recruit employees,15
+extra (system only),project management,14
+extra (system only),economics,12
+extra (system only),database,10
+extra (system only),customer service,9
+extra (system only),attend to detail,9
+extra (system only),logistics,9
+extra (system only),operating systems,8
+extra (system only),lead others,8
+extra (system only),company policies,7
+extra (system only),electronic communication,7
+extra (system only),accounting,6
+extra (system only),art collections,6
+extra (system only),assist customers,6
+extra (system only),human resource management,6
+missing (annotator only),communication,4
+missing (annotator only),customer relationship management,2
+missing (annotator only),cable-propelled transit,1
+missing (annotator only),lead others,1
+missing (annotator only),negotiate compromises,1
+missing (annotator only),predictive maintenance,1
+missing (annotator only),3d modelling,1
+missing (annotator only),r,1
+missing (annotator only),geographic information systems,1
+missing (annotator only),solve problems,1
+missing (annotator only),human resource management,1
+missing (annotator only),computer programming,1
+missing (annotator only),plan,1
+missing (annotator only),english,1

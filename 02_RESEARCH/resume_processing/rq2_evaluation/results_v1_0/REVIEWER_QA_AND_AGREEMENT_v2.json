@@ -1,0 +1,19 @@
+{
+  "completed_primary_reviews": 120,
+  "completed_secondary_reviews": 36,
+  "field_exact_agreement": {
+    "skills": 0.25,
+    "education_level": 1.0,
+    "job_titles": 0.75,
+    "dates": 0.8611111111111112,
+    "employment_records": 0.7777777777777778,
+    "summary_present": 0.8888888888888888
+  },
+  "cohen_kappa_categorical": {
+    "education_level": 1.0,
+    "summary_present": 0.6470588235294117
+  },
+  "n_adjudication_queue_fields": 56,
+  "validation_errors": [],
+  "warning": "These are reviewer agreement metrics only, never extraction Precision/Recall/F1. No predictions read."
+}

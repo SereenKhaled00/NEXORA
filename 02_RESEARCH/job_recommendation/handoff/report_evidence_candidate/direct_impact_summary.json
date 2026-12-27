@@ -1,0 +1,26 @@
+{
+  "resume_processing_version": "v1.2",
+  "release_status": "PENDING_TEAM_APPROVAL",
+  "eligible_resumes": 2476,
+  "before_pairs": 12355,
+  "after_pairs": 12355,
+  "shared_pairs": 12122,
+  "removed_pairs": 233,
+  "added_pairs": 233,
+  "changed_ranking_input_resumes_all": 243,
+  "changed_ranking_input_resumes_eligible": 242,
+  "impact_class_counts": {
+    "Identical": 2425,
+    "Membership Changed": 47,
+    "Scores Changed": 2,
+    "Evidence or Metadata Changed": 2
+  },
+  "membership_changed_resumes": 47,
+  "shared_rank_changed_resumes": 2,
+  "shared_score_changed_resumes": 4,
+  "downstream_review_resumes": 51,
+  "qa_passed": 17,
+  "qa_total": 17,
+  "absolute_numeric_tolerance": 1e-06,
+  "notes": "Classification is hierarchical; rank and score flags may also occur within membership changes. Full skill-gap and course regeneration still required."
+}

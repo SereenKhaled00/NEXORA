@@ -1,0 +1,17 @@
+﻿area,check,result,detail
+dataset,raw IDs are unique,PASS,2484 rows
+dataset,profiles = raw - duplicates - empty,PASS,2484 - 2 - 1 = 2481 | profiles 2481
+dataset,one PDF per raw resume,PASS,2484 PDF files
+dataset,profile IDs are unique and exist in the raw file,PASS,
+dataset,each removed duplicate points to a kept resume,PASS,2 duplicates
+dataset,24 categories in the profiles,PASS,24
+esco,every URI exists in the official ESCO skills table,PASS,1597 distinct URIs
+esco,"no duplicate (resume, skill) pair",PASS,32099 rows
+esco,canonical label equals the official preferred label,PASS,100.0% equal (the rest are matches through an alternative label of a skill with a different preferred label)
+esco,outputs contain ONLY accepted mappings,PASS,all URIs come from status=accepted rows
+esco,no skill that was blocked/ambiguous/rejected/unmapped is in the outputs,PASS,0 found
+onet,accepted titles have a valid SOC code,PASS,1562 accepted titles
+onet,profile primary SOC codes are valid,PASS,310 codes
+onet,non-accepted titles carry no SOC code in jobs (empty or null),PASS,8505 jobs not accepted
+onet,every primary SOC comes from an accepted title,PASS,
+onet,SOC code of each accepted title matches its official title,PASS,

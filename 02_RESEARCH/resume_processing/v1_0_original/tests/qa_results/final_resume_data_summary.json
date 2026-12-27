@@ -1,0 +1,80 @@
+{
+  "raw": {
+    "rows": 2484,
+    "unique_ids": 2484,
+    "categories": 24,
+    "empty_csv_text": 1,
+    "pdf_files": 2484,
+    "sha256_Resume_pdf_csv": "816a7cd985a9a41e3ce8d1e83cb7e1beb1e854a89c1cf1fd0d75494faaa0559d"
+  },
+  "cleaning": {
+    "duplicates_removed": 2,
+    "empty_removed": 1,
+    "profiles": 2481,
+    "usable_for_matching": 2476,
+    "profile_status": {
+      "complete": 1367,
+      "partial": 1114
+    }
+  },
+  "esco": {
+    "distinct_skills_mapped": 21373,
+    "status_counts": {
+      "unmapped": 18282,
+      "accepted": 2733,
+      "rejected_low_confidence": 267,
+      "ambiguous": 73,
+      "blocked_ambiguous": 18
+    },
+    "accepted_by_method": {
+      "exact": 2523,
+      "exact_preferred": 80,
+      "fuzzy": 78,
+      "plural_singular": 29,
+      "curated_bridge": 23
+    },
+    "resume_skill_rows": 32099,
+    "resumes_with_esco": 2476,
+    "share_of_mentions": {
+      "accepted": 0.2445,
+      "ambiguous": 0.0041,
+      "blocked_ambiguous": 0.0032,
+      "rejected_low_confidence": 0.0079,
+      "unmapped": 0.7403
+    }
+  },
+  "esco_old_vs_new": {
+    "old_rows": 32510,
+    "new_rows": 32099,
+    "pairs_only_in_old": 411,
+    "pairs_only_in_new": 0,
+    "top_removed": {
+      "blockchain consensus mechanisms": 92,
+      "Visual Basic": 91,
+      "computer programming": 36,
+      "augmented reality": 34,
+      "cable-propelled transit": 32
+    }
+  },
+  "onet": {
+    "distinct_titles": 7168,
+    "status_counts": {
+      "unmapped": 4709,
+      "accepted": 1562,
+      "ambiguous": 461,
+      "rejected_low_confidence": 436
+    },
+    "accepted_by_method": {
+      "exact": 723,
+      "first_part": 604,
+      "fuzzy": 110,
+      "level_stripped": 95,
+      "exact_official": 26,
+      "exact_team_lookup": 4
+    },
+    "jobs": 11733,
+    "jobs_mapped_share": 0.2751,
+    "resumes_with_primary_occupation": 1647,
+    "accepted_without_shared_word_share_of_uses": 0.1709
+  }
+}

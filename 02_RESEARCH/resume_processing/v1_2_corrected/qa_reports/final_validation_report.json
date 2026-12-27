@@ -1,0 +1,33 @@
+{
+  "ready_for_next_stage": true,
+  "checks": {
+    "PASS": 37,
+    "WARN": 3
+  },
+  "profiles": 2481,
+  "usable_for_matching": 2476,
+  "profile_status": {
+    "complete": 1367,
+    "partial": 1114
+  },
+  "privacy_leaks": 0,
+  "occupation_fit_overall": 0.7292,
+  "manual_review": {
+    "skills": {
+      "rows": 100,
+      "answered": 0,
+      "precision": null
+    },
+    "esco": {
+      "rows": 120,
+      "answered": 0,
+      "precision": null
+    },
+    "onet": {
+      "rows": 190,
+      "answered": 0,
+      "precision": null
+    }
+  },
+  "files_checked": 38
+}

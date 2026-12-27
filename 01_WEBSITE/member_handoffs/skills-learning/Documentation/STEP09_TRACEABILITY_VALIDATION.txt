@@ -1,0 +1,8 @@
+STEP 09 - Course traceability presentation
+Adds /learning/traceability, optional current-course filter, linked skill-gap detail and full course-skill-job lineage. No original research source or service algorithm changed. Mock mode clearly labeled; no course inferred for unknown evidence. Uses STEP 08 presentation adapter and STEP 06 service.
+Local build validation (Python 3.13 / pandas 2.2.3, not the approved Windows environment):
+Traceability: 14 discovered, 10 passed, 4 skipped (Flask unavailable).
+Learning: 12 discovered, 9 passed, 3 skipped (Flask unavailable).
+Skills: 12 discovered, 9 passed, 3 skipped (Flask unavailable).
+Mock fixture: 3 courses, 1 linked skill, 1 linked job, 3 traceability links. Multi-job rendering adapter tested with synthetic view. Full live integration remains pending.
+User must rerun all three groups with Flask in approved Python 3.12.4 environment. No new dependencies required.

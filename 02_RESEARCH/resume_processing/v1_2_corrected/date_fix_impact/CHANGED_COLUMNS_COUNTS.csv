@@ -1,0 +1,13 @@
+column,resumes_changed_v1_0_to_v1_2,resumes_changed_v1_1_to_v1_2,resumes_changed_v1_0_to_v1_1
+total_experience_years,318,3,316
+experience_level,282,1,281
+n_jobs_dated,8,0,8
+has_current_job,210,1,209
+latest_title,53,29,27
+latest_title_norm,53,29,27
+primary_onet_soc,3,3,2
+primary_onet_title,3,3,2
+primary_job_zone,0,1,1
+occupation_source,24,14,10
+primary_onet_group,2,2,2
+primary_onet_group_title,2,2,2

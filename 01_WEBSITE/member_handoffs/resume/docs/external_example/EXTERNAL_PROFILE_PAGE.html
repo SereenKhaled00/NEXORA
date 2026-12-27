@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candidate Profile · NEXORA</title>
+  <style>
+    /* TEMPORARY stand-in for Sereen's base.html, only so the Resume pages can be run and tested. */
+    :root { --nx-navy:#101F35; --nx-gold:#D4B16B; --nx-emerald:#21866B; --nx-bg:#F5F7FA; --nx-card:#FFFFFF; }
+    body { margin:0; background:var(--nx-bg); font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; display:flex; min-height:100vh; }
+    .dev-side { width:220px; background:var(--nx-navy); color:#fff; padding:20px 14px; flex:none; }
+    .dev-brand { font-weight:800; font-size:1.25rem; letter-spacing:.04em; margin-bottom:22px; }
+    .dev-brand b { color:var(--nx-gold); }
+    .dev-side a, .dev-side span { display:block; padding:9px 12px; border-radius:8px; color:#D7DEE8; text-decoration:none; margin-bottom:4px; font-size:.92rem; }
+    .dev-side a.active { background:var(--nx-emerald); color:#fff; }
+    .dev-side span { opacity:.45; cursor:not-allowed; }
+    .dev-note { margin-top:24px; font-size:.72rem; color:#9AA8BA; line-height:1.4; }
+    main { flex:1; min-width:0; }
+  </style>
+  <link rel="stylesheet" href="/resume/static/resume/resume.css">
+</head>
+<body>
+  <nav class="dev-side" aria-label="Main">
+    <div class="dev-brand"><b>N</b> NEXORA</div>
+    <a href="/resume/upload" class="">Upload Resume</a>
+    <a href="/resume/profile" class="active">Profile</a>
+    <span title="Layan's module, not in this build">Job Matches</span>
+    <span title="Salma's module, not in this build">Skill Gaps</span>
+    <span title="Salma's module, not in this build">Learning</span>
+    <span title="Layan's module, not in this build">Career Paths</span>
+    <p class="dev-note">Temporary development layout for the Resume module. Replaced by the shared layout of the integrated website.</p>
+  </nav>
+  <main>
+<div class="rs-page">
+  <header class="rs-header rs-header-row">
+    <div>
+      <h1>Candidate Profile</h1>
+      <p>A structured view of your professional background and skills.</p>
+    </div>
+    
+      <span class="rs-mode rs-mode-external" title="Processed from your uploaded PDF">External Resume</span>
+    
+  </header>
+
+  
+    <div class="rs-alert rs-alert-info" role="status">Professional title saved. It is marked as provided by you.</div>
+  
+
+  
+  <section class="rs-card" id="overview">
+    <h2>Profile Overview</h2>
+    <dl class="rs-grid">
+      <div><dt>Input</dt><dd>External resume (PDF upload)</dd></div>
+      <div><dt>Professional Title</dt><dd>Data Analyst <span class="rs-badge rs-badge-warn">User-provided</span></dd></div>
+      <div><dt>Title Source</dt><dd>Provided by you (not extracted)</dd></div>
+      <div><dt>Extracted Title</dt><dd><span class="rs-na">Not available</span></dd></div>
+      <div><dt>Automatic Extraction Status</dt><dd><span class="rs-status rs-status-limited">Limited</span>
+        </dd></div>
+    </dl>
+    
+    <form method="post" action="/resume/title" class="rs-title-form" id="title-form">
+      <label for="rs-title" class="rs-label">Edit your professional title</label>
+      <div class="rs-demo-row">
+        <input id="rs-title" name="professional_title" type="text" maxlength="80" required
+               value="Data Analyst" placeholder="e.g. Data Analyst" autocomplete="organization-title">
+        <button type="submit" class="rs-btn rs-btn-primary">Confirm Professional Title</button>
+      </div>
+      <small class="rs-muted">This title is provided by you and was not automatically extracted from your resume.
+        It is used only as the job-matching query; it does not add skills or experience to your profile.</small>
+    </form>
+    
+  </section>
+
+  <div class="rs-two">
+    
+    <section class="rs-card" id="summary">
+      <h2>Professional Summary</h2>
+      <p class="rs-pre">Data analyst with six years of experience turning operational data into clear reports and dashboards.
+Experienced in SQL, Python and Excel, with a focus on data quality and stakeholder communication.</p>
+      
+    </section>
+
+    
+    <section class="rs-card" id="education">
+      <h2>Education</h2>
+      <dl class="rs-grid rs-grid-1">
+        <div><dt>Highest Education Level</dt><dd>Bachelor</dd></div>
+        <div><dt>Qualifications (as written in the resume)</dt><dd><p class="rs-pre rs-clip">Bachelor of Science in Statistics, 2018</p></dd></div>
+      </dl>
+    </section>
+  </div>
+
+  
+  <section class="rs-card" id="experience">
+    <h2>Work Experience</h2>
+    <dl class="rs-grid">
+      <div><dt>Latest Job Title</dt><dd><span class="rs-na">Not available</span></dd></div>
+      <div><dt>Experience Duration</dt><dd><span class="rs-na">Not available</span></dd></div>
+      <div><dt>Jobs (dated / total)</dt><dd><span class="rs-na">Not available</span></dd></div>
+    </dl>
+    
+      <p><span class="rs-na">Not available</span> <span class="rs-muted">— employment history is not extracted from uploaded PDFs (see Extraction Warnings).</span></p>
+    
+  </section>
+
+  
+  <section class="rs-card" id="extracted-skills">
+    <h2>Extracted Skills <span class="rs-count">12</span></h2>
+    <p class="rs-muted">Skills as found in the resume, before ESCO normalization.</p>
+    <div class="rs-chips"><span class="rs-chip">and excel</span><span class="rs-chip">communication</span><span class="rs-chip">data analysis</span><span class="rs-chip">data analyst</span><span class="rs-chip">data quality</span><span class="rs-chip">experienced</span><span class="rs-chip">focus</span><span class="rs-chip">microsoft excel</span><span class="rs-chip">power bi</span><span class="rs-chip">project management</span><span class="rs-chip">python</span><span class="rs-chip">sql</span></div>
+    
+  </section>
+
+  
+  <section class="rs-card" id="esco-skills">
+    <h2>Normalized Skills (ESCO) <span class="rs-count">7</span></h2>
+    <p class="rs-muted">Accepted links to ESCO concepts (ESCO preferred labels). Only accepted skills are passed to job matching.</p>
+    <div class="rs-chips"><span class="rs-chip rs-chip-ok" title="http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d">Python (computer programming)</span><span class="rs-chip rs-chip-ok" title="http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742">SQL</span><span class="rs-chip rs-chip-ok" title="http://data.europa.eu/esco/skill/15d76317-c71a-4fa2-aadc-2ecc34e627b7">communication</span><span class="rs-chip rs-chip-ok" title="http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1">data visualisation software</span><span class="rs-chip rs-chip-ok" title="http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388">project management</span><span class="rs-chip rs-chip-ok" title="http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833">statistics</span><span class="rs-chip rs-chip-ok" title="http://data.europa.eu/esco/skill/1973c966-f236-40c9-b2d4-5d71a89019be">use spreadsheets software</span></div>
+    
+
+    <details id="skill-details" class="rs-details">
+      <summary class="rs-btn rs-btn-outline rs-btn-sm">View Skill Details</summary>
+      <div class="rs-table-wrap"><table class="rs-table">
+        <thead><tr><th>Resume expression</th><th>Status</th><th>ESCO preferred label</th><th>Method</th><th>Score</th><th>ESCO URI / candidates</th></tr></thead>
+        <tbody>
+        
+          <tr><td>python</td><td><span class="rs-badge rs-badge-ok">Accepted</span></td><td>Python (computer programming)</td>
+              <td>exact</td><td>100</td><td class="rs-uri">http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d</td></tr>
+        
+          <tr><td>sql</td><td><span class="rs-badge rs-badge-ok">Accepted</span></td><td>SQL</td>
+              <td>exact_preferred</td><td>100</td><td class="rs-uri">http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742</td></tr>
+        
+          <tr><td>communication</td><td><span class="rs-badge rs-badge-ok">Accepted</span></td><td>communication</td>
+              <td>exact</td><td>100</td><td class="rs-uri">http://data.europa.eu/esco/skill/15d76317-c71a-4fa2-aadc-2ecc34e627b7</td></tr>
+        
+          <tr><td>power bi</td><td><span class="rs-badge rs-badge-ok">Accepted</span></td><td>data visualisation software</td>
+              <td>exact</td><td>100</td><td class="rs-uri">http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1</td></tr>
+        
+          <tr><td>project management</td><td><span class="rs-badge rs-badge-ok">Accepted</span></td><td>project management</td>
+              <td>exact_preferred</td><td>100</td><td class="rs-uri">http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388</td></tr>
+        
+          <tr><td>data analysis</td><td><span class="rs-badge rs-badge-ok">Accepted</span></td><td>statistics</td>
+              <td>exact</td><td>100</td><td class="rs-uri">http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833</td></tr>
+        
+          <tr><td>microsoft excel</td><td><span class="rs-badge rs-badge-ok">Accepted</span></td><td>use spreadsheets software</td>
+              <td>curated_bridge</td><td>100</td><td class="rs-uri">http://data.europa.eu/esco/skill/1973c966-f236-40c9-b2d4-5d71a89019be</td></tr>
+        
+        
+          <tr><td>and excel</td><td><span class="rs-badge rs-badge-muted">Unmapped</span></td>
+              <td><span class="rs-na">Not available</span></td><td>none</td><td>Not available</td><td class="rs-uri"><span class="rs-na">Not available</span></td></tr>
+        
+          <tr><td>data analyst</td><td><span class="rs-badge rs-badge-muted">Unmapped</span></td>
+              <td><span class="rs-na">Not available</span></td><td>none</td><td>Not available</td><td class="rs-uri"><span class="rs-na">Not available</span></td></tr>
+        
+          <tr><td>data quality</td><td><span class="rs-badge rs-badge-muted">Unmapped</span></td>
+              <td><span class="rs-na">Not available</span></td><td>none</td><td>Not available</td><td class="rs-uri"><span class="rs-na">Not available</span></td></tr>
+        
+          <tr><td>experienced</td><td><span class="rs-badge rs-badge-muted">Unmapped</span></td>
+              <td><span class="rs-na">Not available</span></td><td>none</td><td>Not available</td><td class="rs-uri"><span class="rs-na">Not available</span></td></tr>
+        
+          <tr><td>focus</td><td><span class="rs-badge rs-badge-muted">Unmapped</span></td>
+              <td><span class="rs-na">Not available</span></td><td>none</td><td>Not available</td><td class="rs-uri"><span class="rs-na">Not available</span></td></tr>
+        
+        </tbody>
+      </table></div>
+      <p class="rs-muted">Statuses come from the operational resume–ESCO mapping (Section 3.7.2). Ambiguous and unresolved
+        expressions are not turned into accepted skills.</p>
+    </details>
+  </section>
+
+  
+  <section class="rs-card" id="warnings">
+    <h2>Extraction Warnings <span class="rs-count">3</span></h2>
+    <ul class="rs-warnings">
+      <li><svg class="rs-icon rs-icon-warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <div><strong>Professional title</strong><span>The professional title could not be extracted automatically from the uploaded PDF (the validated title rule reads the structured HTML of the evaluation dataset).</span></div></li>
+      <li><svg class="rs-icon rs-icon-warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <div><strong>Professional title</strong><span>The professional title used for job matching was provided by you and was not automatically extracted from your resume.</span></div></li>
+      <li><svg class="rs-icon rs-icon-warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <div><strong>Work experience</strong><span>Employment history, dates and experience duration are not extracted from uploaded PDFs. The validated extraction depends on the structured HTML of the evaluation dataset, so these fields are shown as Not available instead of being guessed.</span></div></li></ul>
+    
+  </section>
+
+  <div class="rs-actions rs-actions-end">
+    <form method="post" action="/resume/reset"><button class="rs-btn rs-btn-outline" type="submit">Upload Another Resume</button></form>
+    <a class="rs-btn rs-btn-outline" href="#skill-details" onclick="document.getElementById('skill-details').open = true">View Skill Details</a>
+    <form method="post" action="/resume/find-jobs">
+      <button class="rs-btn rs-btn-primary" type="submit" >Find Job Matches</button>
+    </form>
+  </div>
+  
+</div>
+</main>
+  
+</body>
+</html>

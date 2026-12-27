@@ -1,0 +1,47 @@
+{
+  "false_positives": 879,
+  "judgeable_resumes": 90,
+  "by_indicator_bucket": {
+    "A. granularity / near-variant of a reference label": 46,
+    "B. listed in the resume skills section but not in the reference": 218,
+    "C. spotted in other text via fuzzy match": 127,
+    "D. spotted in other text via exact/bridge match": 488
+  },
+  "by_route": {
+    "spotted": 643,
+    "explicit,spotted": 223,
+    "explicit": 13
+  },
+  "by_method": {
+    "exact": 560,
+    "fuzzy": 319
+  },
+  "by_reuse_level": {
+    "cross-sector": 523,
+    "sector-specific": 206,
+    "transversal": 123,
+    "occupation-specific": 26,
+    "": 1
+  },
+  "fp_from_resumes_with_reference_ABSENT": 0,
+  "fp_per_resume_median": 9,
+  "share_of_fp_in_top10_resumes": 0.228,
+  "top_fp_labels": {
+    "use spreadsheets software": 43,
+    "use word processing software": 37,
+    "manage budgets": 35,
+    "communication": 25,
+    "use microsoft office": 23,
+    "comply with regulations": 20,
+    "manage payroll": 18,
+    "solve problems": 18,
+    "use presentation software": 18,
+    "work in teams": 16,
+    "recruit employees": 15,
+    "project management": 14,
+    "economics": 12,
+    "database": 10,
+    "customer service": 9
+  },
+  "note": "Indicators from objective attributes, not a manual classification. Buckets are assigned in order A>B>C>D."
+}

@@ -1,0 +1,13 @@
+check_id,description,actual,expected,status
+HANDOFF_01,Runtime job records,123842,123842,PASS
+HANDOFF_02,Runtime job IDs unique,123842,123842,PASS
+HANDOFF_03,Original job ordering preserved,True,True,PASS
+HANDOFF_04,Runtime job values preserved,True,True,PASS
+HANDOFF_05,Corrected resume profiles,2481,2481,PASS
+HANDOFF_06,Corrected resume IDs unique,2481,2481,PASS
+HANDOFF_07,Corrected eligible resumes,2476,2476,PASS
+HANDOFF_08,Corrected resume ordering preserved,True,True,PASS
+HANDOFF_09,Corrected skill sets preserved,0,0,PASS
+HANDOFF_10,Historical resume records,2481,2481,PASS
+HANDOFF_11,Historical profiles unchanged,True,True,PASS
+HANDOFF_12,Corrected occupational files exported,2,2,PASS

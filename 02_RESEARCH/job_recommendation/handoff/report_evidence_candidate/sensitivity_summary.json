@@ -1,0 +1,16 @@
+{
+  "release_status": "PENDING_TEAM_APPROVAL",
+  "resume_processing_version": "v1.2",
+  "sample_size": 40,
+  "job_universe": 123842,
+  "configurations": 18,
+  "grid_unique_pairs": 527,
+  "unjudged_pairs": 2,
+  "metric_rows": 1440,
+  "qa_passed": 18,
+  "sample_sha256": "e9451c79f88404931531a08de3d75b38f199930dd13ed7675083a3f72507d8b9",
+  "direct_sha256": "4a6c59b352d78f571330be10cda84d2f785f3bd2f4fa4d40ecca4539d3dc3388",
+  "runtime_manifest_sha256": "c50defeaf16676dc0e2ab7ed961df45274866c4e08341246854ba0442b2cd2f2",
+  "original_configuration": "alpha=0.7|k=3",
+  "limitation": "Proxy labels, not human relevance. Common ideal DCG pool from union of 18 settings; nDCG denominator can differ from Module 04 six-variant pool. Skill coverage averaged within each resume then across observed resumes. No automatic change to operational settings."
+}

@@ -1,0 +1,14 @@
+# Local research data and generated outputs
+*.csv
+*.csv.gz
+*.xlsx
+*.xls
+*.pkl
+*.parquet
+*.zip
+*.log
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+.env

@@ -1,0 +1,37 @@
+﻿case,ID,job_order,title_raw,start_text,end_text,end_source,is_current,date_status,duration_months
+hyphen_end_dates,15906625,0,Accountant,Aug 2013,Current,html,True,ok,53.0
+hyphen_end_dates,15906625,1,Accountant,Aug 2009,Feb 2013,html,False,ok,43.0
+hyphen_end_dates,15906625,2,Accountant,Jan 2006,Apr 2008,html,False,ok,28.0
+hyphen_end_dates,15906625,3,Accountant,Jan 2003,Aug 2004,html,False,ok,20.0
+hyphen_end_dates,15906625,4,Accountant,Aug 2013,Current,html,True,ok,53.0
+hyphen_end_dates,15906625,5,Accountant,Aug 2009,Feb 2013,html,False,ok,43.0
+hyphen_end_dates,15906625,6,Accountant,Jan 2006,Apr 2008,html,False,ok,28.0
+hyphen_end_dates,15906625,7,Accountant,Jan 2003,Aug 2004,html,False,ok,20.0
+end_recovered_from_pdf_text,31111279,1,Project Manager /Application Systems Analyst III,06/2004,06/2008,pdf_text,False,ok,49.0
+end_recovered_from_pdf_text,25729119,8,Administrative and Financial Assistant,June 1996,December 2000,pdf_text,False,ok,55.0
+reversed_dates_excluded,39081840,2,Human Resources Communications Executive,04/2012,02/2012,html,False,end_before_start,-1.0
+reversed_dates_excluded,34511655,1,Mac Operator/Prepress/Plating Specialist,07/2011,06/2011,html,False,end_before_start,0.0
+reversed_dates_excluded,26480367,2,Information Technology Specialist,08/2010,09/2006,html,False,end_before_start,-46.0
+reversed_dates_excluded,19556300,1,ELA Teacher,08/2016,06/2016,html,False,end_before_start,-1.0
+reversed_dates_excluded,17481570,1,Teacher Assistant,09/2014,06/2014,html,False,end_before_start,-2.0
+reversed_dates_excluded,17021141,1,PH Patient Service Representative Supervisor,November 2015,September 2015,html,False,end_before_start,-1.0
+reversed_dates_excluded,30741799,2,Social work Intern,September 2015,May 2015,html,False,end_before_start,-3.0
+reversed_dates_excluded,30741799,3,Social Worker Intern,September 2015,May 2015,html,False,end_before_start,-3.0
+reversed_dates_excluded,76530505,6,Help Lead Teacher,04/1998,04/1997,html,False,end_before_start,-11.0
+reversed_dates_excluded,12674256,3,Night Auditor,09/2009,07/2009,html,False,end_before_start,-1.0
+reversed_dates_excluded,18264694,8,,January 1993,June 1983,html,False,end_before_start,-114.0
+reversed_dates_excluded,87118391,2,Senior Corporate Travel Consultant,September 2017,April 2008,html,False,end_before_start,-112.0
+reversed_dates_excluded,34303500,3,Receptionist,09/2008,04/2005,html,False,end_before_start,-40.0
+reversed_dates_excluded,16280971,0,Sales Rep,05/2017,04/1993,html,False,end_before_start,-288.0
+reversed_dates_excluded,31162167,2,Marketing Intern,10/2017,04/2017,html,False,end_before_start,-5.0
+reversed_dates_excluded,91318828,1,,08/2014,01/2014,html,False,end_before_start,-6.0
+reversed_dates_excluded,24533931,1,Recruiting Assistant,Oct 2016,May 2016,html,False,end_before_start,-4.0
+reversed_dates_excluded,15746146,0,Men's Sr Designer - Freelance,March 2016,February 2012,html,False,end_before_start,-48.0
+reversed_dates_excluded,70750649,7,Marketing Intern,11/2007,04/2007,html,False,end_before_start,-6.0
+reversed_dates_excluded,24989856,1,CASHIER,09/2014,04/2014,html,False,end_before_start,-4.0
+reversed_dates_excluded,23497307,1,Sr. Project Manager,07/2017,03/2017,html,False,end_before_start,-3.0
+reversed_dates_excluded,23497307,3,Sr. Project Manager,07/2017,03/2017,html,False,end_before_start,-3.0
+reversed_dates_excluded,53640713,2,November,04/2009,01/2009,html,False,end_before_start,-2.0
+reversed_dates_excluded,15289348,1,Corporate Tax Analyst,January 2011,November 2010,html,False,end_before_start,-1.0
+reversed_dates_excluded,21782152,0,Project Coordinator – Construction Side,September 2014,May 2014,html,False,end_before_start,-3.0
+reversed_dates_excluded,25923361,1,"Curriculum Specialist, English Language Arts",01/2015,01/2012,html,False,end_before_start,-35.0

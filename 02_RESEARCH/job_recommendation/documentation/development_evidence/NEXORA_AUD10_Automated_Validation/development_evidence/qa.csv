@@ -1,0 +1,13 @@
+check,actual,expected,status
+Source rows,878724,878724,PASS
+Unique relationship pairs,0,0,PASS
+Reference concepts,13939,13939,PASS
+Unknown ESCO URIs,0,0,PASS
+Job universe,123842,123842,PASS
+Unknown relationship job IDs,0,0,PASS
+Jobs with links,119626,119626,PASS
+Scanned relationships,878724,878724,PASS
+Generic digital area rows,84,84,PASS
+Exact exclusion set agreement,True,True,PASS
+Skill-gap accepted relations,878640,878640,PASS
+Evidence rows,878724,878724,PASS

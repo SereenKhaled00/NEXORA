@@ -1,0 +1,30 @@
+{
+    "occupational_mapping": {
+        "archive": null,
+        "file": "NEXORA_GP2_Final_Confirmed_Mapping_20261119.csv"
+    },
+    "job_profiles": {
+        "archive": "NEXORA_Operational_V2_OPTION_B_FINAL_CORRECTED_HANDOFF.zip",
+        "file": "05_Operational_V2_Release_Candidate/02_Inputs/job_profiles_with_esco_onet.csv"
+    },
+    "job_skill_relationships": {
+        "archive": "NEXORA_Operational_V2_OPTION_B_FINAL_CORRECTED_HANDOFF.zip",
+        "file": "05_Operational_V2_Release_Candidate/02_Inputs/linkedin_esco_job_skill_relations_CONFIRMED.csv"
+    },
+    "corrected_resume_profiles": {
+        "archive": "16_v1_2_FOR_TEAM.zip",
+        "file": "16_v1_2_FOR_TEAM/DATA_v1_2/resume_profiles.csv"
+    },
+    "corrected_resume_skill_profiles": {
+        "archive": "16_v1_2_FOR_TEAM.zip",
+        "file": "16_v1_2_FOR_TEAM/DATA_v1_2/resume_esco_skill_profiles.csv"
+    },
+    "corrected_resume_onet_titles": {
+        "archive": "16_v1_2_FOR_TEAM.zip",
+        "file": "16_v1_2_FOR_TEAM/DATA_v1_2/resume_onet_titles.csv"
+    },
+    "corrected_resume_jobs_onet": {
+        "archive": "16_v1_2_FOR_TEAM.zip",
+        "file": "16_v1_2_FOR_TEAM/DATA_v1_2/resume_jobs_onet.csv"
+    }
+}

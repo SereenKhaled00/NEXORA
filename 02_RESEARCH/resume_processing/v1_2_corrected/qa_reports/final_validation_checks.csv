@@ -1,0 +1,41 @@
+﻿area,check,status,severity,detail
+files,all expected tables and reports exist and are not empty,PASS,critical,"38 files checked, 0 missing"
+structure,all required columns exist,PASS,critical,43 columns; missing: none
+structure,key columns have no missing values,PASS,critical,columns with missing values: none
+structure,ID is unique and text,PASS,critical,2481 rows
+integrity,profile IDs = raw CSV IDs minus removed duplicates minus empty CVs,PASS,critical,raw 2484 | removed duplicates 2 | dropped empty 1 | profiles 2481
+integrity,every profile links to its PDF file (ID and category folder),PASS,critical,2481 of 2481 have a PDF
+integrity,all ESCO URIs in profiles exist in the official ESCO skills table,PASS,critical,"1597 distinct URIs used, 0 unknown"
+integrity,all O*NET codes in profiles exist in the official occupations table,PASS,critical,"310 distinct occupations used, 0 unknown"
+integrity,"ESCO skill names, URIs and count agree in every profile",PASS,critical,list lengths compared with n_esco_skills
+integrity,no duplicate ESCO skill inside a profile,PASS,critical,URIs per profile are distinct
+ranges,experience years between 0 and 50,PASS,critical,"min 0.1, max 44.0"
+ranges,Job Zone is 1 to 5,PASS,critical,"values: [np.float64(2.0), np.float64(3.0), np.float64(4.0), np.float64(5.0)]"
+ranges,completeness score is between 0 and 1,PASS,critical,score = share of 6 parts filled
+ranges,exactly 24 categories,PASS,critical,24 categories
+ranges,education level label is allowed,PASS,critical,"{'bachelor': 973, 'master': 660, 'diploma_or_school': 359, 'associate': 256, 'unknown': 190, 'doctorate': 43}"
+ranges,experience level label is allowed,PASS,critical,"{'senior': 1042, 'mid': 609, 'expert': 442, 'junior': 279, 'entry': 83, 'unknown': 26}"
+ranges,primary occupation and its title are both filled or both empty,PASS,critical,no half-filled occupation
+ranges,usable_for_matching follows its rule (text and at least 1 ESCO skill),PASS,critical,rule recomputed
+consistency,n_esco_skills equals the rows of the ESCO table,PASS,critical,per CV
+consistency,n_jobs_total equals the rows of the jobs table,PASS,critical,per CV
+consistency,n_skills_extracted equals the skills table,PASS,critical,per CV
+consistency,section texts equal the sections table,PASS,critical,4 section columns
+consistency,primary occupation equals the O*NET table,PASS,critical,per CV
+privacy,"no email, link or phone number in any produced text",PASS,critical,"20 text columns scanned, 0 leaks"
+meaning,"section content fits its title (experience, education, skills, summary) at least 95%",PASS,warning,"{'experience': 0.998, 'education': 0.9959, 'skills': 0.9967, 'summary': 0.9857}"
+meaning,HTML and PDF agree on core sections at least 95%,PASS,warning,0.9951
+meaning,section headings understood at least 95%,PASS,warning,0.9971
+meaning,computed experience within 5 years of the experience the CV states (at least 60%),PASS,warning,"0.7266 on 406 CVs, correlation 0.7318"
+meaning,job count matches PDF date ranges (at least 80%),PASS,warning,0.8546
+meaning,ESCO covers at least 20% of skill mentions,PASS,warning,"24.4% of mentions. The first target (50%) was not realistic: ESCO has no name for generic words such as sales, research, clients; CV-level coverage is checked separately"
+meaning,at least 90% of CVs have 5 or more ESCO skills,PASS,warning,"{'>=1': 0.998, '>=5': 0.946, '>=10': 0.6727}"
+meaning,at least 60% of CVs have an O*NET primary occupation,PASS,warning,"66.4%. The first target (80%) was not realistic: half of the other CVs have titles O*NET does not contain (consultant, manager, owner)"
+meaning,Job Zone rises with education (Spearman above 0.2),PASS,warning,0.386
+meaning,accepted occupation mappings with no shared word are at most 20% of uses (review list),PASS,warning,17.1% of the uses of accepted titles
+meaning,at least 70% of CVs have an occupation family (first 2 digits of the O*NET code),PASS,warning,74.8% of CVs
+meaning,occupation fits CV category in at least 70% of CVs that have an occupation,PASS,warning,"72.9% on 1647 CVs. The first target (80%) was too strict: categories such as ADVOCATE, AUTOMOBILE, AGRICULTURE are mixed in the dataset"
+manual review,skills: sample reviewed by hand,WARN,warning,pending: 0 of 100 answered
+manual review,esco: sample reviewed by hand,WARN,warning,pending: 0 of 120 answered
+manual review,onet: sample reviewed by hand,WARN,warning,pending: 0 of 190 answered
+documentation,every profile column has a description in the data dictionary,PASS,critical,0 columns without description

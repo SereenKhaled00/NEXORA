@@ -1,0 +1,19 @@
+check,status
+Hybrid keys reproduce Module 01,PASS
+Hybrid score reproduction,PASS
+eligible population,PASS
+sample cohorts eligible,PASS
+six variants,PASS
+unique pairs,PASS
+ranks consecutive and max five,PASS
+title threshold,PASS
+known job IDs,PASS
+final diversity caps,PASS
+final-only ablation unchanged,PASS
+480 comparative metric records,PASS
+80 standalone metric records,PASS
+grades valid,PASS
+pooled labels cover all comparative pairs,PASS
+all proxy metrics bounded,PASS
+36 paired intervals,PASS
+zero final diversity differences,PASS

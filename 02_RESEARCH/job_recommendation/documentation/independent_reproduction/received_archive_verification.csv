@@ -1,0 +1,16 @@
+check,status,detail
+Source archive CRC,PASS,All ZIP entries read successfully
+Comparison target coverage,PASS,45 unique paths match expected outputs
+Recorded comparison status and normalized hashes,PASS,45/45 rows PASS and byte_identical=True; expected normalized hashes agree with staged reference
+Runner completion,PASS,"7 stages, 45/45 comparisons"
+Direct byte-hash verification of attached comparison files,PASS,"17/17 supplied comparison targets match expected raw hashes; remaining 28 are verified via runner log, not attached raw files. Differences: []"
+Report evidence manifest,PASS,14/14 files match size and SHA-256
+Final QA,PASS,44/44 PASS
+Comparative QA,PASS,18/18 PASS
+Sensitivity QA,PASS,18/18 PASS
+Python runtime,PASS,Python 3.12.4 in staged .venv; Windows-11-10.0.26300-SP0
+Pinned dependencies,PASS,6 direct runtime pins match environment and pip freeze
+Sensitivity tables against regenerated data,PASS,"36/36 rows, all four metrics at displayed precision. Differences: []"
+Confidence interval tables against regenerated data,PASS,36/36 intervals and mean differences at displayed precision. Differences: []
+Comparative per-resume records,PASS,560 records expected 560
+Sensitivity per-resume records,PASS,1440 records expected 1440

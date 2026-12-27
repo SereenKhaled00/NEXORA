@@ -1,0 +1,3 @@
+# Sereen — protocol decision (reported in conversation)
+
+Sereen explicitly approved **RQ2 Annotation Protocol v2**. Approved details: 120 resumes in 24 categories, 60 first reviews each for Layan and Salma, 36 cross independent double reviews, ESCO-standardized canonical preferred-label matching (not raw skill extraction), literal strict date matching and whole employment-record matching, field statuses NOT_REVIEWED/PRESENT/ABSENT/AMBIGUOUS/UNREADABLE/UNKNOWN_EDUCATION, documented exclusions, and SHA-256 verification of reviewer packages. This is not approval of individual GT judgments or final RQ2 accuracy metrics.

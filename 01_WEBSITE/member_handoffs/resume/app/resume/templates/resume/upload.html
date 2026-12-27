@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Upload Your Resume · NEXORA{% endblock %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="{{ url_for('resume.static', filename='resume/resume.css') }}">{% endblock %}
+{% block content %}
+<div class="rs-page">
+  <header class="rs-header">
+    <h1>Upload Your Resume</h1>
+    <p>Add your resume to create your profile and get personalized recommendations.</p>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="rs-alert rs-alert-{{ cat }}" role="status">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+  {% if engine_error %}<div class="rs-alert rs-alert-error" role="alert">Resume processing is not available: {{ engine_error }}</div>{% endif %}
+  {% if error %}<div class="rs-alert rs-alert-error" role="alert" data-error="{{ error_code }}">{{ error }}</div>{% endif %}
+
+  <section class="rs-card">
+    <form id="rs-upload-form" method="post" action="{{ url_for('resume.upload_post') }}" enctype="multipart/form-data" novalidate>
+      <label id="rs-dropzone" class="rs-dropzone" for="rs-file">
+        <svg class="rs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13v8"/><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="m8 17 4-4 4 4"/></svg>
+        <strong>Drag and drop your resume here</strong>
+        <span>or click to browse</span>
+        <span class="rs-btn rs-btn-gold" role="button">
+          <svg class="rs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          Choose File (PDF)
+        </span>
+        <small>PDF only · Max size: {{ max_mb }} MB</small>
+        <input id="rs-file" name="resume_file" type="file" accept="application/pdf,.pdf" hidden data-max-bytes="{{ max_mb * 1024 * 1024 }}">
+      </label>
+
+      <div id="rs-selected" class="rs-selected" hidden>
+        <svg class="rs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+        <span id="rs-file-name"></span><span id="rs-file-size" class="rs-muted"></span>
+        <button type="button" id="rs-remove" class="rs-btn rs-btn-outline rs-btn-sm">Remove File</button>
+      </div>
+      <p id="rs-client-error" class="rs-alert rs-alert-error" role="alert" hidden></p>
+
+      <div class="rs-actions">
+        <button type="submit" id="rs-analyze" class="rs-btn rs-btn-primary" disabled>
+          <span class="rs-btn-label">Analyze Resume</span>
+          <span class="rs-spinner" aria-hidden="true" hidden></span>
+        </button>
+      </div>
+      <p id="rs-loading" class="rs-muted" role="status" hidden>Processing your resume. This can take a few seconds…</p>
+    </form>
+
+    <div class="rs-or"><span>OR</span></div>
+
+    <form method="post" action="{{ url_for('resume.demo_select') }}" class="rs-demo-form">
+      <label for="rs-demo" class="rs-label">Demo resumes (anonymised, from the evaluation dataset)</label>
+      <div class="rs-demo-row">
+        <select id="rs-demo" name="demo_id" required>
+          {% for rid, cat, case in demos %}<option value="{{ rid }}">{{ cat }} · {{ case }} (ID {{ rid }})</option>{% endfor %}
+        </select>
+        <button type="submit" class="rs-btn rs-btn-outline">
+          <svg class="rs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+          Use a Demo Resume
+        </button>
+      </div>
+      <small class="rs-muted">Demo mode shows the precomputed results of the approved data snapshot (v1.2); nothing is re-extracted.</small>
+    </form>
+
+    <div class="rs-privacy">
+      <svg class="rs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+      <div><strong>How we handle your data.</strong>
+        Your PDF is processed on this server only to build your profile. The file is not saved, the resume text is not
+        stored in cookies or logs, and the profile is deleted when you upload another resume or after one hour.</div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}{{ super() }}<script src="{{ url_for('resume.static', filename='resume/resume.js') }}"></script>{% endblock %}

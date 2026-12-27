@@ -1,0 +1,122 @@
+{
+  "id_check": {
+    "text": {
+      "rows": 2481,
+      "unique": true,
+      "same_ids_as_sections": true
+    },
+    "sections": {
+      "rows": 2481,
+      "unique": true,
+      "same_ids_as_sections": true
+    },
+    "skills": {
+      "rows": 2481,
+      "unique": true,
+      "same_ids_as_sections": true
+    },
+    "esco_cv": {
+      "rows": 2481,
+      "unique": true,
+      "same_ids_as_sections": true
+    },
+    "exp": {
+      "rows": 2481,
+      "unique": true,
+      "same_ids_as_sections": true
+    },
+    "onet": {
+      "rows": 2481,
+      "unique": true,
+      "same_ids_as_sections": true
+    }
+  },
+  "education_level": {
+    "bachelor": 973,
+    "master": 660,
+    "diploma_or_school": 359,
+    "associate": 256,
+    "unknown": 190,
+    "doctorate": 43
+  },
+  "experience_level": {
+    "senior": 1042,
+    "mid": 609,
+    "expert": 442,
+    "junior": 279,
+    "entry": 83,
+    "unknown": 26
+  },
+  "profile_status": {
+    "complete": 1367,
+    "partial": 1114
+  },
+  "part_filled_share": {
+    "has_summary": 0.9,
+    "has_skills": 1.0,
+    "has_esco_skills": 0.998,
+    "has_experience": 0.9895,
+    "has_occupation": 0.6638,
+    "has_education": 0.9234
+  },
+  "usable_for_matching": 2476,
+  "validation": {
+    "rows": 2481,
+    "id_unique": true,
+    "same_ids_as_sections": true,
+    "esco_uri_count_matches": 0,
+    "esco_name_count_matches": 0,
+    "negative_experience": 0,
+    "experience_over_50_years": 0,
+    "contact_leaks": 0
+  },
+  "job_zone_vs_education_spearman": 0.386,
+  "job_zone_vs_experience_spearman": 0.184,
+  "profiles": 2481,
+  "columns": 43,
+  "column_names": [
+    "ID",
+    "Category",
+    "source_used",
+    "header_title",
+    "summary_section",
+    "skills_section",
+    "experience_section",
+    "education_section",
+    "education_level",
+    "education_level_num",
+    "normalized_resume",
+    "model_resume",
+    "skills_extracted",
+    "n_skills_extracted",
+    "n_esco_skills",
+    "esco_skill_uris",
+    "esco_skills",
+    "total_experience_years",
+    "experience_level",
+    "n_jobs_total",
+    "n_jobs_dated",
+    "has_current_job",
+    "latest_title",
+    "latest_title_norm",
+    "experience_status",
+    "primary_onet_soc",
+    "primary_onet_title",
+    "primary_job_zone",
+    "occupation_source",
+    "distinct_onet_socs",
+    "share_jobs_mapped",
+    "primary_onet_group",
+    "primary_onet_group_title",
+    "group_source",
+    "has_summary",
+    "has_skills",
+    "has_esco_skills",
+    "has_experience",
+    "has_occupation",
+    "has_education",
+    "profile_completeness",
+    "profile_status",
+    "usable_for_matching"
+  ]
+}

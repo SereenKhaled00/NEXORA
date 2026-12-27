@@ -1,0 +1,17 @@
+{
+    "freeze_time":  "2026-12-25T19:24:06+03:00",
+    "note":  "Rules, code and decisions frozen BEFORE any score was computed. Automated rule-based step; not human adjudication.",
+    "files":  {
+                  "RULES_AUD04_AUTOMATED_v1.md":  "2cbe542baf2184721a46eb29d3c419b155617c6264a61abf1cfa552a03a78e0c",
+                  "code/aud04_automated_adjudication.py":  "9d5af45b300962f35d6e99fed05dceb48a5a2d1ce81dc53a0b01ff81cae44246",
+                  "code/aud04_score.py":  "8a2ffb942c32f1222b611bd2301583e4f0fee7f5e0caca3be7ba189cc3dc6e3d",
+                  "code/rq2_shared_v2.py":  "85ea751ba4e7dc6c6c64e4464552922fac2c998e69ed2311764003d5fbbceb32",
+                  "results/AUD04_FIELD_DECISIONS.csv":  "8082b1ee5aa2b99925e74586421d8bdcabdede2ce0c3e0b40d239a7b8cd15eb5",
+                  "results/AUD04_ITEM_DECISIONS.csv":  "5c1193ca1d2fdc44a7f283d9b12620fbbd4034490c72d08d58c614d58e602325",
+                  "results/AUD04_RULE_CONTROLS.csv":  "8e5c3605e2b1be0626db8b690ffe6e4d058f854860b9d31bce1a17034b6e134f",
+                  "results/REFERENCE_120_WITH_36_AUTOMATED_ADJUDICATED.csv":  "8fd0c789a81ed265fe476eb95778d1952a9942bcf87cd0f839c60fcb9187bcc2"
+              },
+    "reference_sha256":  "a500ee7dc10c8fb9d82fe4b59bb0d09d66cdba03d9ebd6862034294471e15f5a",
+    "predictions_sha256":  "c49ac83b119ad0a7c5ec519b2d1046dce511857bd06161edfd1a7589e507cc37",
+    "esco_skills_en_sha256":  "d03b10efca94b4bcfa260a992cfde89c375f0fa12095d6662a663cfd2f9f2950"
+}

@@ -1,0 +1,56 @@
+{
+  "freeze_date": "2026-11-20",
+  "protocol_revision": "2026-11-20-RQ2-v2-policy-clarifications",
+  "source_archive_name": "maymona_for_the_group_WITH_DATA(1).zip",
+  "original_archive_sha256": "a428bc07d4574da6e68c6ab6206be35bbea54d2fcd466ca34a4cd1eb71567e1c",
+  "original_extraction_notebook_sha256_verified_against_zip": {
+    "maymona_work/notebooks/2_Text_Preprocessing.ipynb": "9644b26fbec107b41d7c996dd3c9bae1e427af2ddb54346feaba38aa3db2f5d9",
+    "maymona_work/notebooks/1_EDA_Resume_Dataset.ipynb": "ce31ae890012d01fc5a9a52add4353bc2e5248e81760ab66b12e7120c8cc0aca",
+    "maymona_work/notebooks/9_Final_Resume_Data_Validation.ipynb": "fdd8f781f29a7808e02a129b046174ab96fce5eb3770bc409177ce048f2d3c72",
+    "maymona_work/notebooks/5_Experience_Extraction.ipynb": "dbaa893db7d9f94c570f984c56281fc89ccbe6fe190712df12a80425f22388f5",
+    "maymona_work/notebooks/3_Resume_Parsing.ipynb": "4569e5254f00837631dc6db4fb8678749cb6baa128ce9e252f3fdbee032e23c9",
+    "maymona_work/notebooks/7_ONET_Job_Title_Mapping.ipynb": "5ad79504880e3c14d337fdc583167f1dd2d1a59a4500de039a424b6cf82b980d",
+    "maymona_work/notebooks/4_Skill_Extraction.ipynb": "c88e7ae8b77adb7d3a923831827c2be4a3fedd32a30721ca8e294ee3ed07b1b5",
+    "maymona_work/notebooks/8_Resume_Profile_Integration.ipynb": "31ff885ede73f5fa84055427c850ea5f2c2cd61512b17a164bc06ffe732b2f6b",
+    "maymona_work/notebooks/6_Esco_Skill_Mapping.ipynb": "e8819ca0c6ca9e5f42d9ec698188ad966cb08368ba960cec9e4652da369ba9a9"
+  },
+  "original_input_output_tables_sha256_verified_against_zip": {
+    "maymona_work/raw/Resume_pdf.csv": "816a7cd985a9a41e3ce8d1e83cb7e1beb1e854a89c1cf1fd0d75494faaa0559d",
+    "maymona_work/reference/esco/Processed_Data/Skills_output/clean_skills.csv": "0d6375e04dda7c53f5596c1f8da434baebda66aa11e7ef6120b7af710b241d91",
+    "maymona_work/reference/esco/Processed_Data/Skills_output/skill_alias_lookup.csv": "1ba627973f69d42f42400b6dc4cb1794e9f4894bbc89b602a570f049f5bf3c0a",
+    "maymona_work/reference/onet/clean_occupation_data.csv": "6b14cec041a0e0f63f61eeb63dac0eb27b0dc7153440511bd268bcb4df52c321",
+    "maymona_work/reference/onet/clean_job_titles_data.csv": "ee62670676f170f834753bb985f95d74979083397a1cee7bcf4e36b58900652b",
+    "maymona_work/processed/resume_profiles.csv": "d6d70782b8f797584235cd9cf1ad578743df9b15fb21f469c169534814430fc6",
+    "maymona_work/processed/resume_esco_skills.csv": "a692f75c9462cd3f9105bf2d7f3c025ee359722ef888f13cdc2e6cdea46a80ce",
+    "maymona_work/processed/resume_jobs_onet.csv": "7ab4804244ad9ca9444ac7169184c75c69f4cb3f09fa98fc3a49687ca8d22de4"
+  },
+  "frozen_prediction_snapshot_filename": "FROZEN_SYSTEM_PREDICTIONS_DO_NOT_SHARE.csv",
+  "frozen_prediction_snapshot_sha256": "4655ad92a41cfa4b846a3d2618171a385a591aa5323f0997c801214d6af489da",
+  "prediction_snapshot_origin": "Existing RQ2 evaluation pipeline prepare() projection from frozen resume_profiles.csv, resume_jobs.csv and resume_esco_skills.csv, not a newly executed extraction run",
+  "prior_original_annotation_protocol_sha256": "ec167c9b9471c66e7dc513d9696167db4115bab1a9e6ad1ebd48d51b4ba26104",
+  "ESCO_reference_sha256": "e080c75a0236f9c58fc9dec4cf77e4053b50ae7103c1bcf3eeb81c2039aa208c",
+  "ESCO_alias_reference_from_original_zip_sha256": "1ba627973f69d42f42400b6dc4cb1794e9f4894bbc89b602a570f049f5bf3c0a",
+  "ESCO_skills_prediction_unique_labels": 464,
+  "ESCO_prediction_labels_missing_in_preferred_reference": 0,
+  "sample_unique_ids": 120,
+  "categories": 24,
+  "primary_split": {
+    "Layan": 60,
+    "Salma": 60
+  },
+  "secondary_split": {
+    "Layan": 18,
+    "Salma": 18
+  },
+  "note": "Source code and system predictions unchanged. Only human annotation field-status templates, matching policy, and evaluation/QA utilities updated.",
+  "disclosure": "Leader approval archive excludes model predictions; coordinator-only archive contains the SHA-locked prediction CSV. Reviewers receive neither predictions nor other reviewers’ answers.",
+  "additional_frozen_extraction_tables_sha256_verified_against_zip": {
+    "maymona_work/processed/resume_jobs.csv": "076d89a8dcbd0bdee415199f63c01e9e4c02d22a791e272f7f1eaf3ae949ee66",
+    "maymona_work/processed/resume_esco_skill_profiles.csv": "e1f1177fe2788f25b6255125702186326af5e3b5880fe3b31e01845e1356f707",
+    "maymona_work/processed/resume_jobs_onet.csv": "7ab4804244ad9ca9444ac7169184c75c69f4cb3f09fa98fc3a49687ca8d22de4"
+  },
+  "original_runner_and_dependencies_sha256_verified_against_zip": {
+    "maymona_work/run_all_notebooks.py": "df3f7f5a91bb48e58ae214f8aa358c2123eea735694a07f3b2f3defaa2fade4f",
+    "maymona_work/requirements.txt": "2e6e4a6d6217d9663507e5c67c4521c72d6995e5d114868f404303964816b771"
+  }
+}

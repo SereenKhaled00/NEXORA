@@ -1,0 +1,23 @@
+{
+  "sample_size": 120,
+  "sample_categories": 24,
+  "per_category": 5,
+  "primary_reviewers": {
+    "Layan": 60,
+    "Salma": 60
+  },
+  "secondary_reviewers": {
+    "Salma": 18,
+    "Layan": 18
+  },
+  "double_reviews": 36,
+  "independent_reviewer_assignments": true,
+  "reviewer_pdf_checksums_verified": 156,
+  "pdf_checksums_match_original_source": true,
+  "source_code_hashes_verified": 9,
+  "source_data_hashes_verified": 8,
+  "unique_standardized_ESCO_predicted_labels": 464,
+  "labels_not_in_ESCo_reference": 0,
+  "original_prediction_hash_reverified": true,
+  "reviewers_no_predictions": true
+}

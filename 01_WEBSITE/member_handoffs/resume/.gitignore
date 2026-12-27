@@ -1,0 +1,9 @@
+# never commit resume data, uploads or environments
+data/
+processed/
+02_FINAL_DATA/
+*.parquet
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

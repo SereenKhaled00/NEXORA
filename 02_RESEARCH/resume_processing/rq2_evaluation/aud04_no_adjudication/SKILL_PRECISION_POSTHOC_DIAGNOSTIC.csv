@@ -1,0 +1,5 @@
+﻿variant,tp,fp,fn,precision,recall,f1,status
+all predictions (reported system),299,879,18,0.254,0.943,0.400,reported
+explicit skills-section route only,286,236,31,0.548,0.902,0.682,post-hoc diagnostic - not a reported result
+exact ESCO match only (no fuzzy),299,560,18,0.348,0.943,0.509,post-hoc diagnostic - not a reported result
+explicit route AND exact match,286,48,31,0.856,0.902,0.879,post-hoc diagnostic - not a reported result

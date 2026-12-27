@@ -1,0 +1,12 @@
+# Resume module (Maymona) on top of the team base environment (Python 3.12.4)
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+scikit-learn==1.4.2
+Flask==3.1.3
+beautifulsoup4==4.15.0
+lxml==6.1.3
+rapidfuzz==3.14.6
+pymupdf==1.28.2
+pyarrow==17.0.0        # pyarrow>=18 needs numpy 2
+pytest==8.3.4          # tests only

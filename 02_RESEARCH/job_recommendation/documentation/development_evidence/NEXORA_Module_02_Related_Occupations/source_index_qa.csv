@@ -1,0 +1,11 @@
+check,status
+source records,PASS
+reference records,PASS
+all relationships in ONET reference,PASS
+all source job IDs known,PASS
+all source job mappings accepted,PASS
+related occupation equals accepted code,PASS
+source titles equal runtime normalized titles,PASS
+unique source occupation job keys,PASS
+unique opportunity ranks per relationship,PASS
+no self relationships,PASS

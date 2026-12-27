@@ -1,0 +1,7 @@
+check,actual,status
+historical proxy grades reproduced,716,PASS
+corrected sample hybrid key and score match,200,PASS
+corrected sample ranking rows,1200,PASS
+corrected sample unique pairs,506,PASS
+corrected sample metric rows,480,PASS
+corrected sample paired intervals,36,PASS

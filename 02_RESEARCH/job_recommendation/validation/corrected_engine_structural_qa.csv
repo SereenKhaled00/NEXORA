@@ -1,0 +1,14 @@
+check,status
+unique direct pairs,PASS
+unique evidence pairs,PASS
+direct evidence keys and ranks,PASS
+known job ids,PASS
+eligible resume ids,PASS
+status coverage,PASS
+status counts,PASS
+score range,PASS
+title threshold,PASS
+top k,PASS
+consecutive ranks,PASS
+title diversity,PASS
+unknown coverage undefined,PASS

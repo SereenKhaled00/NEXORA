@@ -1,0 +1,27 @@
+check_id,description,actual,expected,status
+HIST_01,Historical job records,123849,123849,PASS
+HIST_02,Historical unique IDs,123849,123849,PASS
+HIST_03,Operational unique IDs,123842,123842,PASS
+HIST_04,Legacy excluded jobs,7,7,PASS
+HIST_05,Unexpected operational IDs,0,0,PASS
+HIST_06,Legacy audit records,7,7,PASS
+HIST_07,Legacy ID set match,True,True,PASS
+HIST_08,Legacy out-of-scope records,7,7,PASS
+ONET_01,Cross-source aligned IDs,123842,123842,PASS
+ONET_02,gp2_mapping_status mismatches,0,0,PASS
+ONET_03,gp2_final_onet_soc_code mismatches,0,0,PASS
+ONET_04,gp2_final_occupation_title mismatches,0,0,PASS
+ONET_05,gp2_acceptance_basis mismatches,0,0,PASS
+ONET_06,Deterministic accepted,12223,12223,PASS
+ONET_07,Manual accepted,65,65,PASS
+ONET_08,Total accepted mappings,12288,12288,PASS
+ONET_09,Excluded mappings,111554,111554,PASS
+ONET_10,HOLD cases,8,8,PASS
+ONET_11,Exact unique matches,12213,12213,PASS
+ONET_12,Official exact matches,10,10,PASS
+ONET_13,Accepted mappings without code,0,0,PASS
+ONET_14,Excluded mappings with code,0,0,PASS
+ONET_15,Accepted job ID consistency,True,True,PASS
+ONET_16,HOLD cases accepted,0,0,PASS
+ONET_17,Accepted code alias mismatches,0,0,PASS
+ONET_18,ONET SOC code mismatches,0,0,PASS

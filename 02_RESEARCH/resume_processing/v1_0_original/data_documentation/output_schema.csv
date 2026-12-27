@@ -1,0 +1,50 @@
+﻿position,column,type,empty_or_null_share,source,meaning
+1,ID,string,0.0,notebooks + builder,Resume identifier (links CSV row and PDF file name)
+2,Category,string,0.0,notebooks + builder,"Profession label of the CV (descriptive only, never used for matching)"
+3,source_used,string,0.0,notebooks + builder,"Which text was the main one: csv, or pdf_fallback"
+4,header_title,string,0.0048,notebooks + builder,First line of the CV (the CV's own job title)
+5,summary_section,string,0.1,notebooks + builder,Text of the summary / profile section
+6,skills_section,string,0.0093,notebooks + builder,Text of the skills / highlights section
+7,experience_section,string,0.0012,notebooks + builder,Text of the experience section
+8,education_section,string,0.0093,notebooks + builder,Text of the education section
+9,education_level,string,0.0,notebooks + builder,"Highest degree found: doctorate, master, bachelor, associate, diploma_or_school, unknown"
+10,education_level_num,integer,0.0,notebooks + builder,Same as a number 0 to 5
+11,normalized_resume,string,0.0,notebooks + builder,Lowercase clean text with contacts masked
+12,model_resume,string,0.0,notebooks + builder,"Lowercase text without punctuation, for TF-IDF"
+13,skills_extracted,array<string>,0.0,notebooks + builder,"All skills found (explicit + spotted), normalized"
+14,n_skills_extracted,integer,0.0,notebooks + builder,Number of extracted skills
+15,n_esco_skills,integer,0.0,notebooks + builder,Number of skills mapped to ESCO
+16,esco_skill_uris,array<string>,0.0,notebooks + builder,ESCO skill URIs (same order as esco_skills)
+17,esco_skills,array<string>,0.0,notebooks + builder,Official ESCO skill names
+18,total_experience_years,number,0.0105,notebooks + builder,Total years of experience (overlaps merged)
+19,experience_level,string,0.0,notebooks + builder,"entry, junior, mid, senior, expert or unknown"
+20,n_jobs_total,integer,0.0,notebooks + builder,Number of jobs found
+21,n_jobs_dated,integer,0.0105,notebooks + builder,Jobs with valid dates
+22,has_current_job,boolean,0.0105,notebooks + builder,At least one job marked Current
+23,latest_title,string,0.0238,notebooks + builder,Title of the most recent job
+24,latest_title_norm,string,0.0238,notebooks + builder,"Same, normalized"
+25,experience_status,string,0.0,notebooks + builder,"ok, jobs_without_valid_dates or no_jobs_found"
+26,primary_onet_soc,string,0.3362,notebooks + builder,O*NET occupation code chosen for the CV
+27,primary_onet_title,string,0.3362,notebooks + builder,Official title of that occupation
+28,primary_job_zone,number (whole numbers 1-5),0.3543,notebooks + builder,Job Zone 1 to 5 of that occupation (preparation needed)
+29,occupation_source,string,0.0,notebooks + builder,"latest_job, header_title, most_frequent_job or none"
+30,distinct_onet_socs,string,0.337,notebooks + builder,All occupation codes found in the jobs of the CV
+31,share_jobs_mapped,number,0.002,notebooks + builder,Share of the CV's jobs that got an occupation
+32,primary_onet_group,string,0.2519,notebooks + builder,Occupation family: first 2 digits of the O*NET code (11 Management ... 55 Military)
+33,primary_onet_group_title,string,0.2519,notebooks + builder,Name of that occupation family
+34,group_source,string,0.0,notebooks + builder,"from_occupation, ambiguous_title_one_family or none"
+35,has_summary,boolean,0.0,notebooks + builder,Part filled: summary
+36,has_skills,boolean,0.0,notebooks + builder,Part filled: skills
+37,has_esco_skills,boolean,0.0,notebooks + builder,Part filled: ESCO skills
+38,has_experience,boolean,0.0,notebooks + builder,Part filled: experience with valid dates
+39,has_occupation,boolean,0.0,notebooks + builder,Part filled: O*NET occupation
+40,has_education,boolean,0.0,notebooks + builder,Part filled: education level
+41,profile_completeness,number,0.0,notebooks + builder,Share of the 6 parts that are filled (0 to 1)
+42,profile_status,string,0.0,notebooks + builder,"complete, partial or weak"
+43,usable_for_matching,boolean,0.0,notebooks + builder,True when the CV has a text and at least one ESCO skill
+44,cleaned_text,string,0.0,builder only,"Builder only: cleaned text (case kept, contacts masked)"
+45,candidate_title,string,0.0,builder only,"Builder only: title of the candidate = latest job title, else header title (default rule; Recommendation V2 may choose another)"
+46,candidate_title_source,string,0.0,builder only,"Builder only: latest_job, header_title or none"
+47,processing_notes,string,0.0,builder only,Builder only: no_text / no_sections_found / no_html_jobs_not_extracted (what was missing)
+48,section_route,string,0.0,builder only,"Builder only: html, pdf_fallback or none"
+49,contacts_masked,object,0.0,builder only,Builder only: number of masked email / url / phone

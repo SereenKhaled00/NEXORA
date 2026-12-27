@@ -1,0 +1,11 @@
+filename,stage,expected_rows_if_known,status
+final_job_dataset_edit.csv,ESCO extraction and refinement; conservative career,123849,Exact historical file needed; do not substitute operational 123842 rows
+skill_alias_lookup.csv,ESCO extraction and refinement,100875,Reference available in Salma archive; original identity not independently verified
+clean_skills.csv,ESCO extraction,13939,Reference available in Salma archive; original identity not independently verified
+linkedin_esco_job_skill_relations_edit.csv,ESCO refinement,909180,Intermediate output; historical copy useful for verification
+linkedin_onet_integration_final.csv,Historical career index,123842,Historical input; request from owner if absent
+clean_occupation_data.csv,Career indexes,1016,Exact historical file needed
+clean_related_occupations_data.csv,Career indexes,18460,Exact historical file needed
+job_profiles_with_esco_onet_conservative.csv,Conservative career index,123849,Exact historical integrated input needed
+nexora_related_occupation_job_opportunities_edit.csv,Historical career index output and conservative comparison,83698,Historical copy needed; same filename in operational archive denotes 78867-row conservative table
+career_support_integration_qa.json,Conservative export evidence,,Original generated hash report needed if available

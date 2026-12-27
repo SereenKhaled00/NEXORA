@@ -1,0 +1,32 @@
+{
+  "resume_processing_version": "v1.2",
+  "release_status": "PENDING_TEAM_APPROVAL",
+  "job_universe": 123842,
+  "eligible_resumes": 2476,
+  "direct_pairs": 12355,
+  "skill_evidence_rows": 12355,
+  "resumes_receiving_recommendations": 2472,
+  "coverage_percent": 99.83844911147011,
+  "recommendation_count_distribution": {
+    "0": 4,
+    "2": 1,
+    "3": 1,
+    "5": 2470
+  },
+  "baseline_qa_passed": 37,
+  "baseline_structural_qa_passed": 13,
+  "corrected_qa_passed": 13,
+  "corrected_qa_total": 13,
+  "runtime_manifest_sha256": "c50defeaf16676dc0e2ab7ed961df45274866c4e08341246854ba0442b2cd2f2",
+  "configuration_sha256": "1cb4b787a758a59b6c89182cd0a592d56e412a1b519c43e65b80bcdd4413d3ef",
+  "run_utc": "2026-12-11T19:59:48.825641+00:00",
+  "software": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.4.2",
+    "joblib": "1.4.2",
+    "threadpoolctl": "2.2.0"
+  },
+  "notes": "Operational two-class skill evidence only; not the separate three-class skill-gap evaluation."
+}

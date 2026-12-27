@@ -1,0 +1,23 @@
+{
+  "protocol_revision": "2026-11-20-RQ2-v2",
+  "approved_previous_sample_distribution": "120/36 conditionally",
+  "final_policy_approval": "PENDING SEREEN",
+  "reviewer_packets": {
+    "Layan": {
+      "filename": "MAYMONA_RQ2_LAYAN_REVIEW_v2.zip",
+      "sha256": "663e565f8c31a4cc8fd048e881588807109a41ad05737e0715f363d600c04b36",
+      "pdf_count": 78,
+      "primary_reviews": 60,
+      "independent_secondary_reviews": 18,
+      "contains_predictions": false
+    },
+    "Salma": {
+      "filename": "MAYMONA_RQ2_SALMA_REVIEW_v2.zip",
+      "sha256": "80f7b7062e130e40a2422cbac485810b549d56ab67991b234bc388b191de27c8",
+      "pdf_count": 78,
+      "primary_reviews": 60,
+      "independent_secondary_reviews": 18,
+      "contains_predictions": false
+    }
+  }
+}

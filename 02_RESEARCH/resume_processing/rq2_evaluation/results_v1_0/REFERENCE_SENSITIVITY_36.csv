@@ -1,0 +1,19 @@
+﻿reference,field,resumes,precision,recall,f1
+primary reviewer,skills,24,0.364,0.966,0.529
+primary reviewer,education_level,35,0.909,0.857,0.882
+primary reviewer,job_titles,35,0.944,0.956,0.95
+primary reviewer,dates,36,0.923,0.954,0.938
+primary reviewer,employment_records,35,0.856,0.851,0.854
+primary reviewer,summary_present,36,0.903,1.0,0.949
+second reviewer,skills,25,0.311,0.957,0.47
+second reviewer,education_level,35,0.909,0.857,0.882
+second reviewer,job_titles,35,0.942,0.948,0.945
+second reviewer,dates,36,0.92,0.934,0.927
+second reviewer,employment_records,34,0.862,0.84,0.851
+second reviewer,summary_present,36,0.968,1.0,0.984
+agreed-only (both annotators agree),skills,8,0.338,1.0,0.505
+agreed-only (both annotators agree),education_level,35,0.909,0.857,0.882
+agreed-only (both annotators agree),job_titles,27,0.991,0.975,0.983
+agreed-only (both annotators agree),dates,31,0.95,0.947,0.949
+agreed-only (both annotators agree),employment_records,27,0.871,0.835,0.852
+agreed-only (both annotators agree),summary_present,32,1.0,1.0,1.0
