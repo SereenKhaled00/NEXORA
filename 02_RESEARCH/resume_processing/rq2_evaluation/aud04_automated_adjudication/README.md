@@ -1,6 +1,6 @@
 ﻿# AUD-04: automated adjudication of the 36 double-labelled resumes
 
-**What this is.** A rule-based, automated and AI-assisted decision on the fields where the two RQ2 label files differ. **No human adjudication took place.** The label files were also prepared with AI assistance, so every score below measures agreement with AI-assisted labels, not accuracy against human ground truth.
+**What this is.** A rule-based, automated and AI-assisted decision on the fields where the two RQ2 label files differ. **No human adjudication took place.** It is an AI-assisted exploratory diagnostic and does not replace the main result (F1 = 0.400). The label files were also prepared with AI assistance, so every score below measures agreement with AI-assisted labels, not accuracy against human ground truth.
 
 ## Result
 Strict matching, parser v1.2 predictions, scoring code unchanged.
@@ -35,6 +35,12 @@ Strict matching, parser v1.2 predictions, scoring code unchanged.
 - 53 disputed fields in 28 resumes: skills 27, job titles 9, employment records 8, dates 5, summary 4. 50 are resolved and 3 stay AMBIGUOUS (excluded).
 - Skills: 118 items were listed by only one file. 116 are kept and 2 dropped.
 - Most skill disagreements are abstentions: in 21 of the 27, one file marked the whole field AMBIGUOUS and the other listed skills. Where both files list skills (14 resumes), 8 are identical and the item-level overlap (Dice) is 0.895.
+
+**Rule source.** The adjudication was automated and rule-based. The rules and code were developed with AI assistance, and the decisions were produced by deterministic code. No AI model or prompt was used to decide individual cases.
+
+**Excluded material.** The earlier AI-assisted draft resolutions (`AUD04_AI_REVIEW_UPDATED` and `AUD04_SALMA_AI_ASSISTED_REVIEW`) were not used here or in any metric.
+
+Denominators, the 9 / 8 agreement question and the difference between jointly unjudgeable and unresolved fields are explained in `../README.md`.
 
 ## Checks on the rules (no predictions used)
 | Control | Supported by the rules |

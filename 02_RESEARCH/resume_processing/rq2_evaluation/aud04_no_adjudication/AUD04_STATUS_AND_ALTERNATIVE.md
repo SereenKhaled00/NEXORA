@@ -1,5 +1,11 @@
 # AUD-04: status and the alternative analysis (no adjudication)
 
+> **Earlier stage, kept for the record.** This document was written before the automated, rule-based adjudication of 25 December 2026. The current status is in `../README.md`, and the current result is in `../aud04_automated_adjudication/`.
+> - Statements below that the disagreements were "not resolved", or that adjudicated F1 values are "not reported", describe this earlier stage only. The proposed report texts in section 4 are also from this stage.
+> - Still valid: no human adjudication was performed, the two AI-assisted drafts are not used in any number, and the main skills result is F1 = 0.400.
+> - Correction: the 53 disagreements are in 28 resumes, not 29.
+> - The 120-resume values for job titles and employment records in section 3 were computed before two reference-format corrections. The current values are 0.941 and 0.933.
+
 ## 1. Status, stated plainly
 - **No human adjudication was performed.** The disagreements on the 36 double-annotated resumes were not resolved by the annotators, by the coordinator or by the team lead.
 - **The RQ2 reference stays the "Primary-Annotated Reference (non-adjudicated)"** (Protocol v2.1).

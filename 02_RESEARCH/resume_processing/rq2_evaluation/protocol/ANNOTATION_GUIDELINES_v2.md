@@ -1,5 +1,7 @@
 # NEXORA GP2 — RQ2 Human Annotation Guidelines v2
 
+> **Note, added later.** This is the original annotation plan. The submitted labels were prepared with AI assistance and were not independently verified by humans, so the words "human" and "independent" below describe the plan, not the outcome. See `../README.md`.
+
 **Protocol revision:** 2026-11-20-RQ2-v2. **Scope:** Frozen extraction outputs on 120 sampled resumes; 36 receive an independent second review. These sheets contain **no system predictions**. This revision clarifies how to **evaluate** existing outputs; it does **not** change the extraction code or its frozen predictions.
 
 ## What to submit
