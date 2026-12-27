@@ -1,5 +1,10 @@
 # RQ2 re-evaluation on the corrected parser v1.2 (AUD-02 / CB-02)
 
+> **Earlier stage, kept for the record.** This document was written on 11 December 2026. The current status is in `../README.md`.
+> - Parser v1.2 is no longer "proposed". It is the version adopted by the team.
+> - AUD-04 is no longer "pending" as described below. An automated, rule-based adjudication was done on 25 December 2026. No human adjudication was performed, and the main skills result stays F1 = 0.400.
+> - The values for job titles and employment records below were computed before two reference-format corrections. The current values are 0.941 and 0.933.
+
 Date: 2026-12-11. Status: proposed; it becomes final once the team lead confirms v1.2 as the official snapshot.
 
 ## What was done

@@ -4,6 +4,7 @@ This folder holds the approved research code for resume processing, professional
 - **Code and documentation only.** Resume data, annotation labels and frozen predictions are not in GitHub (see "Not in this repository").
 - **The original v1.0 code is kept unchanged.** The corrections are in a separate folder and documented.
 - **Notebook outputs:** two outputs that showed resume text were removed from the GitHub copy, in both v1.0 and v1.2 (notebook 2, cell 36, and notebook 5, cell 17, counted from 0). The code in the notebooks was not changed.
+- **Old numbers in three notebook texts:** in the v1.2 notebooks 5, 7 and 8, the text "Result of the last run" was written for v1.0, and some of its numbers are old. The cell outputs and the files in `v1_2_corrected/qa_reports/` and `v1_2_corrected/validation/` hold the v1.2 values.
 
 | Folder | Content |
 |---|---|
