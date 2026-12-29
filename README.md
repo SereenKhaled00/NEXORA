@@ -45,12 +45,50 @@ Intelligent Career Guidance Platform - Graduation Project
 
   local databases, or virtual environments.
 
-## Current Status
+## Release status (29 December 2026)
 
-The independent shared website foundation is ready
+The team merged the [website](01_WEBSITE/README.md) and
+[research components](02_RESEARCH/README.md) into main at `48f0a39`.
+The Windows operational delivery uses revision `444f5d7` and Python 3.12.4.
+Earlier references to pending contributions or candidate handoffs describe
+the status at the time of archiving. Frozen files and manifests retain that history.
 
-for member component integration.
+The integration workstation reported 223 passing tests. The 148-test startup
+log and 162-test baseline log document earlier runs. The fourth-round review
+identified 223 test definitions. The supervisor still needs to review
+the revision-specific test log and demonstration video (AUD-03).
 
-The current development baseline passed 162 automated tests.
+### Operational results
 
-Final integration and end-to-end validation remain pending.
+Job recommendation and career exploration use a title weight of 0.70, an
+ESCO weight of 0.30, smoothing of 3 and a maximum of five recommendations.
+The operational outputs contain 12,355 direct recommendation pairs and
+2,105 career opportunities. The configuration is fixed for this release.
+
+### Evaluation scope
+
+- **AUD-04 (resume skills).** The primary reference F1 remains 0.400.
+  The deterministic adjudication is exploratory. The team excluded AI draft
+  decisions from all metrics. Restricted inspection of decisions, rules and
+  bounds code and formal approval of the alternative scope remain pending.
+- **AUD-09 (raw phrases).** The earlier AI-only evaluation and blank review
+  template predate the internal human review of 26 December 2026. One reviewer
+  knew aggregate results but could not see individual AI judgments. The reviewer
+  confirmed 20 of 24 accepted mappings (83.33% precision). Accepted mappings
+  covered 24 of 200 phrases (12%). This study establishes neither recall nor
+  external validation. The dated register and protocol await private inspection.
+- **AUD-10 (job and ESCO links).** A single AI reviewer classified 69 of 100
+  links as supported, 22 as unsupported and 9 as uncertain. Support among
+  determinate cases was 69/91 (75.82%). The team prepared a reproducible
+  30-case subset without independent human labeling. The register, rubric
+  and subset await restricted review and the AI-only scope awaits approval.
+
+### Access and evidence
+
+- Public source includes code, setup instructions and selected research evidence.
+- Historical archives preserve original configurations, results and handoff labels.
+- The private runtime package supplies selected authorized data for the website.
+  A public checkout alone cannot reproduce the integrated demonstration.
+- Restricted research records include case-level decisions and completed review
+  registers. Share them only with authorized reviewers through an approved
+  secure channel. Keep personal data and private archives out of Git.
